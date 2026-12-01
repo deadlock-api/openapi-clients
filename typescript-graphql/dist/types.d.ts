@@ -496,8 +496,6 @@ declare const _default: {
             game_mode: number[];
             winning_team: number[];
             match_outcome: number[];
-            average_badge_team_0: number[];
-            average_badge_team_1: number[];
             average_badge: number[];
             is_high_skill_range_parties: number[];
             low_pri_pool: number[];

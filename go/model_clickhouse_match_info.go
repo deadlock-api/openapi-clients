@@ -24,8 +24,10 @@ type ClickhouseMatchInfo struct {
 	// See more: <https://api.deadlock-api.com/v1/assets/ranks>
 	AverageBadge NullableInt64 `json:"average_badge,omitempty"`
 	// See more: <https://api.deadlock-api.com/v1/assets/ranks>
+	// Deprecated
 	AverageBadgeTeam0 NullableInt64 `json:"average_badge_team0,omitempty"`
 	// See more: <https://api.deadlock-api.com/v1/assets/ranks>
+	// Deprecated
 	AverageBadgeTeam1 NullableInt64 `json:"average_badge_team1,omitempty"`
 	DurationS int64 `json:"duration_s"`
 	GameMode int32 `json:"game_mode"`
@@ -103,6 +105,7 @@ func (o *ClickhouseMatchInfo) UnsetAverageBadge() {
 }
 
 // GetAverageBadgeTeam0 returns the AverageBadgeTeam0 field value if set, zero value otherwise (both if not set or set to explicit null).
+// Deprecated
 func (o *ClickhouseMatchInfo) GetAverageBadgeTeam0() int64 {
 	if o == nil || IsNil(o.AverageBadgeTeam0.Get()) {
 		var ret int64
@@ -114,6 +117,7 @@ func (o *ClickhouseMatchInfo) GetAverageBadgeTeam0() int64 {
 // GetAverageBadgeTeam0Ok returns a tuple with the AverageBadgeTeam0 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
+// Deprecated
 func (o *ClickhouseMatchInfo) GetAverageBadgeTeam0Ok() (*int64, bool) {
 	if o == nil {
 		return nil, false
@@ -131,6 +135,7 @@ func (o *ClickhouseMatchInfo) HasAverageBadgeTeam0() bool {
 }
 
 // SetAverageBadgeTeam0 gets a reference to the given NullableInt64 and assigns it to the AverageBadgeTeam0 field.
+// Deprecated
 func (o *ClickhouseMatchInfo) SetAverageBadgeTeam0(v int64) {
 	o.AverageBadgeTeam0.Set(&v)
 }
@@ -145,6 +150,7 @@ func (o *ClickhouseMatchInfo) UnsetAverageBadgeTeam0() {
 }
 
 // GetAverageBadgeTeam1 returns the AverageBadgeTeam1 field value if set, zero value otherwise (both if not set or set to explicit null).
+// Deprecated
 func (o *ClickhouseMatchInfo) GetAverageBadgeTeam1() int64 {
 	if o == nil || IsNil(o.AverageBadgeTeam1.Get()) {
 		var ret int64
@@ -156,6 +162,7 @@ func (o *ClickhouseMatchInfo) GetAverageBadgeTeam1() int64 {
 // GetAverageBadgeTeam1Ok returns a tuple with the AverageBadgeTeam1 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
+// Deprecated
 func (o *ClickhouseMatchInfo) GetAverageBadgeTeam1Ok() (*int64, bool) {
 	if o == nil {
 		return nil, false
@@ -173,6 +180,7 @@ func (o *ClickhouseMatchInfo) HasAverageBadgeTeam1() bool {
 }
 
 // SetAverageBadgeTeam1 gets a reference to the given NullableInt64 and assigns it to the AverageBadgeTeam1 field.
+// Deprecated
 func (o *ClickhouseMatchInfo) SetAverageBadgeTeam1(v int64) {
 	o.AverageBadgeTeam1.Set(&v)
 }

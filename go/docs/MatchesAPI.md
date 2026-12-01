@@ -167,7 +167,7 @@ import (
 )
 
 func main() {
-	includeInfo := true // bool | Include match info in the response. (optional) (default to true)
+	includeInfo := true // bool | Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead. (optional) (default to true)
 	includeMoreInfo := true // bool | Include more match info in the response. (optional)
 	includeObjectives := true // bool | Include objectives in the response. (optional)
 	includeMidBoss := true // bool | Include midboss in the response. (optional)
@@ -227,7 +227,7 @@ Other parameters are passed through a pointer to a apiBulkMetadataRequest struct
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **includeInfo** | **bool** | Include match info in the response. | [default to true]
+ **includeInfo** | **bool** | Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. | [default to true]
  **includeMoreInfo** | **bool** | Include more match info in the response. | 
  **includeObjectives** | **bool** | Include objectives in the response. | 
  **includeMidBoss** | **bool** | Include midboss in the response. | 

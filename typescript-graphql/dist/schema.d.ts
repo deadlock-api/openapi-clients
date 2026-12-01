@@ -290,7 +290,9 @@ export interface Match {
     bot_difficulty: (Scalars['String'] | null);
     winning_team: (Scalars['String'] | null);
     match_outcome: (Scalars['String'] | null);
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_0: (Scalars['Int'] | null);
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_1: (Scalars['Int'] | null);
     average_badge: (Scalars['Int'] | null);
     is_high_skill_range_parties: (Scalars['Boolean'] | null);
@@ -388,7 +390,9 @@ export interface MatchPlayer {
     game_mode: (Scalars['String'] | null);
     winning_team: (Scalars['String'] | null);
     match_outcome: (Scalars['String'] | null);
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_0: (Scalars['Int'] | null);
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_1: (Scalars['Int'] | null);
     average_badge: (Scalars['Int'] | null);
     kills: (Scalars['Int'] | null);
@@ -1223,7 +1227,9 @@ export interface MatchGenqlSelection {
     bot_difficulty?: boolean | number;
     winning_team?: boolean | number;
     match_outcome?: boolean | number;
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_0?: boolean | number;
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_1?: boolean | number;
     average_badge?: boolean | number;
     is_high_skill_range_parties?: boolean | number;
@@ -1349,7 +1355,9 @@ export interface MatchPlayerGenqlSelection {
     game_mode?: boolean | number;
     winning_team?: boolean | number;
     match_outcome?: boolean | number;
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_0?: boolean | number;
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_1?: boolean | number;
     average_badge?: boolean | number;
     kills?: boolean | number;
@@ -1481,8 +1489,6 @@ export interface MatchPlayerWhere {
     game_mode?: (StringFilter | null);
     winning_team?: (StringFilter | null);
     match_outcome?: (StringFilter | null);
-    average_badge_team_0?: (U32Filter | null);
-    average_badge_team_1?: (U32Filter | null);
     average_badge?: (U32Filter | null);
     is_high_skill_range_parties?: (BoolFilter | null);
     low_pri_pool?: (BoolFilter | null);

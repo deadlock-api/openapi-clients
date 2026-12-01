@@ -121,6 +121,7 @@ namespace DeadlockApiClient.Model
         /// </summary>
         /// <value>See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt;</value>
         [JsonPropertyName("average_badge_team0")]
+        [Obsolete]
         public long? AverageBadgeTeam0 { get { return this.AverageBadgeTeam0Option.Value; } set { this.AverageBadgeTeam0Option = new(value); } }
 
         /// <summary>
@@ -135,6 +136,7 @@ namespace DeadlockApiClient.Model
         /// </summary>
         /// <value>See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt;</value>
         [JsonPropertyName("average_badge_team1")]
+        [Obsolete]
         public long? AverageBadgeTeam1 { get { return this.AverageBadgeTeam1Option.Value; } set { this.AverageBadgeTeam1Option = new(value); } }
 
         /// <summary>

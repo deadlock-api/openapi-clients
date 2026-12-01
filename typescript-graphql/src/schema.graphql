@@ -483,8 +483,8 @@ type Match {
   bot_difficulty: String
   winning_team: String
   match_outcome: String
-  average_badge_team_0: Int
-  average_badge_team_1: Int
+  average_badge_team_0: Int @deprecated(reason: "Valve stopped sending per-team averages on 2026-07-30; use average_badge")
+  average_badge_team_1: Int @deprecated(reason: "Valve stopped sending per-team averages on 2026-07-30; use average_badge")
   average_badge: Int
   is_high_skill_range_parties: Boolean
   low_pri_pool: Boolean
@@ -631,8 +631,8 @@ type MatchPlayer {
   game_mode: String
   winning_team: String
   match_outcome: String
-  average_badge_team_0: Int
-  average_badge_team_1: Int
+  average_badge_team_0: Int @deprecated(reason: "Valve stopped sending per-team averages on 2026-07-30; use average_badge")
+  average_badge_team_1: Int @deprecated(reason: "Valve stopped sending per-team averages on 2026-07-30; use average_badge")
   average_badge: Int
   kills: Int
   deaths: Int
@@ -775,8 +775,6 @@ input MatchPlayerWhere {
   game_mode: StringFilter
   winning_team: StringFilter
   match_outcome: StringFilter
-  average_badge_team_0: U32Filter
-  average_badge_team_1: U32Filter
   average_badge: U32Filter
   is_high_skill_range_parties: BoolFilter
   low_pri_pool: BoolFilter

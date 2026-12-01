@@ -321,7 +321,7 @@ type ApiBulkMetadataRequest struct {
 	format *string
 }
 
-// Include match info in the response.
+// Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead.
 func (r ApiBulkMetadataRequest) IncludeInfo(includeInfo bool) ApiBulkMetadataRequest {
 	r.includeInfo = &includeInfo
 	return r

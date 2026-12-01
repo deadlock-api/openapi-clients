@@ -58,7 +58,7 @@ class MatchesApiTest : ShouldSpec() {
         // to test bulkMetadata
         should("test bulkMetadata") {
             // uncomment below to test bulkMetadata
-            //val includeInfo : kotlin.Boolean = true // kotlin.Boolean | Include match info in the response.
+            //val includeInfo : kotlin.Boolean = true // kotlin.Boolean | Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.
             //val includeMoreInfo : kotlin.Boolean = true // kotlin.Boolean | Include more match info in the response.
             //val includeObjectives : kotlin.Boolean = true // kotlin.Boolean | Include objectives in the response.
             //val includeMidBoss : kotlin.Boolean = true // kotlin.Boolean | Include midboss in the response.

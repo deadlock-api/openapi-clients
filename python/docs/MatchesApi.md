@@ -224,7 +224,7 @@ configuration = deadlock_api_client.Configuration(
 with deadlock_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = deadlock_api_client.MatchesApi(api_client)
-    include_info = True # bool | Include match info in the response. (optional) (default to True)
+    include_info = True # bool | Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead. (optional) (default to True)
     include_more_info = True # bool | Include more match info in the response. (optional)
     include_objectives = True # bool | Include objectives in the response. (optional)
     include_mid_boss = True # bool | Include midboss in the response. (optional)
@@ -277,7 +277,7 @@ with deadlock_api_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **include_info** | **bool**| Include match info in the response. | [optional] [default to True]
+ **include_info** | **bool**| Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. | [optional] [default to True]
  **include_more_info** | **bool**| Include more match info in the response. | [optional] 
  **include_objectives** | **bool**| Include objectives in the response. | [optional] 
  **include_mid_boss** | **bool**| Include midboss in the response. | [optional] 

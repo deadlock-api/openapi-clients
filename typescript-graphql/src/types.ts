@@ -1364,12 +1364,6 @@ export default {
             "match_outcome": [
                 62
             ],
-            "average_badge_team_0": [
-                63
-            ],
-            "average_badge_team_1": [
-                63
-            ],
             "average_badge": [
                 63
             ],

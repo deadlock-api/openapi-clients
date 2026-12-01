@@ -468,6 +468,7 @@ class ClickhouseMatchInfo implements ModelInterface, ArrayAccess, \JsonSerializa
      * Gets average_badge_team0
      *
      * @return int|null
+     * @deprecated
      */
     public function getAverageBadgeTeam0()
     {
@@ -480,6 +481,7 @@ class ClickhouseMatchInfo implements ModelInterface, ArrayAccess, \JsonSerializa
      * @param int|null $average_badge_team0 See more: <https://api.deadlock-api.com/v1/assets/ranks>
      *
      * @return self
+     * @deprecated
      */
     public function setAverageBadgeTeam0($average_badge_team0)
     {
@@ -509,6 +511,7 @@ class ClickhouseMatchInfo implements ModelInterface, ArrayAccess, \JsonSerializa
      * Gets average_badge_team1
      *
      * @return int|null
+     * @deprecated
      */
     public function getAverageBadgeTeam1()
     {
@@ -521,6 +524,7 @@ class ClickhouseMatchInfo implements ModelInterface, ArrayAccess, \JsonSerializa
      * @param int|null $average_badge_team1 See more: <https://api.deadlock-api.com/v1/assets/ranks>
      *
      * @return self
+     * @deprecated
      */
     public function setAverageBadgeTeam1($average_badge_team1)
     {

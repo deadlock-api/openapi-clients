@@ -87,7 +87,7 @@ Bulk Metadata
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**include_info** | Option<**bool**> | Include match info in the response. |  |[default to true]
+**include_info** | Option<**bool**> | Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead. |  |[default to true]
 **include_more_info** | Option<**bool**> | Include more match info in the response. |  |
 **include_objectives** | Option<**bool**> | Include objectives in the response. |  |
 **include_mid_boss** | Option<**bool**> | Include midboss in the response. |  |

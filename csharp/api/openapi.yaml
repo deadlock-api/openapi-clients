@@ -201,7 +201,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -539,7 +539,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -881,7 +881,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -1216,7 +1216,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -1382,7 +1382,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -1575,7 +1575,7 @@ paths:
         name: min_last_updated_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -1674,7 +1674,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -1957,7 +1957,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -2133,7 +2133,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -2407,7 +2407,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -2663,7 +2663,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -2975,7 +2975,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -3277,7 +3277,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -3636,7 +3636,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -3794,7 +3794,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -4099,7 +4099,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -4484,7 +4484,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -4849,7 +4849,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -5273,7 +5273,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -5586,7 +5586,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -5876,7 +5876,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -6182,7 +6182,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -6499,7 +6499,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -6881,7 +6881,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -11859,7 +11859,10 @@ paths:
         | Global | - |
       operationId: bulk_metadata
       parameters:
-      - description: Include match info in the response.
+      - description: |-
+          Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are
+          deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use
+          `average_badge` instead.
         explode: true
         in: query
         name: include_info
@@ -13167,7 +13170,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793404800
+          default: 1793491200
           format: int64
           nullable: true
           type: integer
@@ -16179,6 +16182,7 @@ components:
           nullable: true
           type: integer
         average_badge_team0:
+          deprecated: true
           description: "See more: <https://api.deadlock-api.com/v1/assets/ranks>"
           format: int64
           maximum: 4294967295
@@ -16186,6 +16190,7 @@ components:
           nullable: true
           type: integer
         average_badge_team1:
+          deprecated: true
           description: "See more: <https://api.deadlock-api.com/v1/assets/ranks>"
           format: int64
           maximum: 4294967295

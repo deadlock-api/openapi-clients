@@ -132,7 +132,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new MatchesApi(configuration);
 
-let includeInfo: boolean; //Include match info in the response. (optional) (default to true)
+let includeInfo: boolean; //Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead. (optional) (default to true)
 let includeMoreInfo: boolean; //Include more match info in the response. (optional) (default to undefined)
 let includeObjectives: boolean; //Include objectives in the response. (optional) (default to undefined)
 let includeMidBoss: boolean; //Include midboss in the response. (optional) (default to undefined)
@@ -213,7 +213,7 @@ const { status, data } = await apiInstance.bulkMetadata(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **includeInfo** | [**boolean**] | Include match info in the response. | (optional) defaults to true|
+| **includeInfo** | [**boolean**] | Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. | (optional) defaults to true|
 | **includeMoreInfo** | [**boolean**] | Include more match info in the response. | (optional) defaults to undefined|
 | **includeObjectives** | [**boolean**] | Include objectives in the response. | (optional) defaults to undefined|
 | **includeMidBoss** | [**boolean**] | Include midboss in the response. | (optional) defaults to undefined|

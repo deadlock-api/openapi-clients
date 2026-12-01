@@ -26,7 +26,7 @@ pub struct ActiveMatchesParams {
 /// struct for passing parameters to the method [`bulk_metadata`]
 #[derive(Clone, Debug)]
 pub struct BulkMetadataParams {
-    /// Include match info in the response.
+    /// Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.
     pub include_info: Option<bool>,
     /// Include more match info in the response.
     pub include_more_info: Option<bool>,

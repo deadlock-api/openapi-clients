@@ -122,7 +122,7 @@ Bulk Metadata
 //import deadlock_api_client.models.*
 
 val apiInstance = MatchesApi()
-val includeInfo : kotlin.Boolean = true // kotlin.Boolean | Include match info in the response.
+val includeInfo : kotlin.Boolean = true // kotlin.Boolean | Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.
 val includeMoreInfo : kotlin.Boolean = true // kotlin.Boolean | Include more match info in the response.
 val includeObjectives : kotlin.Boolean = true // kotlin.Boolean | Include objectives in the response.
 val includeMidBoss : kotlin.Boolean = true // kotlin.Boolean | Include midboss in the response.
@@ -173,7 +173,7 @@ try {
 ### Parameters
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **includeInfo** | **kotlin.Boolean**| Include match info in the response. | [optional] [default to true] |
+| **includeInfo** | **kotlin.Boolean**| Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. | [optional] [default to true] |
 | **includeMoreInfo** | **kotlin.Boolean**| Include more match info in the response. | [optional] |
 | **includeObjectives** | **kotlin.Boolean**| Include objectives in the response. | [optional] |
 | **includeMidBoss** | **kotlin.Boolean**| Include midboss in the response. | [optional] |

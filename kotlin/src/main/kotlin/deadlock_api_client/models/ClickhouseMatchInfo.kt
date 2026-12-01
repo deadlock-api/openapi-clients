@@ -68,10 +68,12 @@ data class ClickhouseMatchInfo (
 
     /* See more: <https://api.deadlock-api.com/v1/assets/ranks> */
     @Json(name = "average_badge_team0")
+    @Deprecated(message = "This property is deprecated.")
     val averageBadgeTeam0: kotlin.Long? = null,
 
     /* See more: <https://api.deadlock-api.com/v1/assets/ranks> */
     @Json(name = "average_badge_team1")
+    @Deprecated(message = "This property is deprecated.")
     val averageBadgeTeam1: kotlin.Long? = null
 
 ) : Serializable {

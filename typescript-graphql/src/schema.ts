@@ -326,7 +326,9 @@ export interface Match {
     bot_difficulty: (Scalars['String'] | null)
     winning_team: (Scalars['String'] | null)
     match_outcome: (Scalars['String'] | null)
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_0: (Scalars['Int'] | null)
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_1: (Scalars['Int'] | null)
     average_badge: (Scalars['Int'] | null)
     is_high_skill_range_parties: (Scalars['Boolean'] | null)
@@ -428,7 +430,9 @@ export interface MatchPlayer {
     game_mode: (Scalars['String'] | null)
     winning_team: (Scalars['String'] | null)
     match_outcome: (Scalars['String'] | null)
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_0: (Scalars['Int'] | null)
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_1: (Scalars['Int'] | null)
     average_badge: (Scalars['Int'] | null)
     kills: (Scalars['Int'] | null)
@@ -1288,7 +1292,9 @@ export interface MatchGenqlSelection{
     bot_difficulty?: boolean | number
     winning_team?: boolean | number
     match_outcome?: boolean | number
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_0?: boolean | number
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_1?: boolean | number
     average_badge?: boolean | number
     is_high_skill_range_parties?: boolean | number
@@ -1396,7 +1402,9 @@ export interface MatchPlayerGenqlSelection{
     game_mode?: boolean | number
     winning_team?: boolean | number
     match_outcome?: boolean | number
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_0?: boolean | number
+    /** @deprecated Valve stopped sending per-team averages on 2026-07-30; use average_badge */
     average_badge_team_1?: boolean | number
     average_badge?: boolean | number
     kills?: boolean | number
@@ -1518,7 +1526,7 @@ export interface MatchPlayerGenqlSelection{
  * Filter input for the `matches` and (transitively) `match_players` queries.
  * All listed columns are filterable. Operations across fields are AND-ed.
  */
-export interface MatchPlayerWhere {match_id?: (U64Filter | null),account_id?: (U32Filter | null),hero_id?: (U32Filter | null),player_slot?: (U32Filter | null),team?: (StringFilter | null),start_time?: (I64Filter | null),duration_s?: (U32Filter | null),match_mode?: (StringFilter | null),game_mode?: (StringFilter | null),winning_team?: (StringFilter | null),match_outcome?: (StringFilter | null),average_badge_team_0?: (U32Filter | null),average_badge_team_1?: (U32Filter | null),average_badge?: (U32Filter | null),is_high_skill_range_parties?: (BoolFilter | null),low_pri_pool?: (BoolFilter | null),new_player_pool?: (BoolFilter | null),not_scored?: (BoolFilter | null),rewards_eligible?: (BoolFilter | null),kills?: (U32Filter | null),deaths?: (U32Filter | null),assists?: (U32Filter | null),net_worth?: (U32Filter | null),player_level?: (U32Filter | null),assigned_lane?: (U32Filter | null),last_hits?: (U32Filter | null),denies?: (U32Filter | null),mvp_rank?: (U32Filter | null),player_rank_initial_display_rank?: (U32Filter | null),player_rank_initial_flat_progress?: (U32Filter | null),player_rank_final_flat_progress?: (U32Filter | null),player_rank_desired_progress_change?: (I32Filter | null),player_rank_initial_calibration_games?: (U32Filter | null),player_rank_initial_demotion_protection_games?: (U32Filter | null),player_rank_consumed_demotion_protection?: (BoolFilter | null),player_rank_initial_win_streak?: (U32Filter | null)}
+export interface MatchPlayerWhere {match_id?: (U64Filter | null),account_id?: (U32Filter | null),hero_id?: (U32Filter | null),player_slot?: (U32Filter | null),team?: (StringFilter | null),start_time?: (I64Filter | null),duration_s?: (U32Filter | null),match_mode?: (StringFilter | null),game_mode?: (StringFilter | null),winning_team?: (StringFilter | null),match_outcome?: (StringFilter | null),average_badge?: (U32Filter | null),is_high_skill_range_parties?: (BoolFilter | null),low_pri_pool?: (BoolFilter | null),new_player_pool?: (BoolFilter | null),not_scored?: (BoolFilter | null),rewards_eligible?: (BoolFilter | null),kills?: (U32Filter | null),deaths?: (U32Filter | null),assists?: (U32Filter | null),net_worth?: (U32Filter | null),player_level?: (U32Filter | null),assigned_lane?: (U32Filter | null),last_hits?: (U32Filter | null),denies?: (U32Filter | null),mvp_rank?: (U32Filter | null),player_rank_initial_display_rank?: (U32Filter | null),player_rank_initial_flat_progress?: (U32Filter | null),player_rank_final_flat_progress?: (U32Filter | null),player_rank_desired_progress_change?: (I32Filter | null),player_rank_initial_calibration_games?: (U32Filter | null),player_rank_initial_demotion_protection_games?: (U32Filter | null),player_rank_consumed_demotion_protection?: (BoolFilter | null),player_rank_initial_win_streak?: (U32Filter | null)}
 
 export interface MatchSaltsGenqlSelection{
     match_id?: boolean | number

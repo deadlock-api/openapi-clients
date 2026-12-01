@@ -721,7 +721,7 @@ class MatchesApi
      *
      * Bulk Metadata
      *
-     * @param  bool|null $include_info Include match info in the response. (optional, default to true)
+     * @param  bool|null $include_info Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. (optional, default to true)
      * @param  bool|null $include_more_info Include more match info in the response. (optional)
      * @param  bool|null $include_objectives Include objectives in the response. (optional)
      * @param  bool|null $include_mid_boss Include midboss in the response. (optional)
@@ -774,7 +774,7 @@ class MatchesApi
      *
      * Bulk Metadata
      *
-     * @param  bool|null $include_info Include match info in the response. (optional, default to true)
+     * @param  bool|null $include_info Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. (optional, default to true)
      * @param  bool|null $include_more_info Include more match info in the response. (optional)
      * @param  bool|null $include_objectives Include objectives in the response. (optional)
      * @param  bool|null $include_mid_boss Include midboss in the response. (optional)
@@ -895,7 +895,7 @@ class MatchesApi
      *
      * Bulk Metadata
      *
-     * @param  bool|null $include_info Include match info in the response. (optional, default to true)
+     * @param  bool|null $include_info Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. (optional, default to true)
      * @param  bool|null $include_more_info Include more match info in the response. (optional)
      * @param  bool|null $include_objectives Include objectives in the response. (optional)
      * @param  bool|null $include_mid_boss Include midboss in the response. (optional)
@@ -951,7 +951,7 @@ class MatchesApi
      *
      * Bulk Metadata
      *
-     * @param  bool|null $include_info Include match info in the response. (optional, default to true)
+     * @param  bool|null $include_info Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. (optional, default to true)
      * @param  bool|null $include_more_info Include more match info in the response. (optional)
      * @param  bool|null $include_objectives Include objectives in the response. (optional)
      * @param  bool|null $include_mid_boss Include midboss in the response. (optional)
@@ -1044,7 +1044,7 @@ class MatchesApi
     /**
      * Create request for operation 'bulkMetadata'
      *
-     * @param  bool|null $include_info Include match info in the response. (optional, default to true)
+     * @param  bool|null $include_info Include match info in the response. Its &#x60;average_badge_team0&#x60; and &#x60;average_badge_team1&#x60; are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use &#x60;average_badge&#x60; instead. (optional, default to true)
      * @param  bool|null $include_more_info Include more match info in the response. (optional)
      * @param  bool|null $include_objectives Include objectives in the response. (optional)
      * @param  bool|null $include_mid_boss Include midboss in the response. (optional)

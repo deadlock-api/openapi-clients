@@ -580,7 +580,7 @@ class MatchesApi:
     @validate_call
     def bulk_metadata(
         self,
-        include_info: Annotated[Optional[StrictBool], Field(description="Include match info in the response.")] = None,
+        include_info: Annotated[Optional[StrictBool], Field(description="Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.")] = None,
         include_more_info: Annotated[Optional[StrictBool], Field(description="Include more match info in the response.")] = None,
         include_objectives: Annotated[Optional[StrictBool], Field(description="Include objectives in the response.")] = None,
         include_mid_boss: Annotated[Optional[StrictBool], Field(description="Include midboss in the response.")] = None,
@@ -633,7 +633,7 @@ class MatchesApi:
 
          This endpoints lets you fetch multiple match metadata at once. The response is a JSON array of match metadata.  When player info is included, each player object contains `hero_build_id` and `pregame_hero_id` fields (if available) from demo analysis.  > **Note:** The `hero_build_id` represents the first build the player had selected when the game started. It does not reflect any build changes made during the match.  > **Note:** The `pregame_hero_id` is the hero the player had locked before the pre-game swap window (`null` if unknown). A player swapped heroes when it differs from their `hero_id`.  ### Rate Limits: > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.  | Type | Limit | | ---- | ----- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
 
-        :param include_info: Include match info in the response.
+        :param include_info: Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.
         :type include_info: bool
         :param include_more_info: Include more match info in the response.
         :type include_more_info: bool
@@ -789,7 +789,7 @@ class MatchesApi:
     @validate_call
     def bulk_metadata_with_http_info(
         self,
-        include_info: Annotated[Optional[StrictBool], Field(description="Include match info in the response.")] = None,
+        include_info: Annotated[Optional[StrictBool], Field(description="Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.")] = None,
         include_more_info: Annotated[Optional[StrictBool], Field(description="Include more match info in the response.")] = None,
         include_objectives: Annotated[Optional[StrictBool], Field(description="Include objectives in the response.")] = None,
         include_mid_boss: Annotated[Optional[StrictBool], Field(description="Include midboss in the response.")] = None,
@@ -842,7 +842,7 @@ class MatchesApi:
 
          This endpoints lets you fetch multiple match metadata at once. The response is a JSON array of match metadata.  When player info is included, each player object contains `hero_build_id` and `pregame_hero_id` fields (if available) from demo analysis.  > **Note:** The `hero_build_id` represents the first build the player had selected when the game started. It does not reflect any build changes made during the match.  > **Note:** The `pregame_hero_id` is the hero the player had locked before the pre-game swap window (`null` if unknown). A player swapped heroes when it differs from their `hero_id`.  ### Rate Limits: > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.  | Type | Limit | | ---- | ----- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
 
-        :param include_info: Include match info in the response.
+        :param include_info: Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.
         :type include_info: bool
         :param include_more_info: Include more match info in the response.
         :type include_more_info: bool
@@ -998,7 +998,7 @@ class MatchesApi:
     @validate_call
     def bulk_metadata_without_preload_content(
         self,
-        include_info: Annotated[Optional[StrictBool], Field(description="Include match info in the response.")] = None,
+        include_info: Annotated[Optional[StrictBool], Field(description="Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.")] = None,
         include_more_info: Annotated[Optional[StrictBool], Field(description="Include more match info in the response.")] = None,
         include_objectives: Annotated[Optional[StrictBool], Field(description="Include objectives in the response.")] = None,
         include_mid_boss: Annotated[Optional[StrictBool], Field(description="Include midboss in the response.")] = None,
@@ -1051,7 +1051,7 @@ class MatchesApi:
 
          This endpoints lets you fetch multiple match metadata at once. The response is a JSON array of match metadata.  When player info is included, each player object contains `hero_build_id` and `pregame_hero_id` fields (if available) from demo analysis.  > **Note:** The `hero_build_id` represents the first build the player had selected when the game started. It does not reflect any build changes made during the match.  > **Note:** The `pregame_hero_id` is the hero the player had locked before the pre-game swap window (`null` if unknown). A player swapped heroes when it differs from their `hero_id`.  ### Rate Limits: > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.  | Type | Limit | | ---- | ----- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
 
-        :param include_info: Include match info in the response.
+        :param include_info: Include match info in the response. Its `average_badge_team0` and `average_badge_team1` are deprecated: Valve stopped sending them on 2026-07-30, so they are null for newer matches. Use `average_badge` instead.
         :type include_info: bool
         :param include_more_info: Include more match info in the response.
         :type include_more_info: bool
