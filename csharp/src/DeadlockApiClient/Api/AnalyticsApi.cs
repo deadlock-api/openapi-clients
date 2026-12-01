@@ -1144,6 +1144,49 @@ namespace DeadlockApiClient.Api
         Task<IItemStatsApiResponse?> ItemStatsOrDefaultAsync(Option<string> bucket = default, Option<string?> gameMode = default, Option<string?> matchMode = default, Option<string?> heroIds = default, Option<long?> heroId = default, Option<string?> enemyHeroIds = default, Option<bool?> enemyHeroIdsAllMatch = default, Option<long?> minEnemyNetworth = default, Option<long?> maxEnemyNetworth = default, Option<bool?> sameLaneFilter = default, Option<long?> minUnixTimestamp = default, Option<long?> maxUnixTimestamp = default, Option<int?> minDurationS = default, Option<int?> maxDurationS = default, Option<long?> minNetworth = default, Option<long?> maxNetworth = default, Option<int?> minAverageBadge = default, Option<int?> maxAverageBadge = default, Option<long?> minMatchId = default, Option<long?> maxMatchId = default, Option<List<long>?> includeItemIds = default, Option<List<long>?> excludeItemIds = default, Option<List<long>?> abilityOrderPrefix = default, Option<List<long>?> abilityUnlockOrderPrefix = default, Option<long?> heroBuildId = default, Option<long?> minMatches = default, Option<long?> maxMatches = default, Option<long?> accountId = default, Option<List<long>?> accountIds = default, Option<long?> minBoughtAtS = default, Option<long?> maxBoughtAtS = default, Option<List<string>?> itemOrder = default, Option<string?> corruptedItems = default, Option<bool?> includeCorruptedItems = default, Option<string> enhancedItems = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Item WPA Stats
+        /// </summary>
+        /// <remarks>
+        ///  How much each item helps its buyer&#39;s team win: **win probability added (WPA)**, in percentage points.  A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10 minutes) and win probability of the buyer&#39;s team when it was bought (estimated from the match state: minute, net-worth lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA compares like with like. Unlike win rates it says nothing about the buyer&#39;s skill beyond that situation.  **How to read a row:** &#x60;wpa &#x3D; 1.5&#x60; means the buyer&#39;s team won 1.5 percentage points more often than with the other items bought in the same situations. &#x60;wpa_low&#x60;..&#x60;wpa_high&#x60; is the interval and &#x60;grade&#x60; summarises it.  **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range. &#x60;item_ids&#x60; and &#x60;min_purchases&#x60; only select rows.  **Buckets:** &#x60;bucket&#x60; groups the rows by hero, rank tier, start day / week / month, game time or the buyer&#39;s win probability (see the parameter). Time periods and rank tiers are compared within themselves; with &#x60;bucket&#x3D;hero&#x60; a hero × item value is shrunk toward the item&#39;s, so rare pairs are not noise.  **Age decay:** by default a day&#39;s purchases weigh less the older they are, with a half-life calibrated daily from how fast item values drift, so changes from a patch show up within days. &#x60;half_life_days&#x3D;0&#x60; turns it off.  Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.  Results are cached for **1 hour** based on the combination of query parameters provided.  ### Rate Limits: &gt; These limits are **shared by all analytics endpoints, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on &#x60;GET /v1/matches/metadata&#x60; and 1.5 times on &#x60;POST /v1/graphql&#x60;, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bucket">Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)</param>
+        /// <param name="minUnixTimestamp">Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)</param>
+        /// <param name="maxUnixTimestamp">Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)</param>
+        /// <param name="halfLifeDays">Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)</param>
+        /// <param name="minAverageBadge">Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)</param>
+        /// <param name="maxAverageBadge">See &#x60;min_average_badge&#x60;. (optional)</param>
+        /// <param name="heroIds">Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)</param>
+        /// <param name="minBoughtAtS">Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)</param>
+        /// <param name="maxBoughtAtS">Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)</param>
+        /// <param name="itemIds">Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)</param>
+        /// <param name="minPurchases">Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IItemWpaStatsApiResponse"/>&gt;</returns>
+        Task<IItemWpaStatsApiResponse> ItemWpaStatsAsync(Option<string> bucket = default, Option<long?> minUnixTimestamp = default, Option<long?> maxUnixTimestamp = default, Option<double?> halfLifeDays = default, Option<int?> minAverageBadge = default, Option<int?> maxAverageBadge = default, Option<string?> heroIds = default, Option<long?> minBoughtAtS = default, Option<long?> maxBoughtAtS = default, Option<string?> itemIds = default, Option<long?> minPurchases = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Item WPA Stats
+        /// </summary>
+        /// <remarks>
+        ///  How much each item helps its buyer&#39;s team win: **win probability added (WPA)**, in percentage points.  A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10 minutes) and win probability of the buyer&#39;s team when it was bought (estimated from the match state: minute, net-worth lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA compares like with like. Unlike win rates it says nothing about the buyer&#39;s skill beyond that situation.  **How to read a row:** &#x60;wpa &#x3D; 1.5&#x60; means the buyer&#39;s team won 1.5 percentage points more often than with the other items bought in the same situations. &#x60;wpa_low&#x60;..&#x60;wpa_high&#x60; is the interval and &#x60;grade&#x60; summarises it.  **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range. &#x60;item_ids&#x60; and &#x60;min_purchases&#x60; only select rows.  **Buckets:** &#x60;bucket&#x60; groups the rows by hero, rank tier, start day / week / month, game time or the buyer&#39;s win probability (see the parameter). Time periods and rank tiers are compared within themselves; with &#x60;bucket&#x3D;hero&#x60; a hero × item value is shrunk toward the item&#39;s, so rare pairs are not noise.  **Age decay:** by default a day&#39;s purchases weigh less the older they are, with a half-life calibrated daily from how fast item values drift, so changes from a patch show up within days. &#x60;half_life_days&#x3D;0&#x60; turns it off.  Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.  Results are cached for **1 hour** based on the combination of query parameters provided.  ### Rate Limits: &gt; These limits are **shared by all analytics endpoints, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on &#x60;GET /v1/matches/metadata&#x60; and 1.5 times on &#x60;POST /v1/graphql&#x60;, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
+        /// </remarks>
+        /// <param name="bucket">Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)</param>
+        /// <param name="minUnixTimestamp">Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)</param>
+        /// <param name="maxUnixTimestamp">Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)</param>
+        /// <param name="halfLifeDays">Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)</param>
+        /// <param name="minAverageBadge">Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)</param>
+        /// <param name="maxAverageBadge">See &#x60;min_average_badge&#x60;. (optional)</param>
+        /// <param name="heroIds">Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)</param>
+        /// <param name="minBoughtAtS">Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)</param>
+        /// <param name="maxBoughtAtS">Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)</param>
+        /// <param name="itemIds">Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)</param>
+        /// <param name="minPurchases">Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IItemWpaStatsApiResponse"/>?&gt;</returns>
+        Task<IItemWpaStatsApiResponse?> ItemWpaStatsOrDefaultAsync(Option<string> bucket = default, Option<long?> minUnixTimestamp = default, Option<long?> maxUnixTimestamp = default, Option<double?> halfLifeDays = default, Option<int?> minAverageBadge = default, Option<int?> maxAverageBadge = default, Option<string?> heroIds = default, Option<long?> minBoughtAtS = default, Option<long?> maxBoughtAtS = default, Option<string?> itemIds = default, Option<long?> minPurchases = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Kill Death Stats
         /// </summary>
         /// <remarks>
@@ -1977,6 +2020,30 @@ namespace DeadlockApiClient.Api
     }
 
     /// <summary>
+    /// The <see cref="IItemWpaStatsApiResponse"/>
+    /// </summary>
+    public interface IItemWpaStatsApiResponse : DeadlockApiClient.Client.IApiResponse, IOk<List<ItemWpaStats>?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IKillDeathStatsApiResponse"/>
     /// </summary>
     public interface IKillDeathStatsApiResponse : DeadlockApiClient.Client.IApiResponse, IOk<List<KillDeathStats>?>
@@ -2503,6 +2570,26 @@ namespace DeadlockApiClient.Api
         internal void ExecuteOnErrorItemStats(Exception exception)
         {
             OnErrorItemStats?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnItemWpaStats;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorItemWpaStats;
+
+        internal void ExecuteOnItemWpaStats(AnalyticsApi.ItemWpaStatsApiResponse apiResponse)
+        {
+            OnItemWpaStats?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorItemWpaStats(Exception exception)
+        {
+            OnErrorItemWpaStats?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -10635,6 +10722,367 @@ namespace DeadlockApiClient.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk([NotNullWhen(true)]out List<ItemStats>? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatItemWpaStats(ref Option<string> bucket, ref Option<long?> minUnixTimestamp, ref Option<long?> maxUnixTimestamp, ref Option<double?> halfLifeDays, ref Option<int?> minAverageBadge, ref Option<int?> maxAverageBadge, ref Option<string?> heroIds, ref Option<long?> minBoughtAtS, ref Option<long?> maxBoughtAtS, ref Option<string?> itemIds, ref Option<long?> minPurchases);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="bucket"></param>
+        /// <returns></returns>
+        private void ValidateItemWpaStats(Option<string> bucket)
+        {
+            if (bucket.IsSet && bucket.Value == null)
+                throw new ArgumentNullException(nameof(bucket));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="bucket"></param>
+        /// <param name="minUnixTimestamp"></param>
+        /// <param name="maxUnixTimestamp"></param>
+        /// <param name="halfLifeDays"></param>
+        /// <param name="minAverageBadge"></param>
+        /// <param name="maxAverageBadge"></param>
+        /// <param name="heroIds"></param>
+        /// <param name="minBoughtAtS"></param>
+        /// <param name="maxBoughtAtS"></param>
+        /// <param name="itemIds"></param>
+        /// <param name="minPurchases"></param>
+        private void AfterItemWpaStatsDefaultImplementation(IItemWpaStatsApiResponse apiResponseLocalVar, Option<string> bucket, Option<long?> minUnixTimestamp, Option<long?> maxUnixTimestamp, Option<double?> halfLifeDays, Option<int?> minAverageBadge, Option<int?> maxAverageBadge, Option<string?> heroIds, Option<long?> minBoughtAtS, Option<long?> maxBoughtAtS, Option<string?> itemIds, Option<long?> minPurchases)
+        {
+            bool suppressDefaultLog = false;
+            AfterItemWpaStats(ref suppressDefaultLog, apiResponseLocalVar, bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, minPurchases);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="bucket"></param>
+        /// <param name="minUnixTimestamp"></param>
+        /// <param name="maxUnixTimestamp"></param>
+        /// <param name="halfLifeDays"></param>
+        /// <param name="minAverageBadge"></param>
+        /// <param name="maxAverageBadge"></param>
+        /// <param name="heroIds"></param>
+        /// <param name="minBoughtAtS"></param>
+        /// <param name="maxBoughtAtS"></param>
+        /// <param name="itemIds"></param>
+        /// <param name="minPurchases"></param>
+        partial void AfterItemWpaStats(ref bool suppressDefaultLog, IItemWpaStatsApiResponse apiResponseLocalVar, Option<string> bucket, Option<long?> minUnixTimestamp, Option<long?> maxUnixTimestamp, Option<double?> halfLifeDays, Option<int?> minAverageBadge, Option<int?> maxAverageBadge, Option<string?> heroIds, Option<long?> minBoughtAtS, Option<long?> maxBoughtAtS, Option<string?> itemIds, Option<long?> minPurchases);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="bucket"></param>
+        /// <param name="minUnixTimestamp"></param>
+        /// <param name="maxUnixTimestamp"></param>
+        /// <param name="halfLifeDays"></param>
+        /// <param name="minAverageBadge"></param>
+        /// <param name="maxAverageBadge"></param>
+        /// <param name="heroIds"></param>
+        /// <param name="minBoughtAtS"></param>
+        /// <param name="maxBoughtAtS"></param>
+        /// <param name="itemIds"></param>
+        /// <param name="minPurchases"></param>
+        private void OnErrorItemWpaStatsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> bucket, Option<long?> minUnixTimestamp, Option<long?> maxUnixTimestamp, Option<double?> halfLifeDays, Option<int?> minAverageBadge, Option<int?> maxAverageBadge, Option<string?> heroIds, Option<long?> minBoughtAtS, Option<long?> maxBoughtAtS, Option<string?> itemIds, Option<long?> minPurchases)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorItemWpaStats(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, minPurchases);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="bucket"></param>
+        /// <param name="minUnixTimestamp"></param>
+        /// <param name="maxUnixTimestamp"></param>
+        /// <param name="halfLifeDays"></param>
+        /// <param name="minAverageBadge"></param>
+        /// <param name="maxAverageBadge"></param>
+        /// <param name="heroIds"></param>
+        /// <param name="minBoughtAtS"></param>
+        /// <param name="maxBoughtAtS"></param>
+        /// <param name="itemIds"></param>
+        /// <param name="minPurchases"></param>
+        partial void OnErrorItemWpaStats(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> bucket, Option<long?> minUnixTimestamp, Option<long?> maxUnixTimestamp, Option<double?> halfLifeDays, Option<int?> minAverageBadge, Option<int?> maxAverageBadge, Option<string?> heroIds, Option<long?> minBoughtAtS, Option<long?> maxBoughtAtS, Option<string?> itemIds, Option<long?> minPurchases);
+
+        /// <summary>
+        /// Item WPA Stats  How much each item helps its buyer&#39;s team win: **win probability added (WPA)**, in percentage points.  A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10 minutes) and win probability of the buyer&#39;s team when it was bought (estimated from the match state: minute, net-worth lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA compares like with like. Unlike win rates it says nothing about the buyer&#39;s skill beyond that situation.  **How to read a row:** &#x60;wpa &#x3D; 1.5&#x60; means the buyer&#39;s team won 1.5 percentage points more often than with the other items bought in the same situations. &#x60;wpa_low&#x60;..&#x60;wpa_high&#x60; is the interval and &#x60;grade&#x60; summarises it.  **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range. &#x60;item_ids&#x60; and &#x60;min_purchases&#x60; only select rows.  **Buckets:** &#x60;bucket&#x60; groups the rows by hero, rank tier, start day / week / month, game time or the buyer&#39;s win probability (see the parameter). Time periods and rank tiers are compared within themselves; with &#x60;bucket&#x3D;hero&#x60; a hero × item value is shrunk toward the item&#39;s, so rare pairs are not noise.  **Age decay:** by default a day&#39;s purchases weigh less the older they are, with a half-life calibrated daily from how fast item values drift, so changes from a patch show up within days. &#x60;half_life_days&#x3D;0&#x60; turns it off.  Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.  Results are cached for **1 hour** based on the combination of query parameters provided.  ### Rate Limits: &gt; These limits are **shared by all analytics endpoints, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on &#x60;GET /v1/matches/metadata&#x60; and 1.5 times on &#x60;POST /v1/graphql&#x60;, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
+        /// </summary>
+        /// <param name="bucket">Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)</param>
+        /// <param name="minUnixTimestamp">Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)</param>
+        /// <param name="maxUnixTimestamp">Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)</param>
+        /// <param name="halfLifeDays">Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)</param>
+        /// <param name="minAverageBadge">Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)</param>
+        /// <param name="maxAverageBadge">See &#x60;min_average_badge&#x60;. (optional)</param>
+        /// <param name="heroIds">Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)</param>
+        /// <param name="minBoughtAtS">Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)</param>
+        /// <param name="maxBoughtAtS">Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)</param>
+        /// <param name="itemIds">Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)</param>
+        /// <param name="minPurchases">Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IItemWpaStatsApiResponse"/>&gt;</returns>
+        public async Task<IItemWpaStatsApiResponse?> ItemWpaStatsOrDefaultAsync(Option<string> bucket = default, Option<long?> minUnixTimestamp = default, Option<long?> maxUnixTimestamp = default, Option<double?> halfLifeDays = default, Option<int?> minAverageBadge = default, Option<int?> maxAverageBadge = default, Option<string?> heroIds = default, Option<long?> minBoughtAtS = default, Option<long?> maxBoughtAtS = default, Option<string?> itemIds = default, Option<long?> minPurchases = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await ItemWpaStatsAsync(bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, minPurchases, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Item WPA Stats  How much each item helps its buyer&#39;s team win: **win probability added (WPA)**, in percentage points.  A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10 minutes) and win probability of the buyer&#39;s team when it was bought (estimated from the match state: minute, net-worth lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA compares like with like. Unlike win rates it says nothing about the buyer&#39;s skill beyond that situation.  **How to read a row:** &#x60;wpa &#x3D; 1.5&#x60; means the buyer&#39;s team won 1.5 percentage points more often than with the other items bought in the same situations. &#x60;wpa_low&#x60;..&#x60;wpa_high&#x60; is the interval and &#x60;grade&#x60; summarises it.  **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range. &#x60;item_ids&#x60; and &#x60;min_purchases&#x60; only select rows.  **Buckets:** &#x60;bucket&#x60; groups the rows by hero, rank tier, start day / week / month, game time or the buyer&#39;s win probability (see the parameter). Time periods and rank tiers are compared within themselves; with &#x60;bucket&#x3D;hero&#x60; a hero × item value is shrunk toward the item&#39;s, so rare pairs are not noise.  **Age decay:** by default a day&#39;s purchases weigh less the older they are, with a half-life calibrated daily from how fast item values drift, so changes from a patch show up within days. &#x60;half_life_days&#x3D;0&#x60; turns it off.  Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.  Results are cached for **1 hour** based on the combination of query parameters provided.  ### Rate Limits: &gt; These limits are **shared by all analytics endpoints, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on &#x60;GET /v1/matches/metadata&#x60; and 1.5 times on &#x60;POST /v1/graphql&#x60;, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bucket">Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)</param>
+        /// <param name="minUnixTimestamp">Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)</param>
+        /// <param name="maxUnixTimestamp">Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)</param>
+        /// <param name="halfLifeDays">Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)</param>
+        /// <param name="minAverageBadge">Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)</param>
+        /// <param name="maxAverageBadge">See &#x60;min_average_badge&#x60;. (optional)</param>
+        /// <param name="heroIds">Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)</param>
+        /// <param name="minBoughtAtS">Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)</param>
+        /// <param name="maxBoughtAtS">Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)</param>
+        /// <param name="itemIds">Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)</param>
+        /// <param name="minPurchases">Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IItemWpaStatsApiResponse"/>&gt;</returns>
+        public async Task<IItemWpaStatsApiResponse> ItemWpaStatsAsync(Option<string> bucket = default, Option<long?> minUnixTimestamp = default, Option<long?> maxUnixTimestamp = default, Option<double?> halfLifeDays = default, Option<int?> minAverageBadge = default, Option<int?> maxAverageBadge = default, Option<string?> heroIds = default, Option<long?> minBoughtAtS = default, Option<long?> maxBoughtAtS = default, Option<string?> itemIds = default, Option<long?> minPurchases = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateItemWpaStats(bucket);
+
+                FormatItemWpaStats(ref bucket, ref minUnixTimestamp, ref maxUnixTimestamp, ref halfLifeDays, ref minAverageBadge, ref maxAverageBadge, ref heroIds, ref minBoughtAtS, ref maxBoughtAtS, ref itemIds, ref minPurchases);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/v1/analytics/item-wpa-stats"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/v1/analytics/item-wpa-stats");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (bucket.IsSet)
+                        parseQueryStringLocalVar["bucket"] = ClientUtils.ParameterToString(bucket.Value);
+
+                    if (minUnixTimestamp.IsSet)
+                        parseQueryStringLocalVar["min_unix_timestamp"] = ClientUtils.ParameterToString(minUnixTimestamp.Value);
+
+                    if (maxUnixTimestamp.IsSet)
+                        parseQueryStringLocalVar["max_unix_timestamp"] = ClientUtils.ParameterToString(maxUnixTimestamp.Value);
+
+                    if (halfLifeDays.IsSet)
+                        parseQueryStringLocalVar["half_life_days"] = ClientUtils.ParameterToString(halfLifeDays.Value);
+
+                    if (minAverageBadge.IsSet)
+                        parseQueryStringLocalVar["min_average_badge"] = ClientUtils.ParameterToString(minAverageBadge.Value);
+
+                    if (maxAverageBadge.IsSet)
+                        parseQueryStringLocalVar["max_average_badge"] = ClientUtils.ParameterToString(maxAverageBadge.Value);
+
+                    if (heroIds.IsSet)
+                        parseQueryStringLocalVar["hero_ids"] = ClientUtils.ParameterToString(heroIds.Value);
+
+                    if (minBoughtAtS.IsSet)
+                        parseQueryStringLocalVar["min_bought_at_s"] = ClientUtils.ParameterToString(minBoughtAtS.Value);
+
+                    if (maxBoughtAtS.IsSet)
+                        parseQueryStringLocalVar["max_bought_at_s"] = ClientUtils.ParameterToString(maxBoughtAtS.Value);
+
+                    if (itemIds.IsSet)
+                        parseQueryStringLocalVar["item_ids"] = ClientUtils.ParameterToString(itemIds.Value);
+
+                    if (minPurchases.IsSet)
+                        parseQueryStringLocalVar["min_purchases"] = ClientUtils.ParameterToString(minPurchases.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ItemWpaStatsApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/v1/analytics/item-wpa-stats", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterItemWpaStatsDefaultImplementation(apiResponseLocalVar, bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, minPurchases);
+
+                        Events.ExecuteOnItemWpaStats(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorItemWpaStatsDefaultImplementation(e, "/v1/analytics/item-wpa-stats", uriBuilderLocalVar.Path, bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, minPurchases);
+                Events.ExecuteOnErrorItemWpaStats(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="ItemWpaStatsApiResponse"/>
+        /// </summary>
+        public partial class ItemWpaStatsApiResponse : DeadlockApiClient.Client.ApiResponse, IItemWpaStatsApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<AnalyticsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="ItemWpaStatsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ItemWpaStatsApiResponse(ILogger<AnalyticsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="ItemWpaStatsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ItemWpaStatsApiResponse(ILogger<AnalyticsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public List<ItemWpaStats>? Ok()
+            {
+                bool suppressDefault = false;
+                List<ItemWpaStats>? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private List<ItemWpaStats>? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<List<ItemWpaStats>>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref List<ItemWpaStats>? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out List<ItemWpaStats>? result)
             {
                 result = null;
 

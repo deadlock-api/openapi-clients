@@ -159,6 +159,13 @@ class TestAnalyticsApi(unittest.TestCase):
         """
         pass
 
+    def test_item_wpa_stats(self) -> None:
+        """Test case for item_wpa_stats
+
+        Item WPA Stats
+        """
+        pass
+
     def test_kill_death_stats(self) -> None:
         """Test case for kill_death_stats
 

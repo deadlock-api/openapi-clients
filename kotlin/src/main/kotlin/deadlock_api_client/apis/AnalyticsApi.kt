@@ -45,6 +45,7 @@ import deadlock_api_client.models.HeroSynergyStats
 import deadlock_api_client.models.ItemFlowStats
 import deadlock_api_client.models.ItemPermutationStats
 import deadlock_api_client.models.ItemStats
+import deadlock_api_client.models.ItemWpaStats
 import deadlock_api_client.models.KillDeathStats
 import deadlock_api_client.models.LaneMatchupStats
 import deadlock_api_client.models.LaneSoulCurve
@@ -4122,6 +4123,167 @@ open class AnalyticsApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/analytics/item-stats",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = false,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter bucket
+     */
+     enum class BucketItemWpaStats(val value: kotlin.String) {
+         @Json(name = "no_bucket") no_bucket("no_bucket"),
+         @Json(name = "hero") hero("hero"),
+         @Json(name = "avg_badge") avg_badge("avg_badge"),
+         @Json(name = "start_time_day") start_time_day("start_time_day"),
+         @Json(name = "start_time_week") start_time_week("start_time_week"),
+         @Json(name = "start_time_month") start_time_month("start_time_month"),
+         @Json(name = "game_time_min") game_time_min("game_time_min"),
+         @Json(name = "win_probability") win_probability("win_probability");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /v1/analytics/item-wpa-stats
+     * Item WPA Stats
+     *  How much each item helps its buyer&#39;s team win: **win probability added (WPA)**, in percentage points.  A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10 minutes) and win probability of the buyer&#39;s team when it was bought (estimated from the match state: minute, net-worth lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA compares like with like. Unlike win rates it says nothing about the buyer&#39;s skill beyond that situation.  **How to read a row:** &#x60;wpa &#x3D; 1.5&#x60; means the buyer&#39;s team won 1.5 percentage points more often than with the other items bought in the same situations. &#x60;wpa_low&#x60;..&#x60;wpa_high&#x60; is the interval and &#x60;grade&#x60; summarises it.  **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range. &#x60;item_ids&#x60; and &#x60;min_purchases&#x60; only select rows.  **Buckets:** &#x60;bucket&#x60; groups the rows by hero, rank tier, start day / week / month, game time or the buyer&#39;s win probability (see the parameter). Time periods and rank tiers are compared within themselves; with &#x60;bucket&#x3D;hero&#x60; a hero × item value is shrunk toward the item&#39;s, so rare pairs are not noise.  **Age decay:** by default a day&#39;s purchases weigh less the older they are, with a half-life calibrated daily from how fast item values drift, so changes from a patch show up within days. &#x60;half_life_days&#x3D;0&#x60; turns it off.  Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.  Results are cached for **1 hour** based on the combination of query parameters provided.  ### Rate Limits: &gt; These limits are **shared by all analytics endpoints, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on &#x60;GET /v1/matches/metadata&#x60; and 1.5 times on &#x60;POST /v1/graphql&#x60;, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | ---- | ----- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
+     * @param bucket Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)
+     * @param minUnixTimestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200L)
+     * @param maxUnixTimestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)
+     * @param halfLifeDays Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+     * @param minAverageBadge Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)
+     * @param maxAverageBadge See &#x60;min_average_badge&#x60;. (optional)
+     * @param heroIds Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)
+     * @param minBoughtAtS Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
+     * @param maxBoughtAtS Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
+     * @param itemIds Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param minPurchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20L)
+     * @return kotlin.collections.List<ItemWpaStats>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun itemWpaStats(bucket: BucketItemWpaStats? = null, minUnixTimestamp: kotlin.Long? = 1793491200L, maxUnixTimestamp: kotlin.Long? = null, halfLifeDays: kotlin.Double? = null, minAverageBadge: kotlin.Int? = null, maxAverageBadge: kotlin.Int? = null, heroIds: kotlin.String? = null, minBoughtAtS: kotlin.Long? = null, maxBoughtAtS: kotlin.Long? = null, itemIds: kotlin.String? = null, minPurchases: kotlin.Long? = 20L) : kotlin.collections.List<ItemWpaStats> {
+        val localVarResponse = itemWpaStatsWithHttpInfo(bucket = bucket, minUnixTimestamp = minUnixTimestamp, maxUnixTimestamp = maxUnixTimestamp, halfLifeDays = halfLifeDays, minAverageBadge = minAverageBadge, maxAverageBadge = maxAverageBadge, heroIds = heroIds, minBoughtAtS = minBoughtAtS, maxBoughtAtS = maxBoughtAtS, itemIds = itemIds, minPurchases = minPurchases)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.List<ItemWpaStats>
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/analytics/item-wpa-stats
+     * Item WPA Stats
+     *  How much each item helps its buyer&#39;s team win: **win probability added (WPA)**, in percentage points.  A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10 minutes) and win probability of the buyer&#39;s team when it was bought (estimated from the match state: minute, net-worth lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA compares like with like. Unlike win rates it says nothing about the buyer&#39;s skill beyond that situation.  **How to read a row:** &#x60;wpa &#x3D; 1.5&#x60; means the buyer&#39;s team won 1.5 percentage points more often than with the other items bought in the same situations. &#x60;wpa_low&#x60;..&#x60;wpa_high&#x60; is the interval and &#x60;grade&#x60; summarises it.  **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range. &#x60;item_ids&#x60; and &#x60;min_purchases&#x60; only select rows.  **Buckets:** &#x60;bucket&#x60; groups the rows by hero, rank tier, start day / week / month, game time or the buyer&#39;s win probability (see the parameter). Time periods and rank tiers are compared within themselves; with &#x60;bucket&#x3D;hero&#x60; a hero × item value is shrunk toward the item&#39;s, so rare pairs are not noise.  **Age decay:** by default a day&#39;s purchases weigh less the older they are, with a half-life calibrated daily from how fast item values drift, so changes from a patch show up within days. &#x60;half_life_days&#x3D;0&#x60; turns it off.  Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.  Results are cached for **1 hour** based on the combination of query parameters provided.  ### Rate Limits: &gt; These limits are **shared by all analytics endpoints, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on &#x60;GET /v1/matches/metadata&#x60; and 1.5 times on &#x60;POST /v1/graphql&#x60;, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | ---- | ----- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
+     * @param bucket Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)
+     * @param minUnixTimestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200L)
+     * @param maxUnixTimestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)
+     * @param halfLifeDays Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+     * @param minAverageBadge Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)
+     * @param maxAverageBadge See &#x60;min_average_badge&#x60;. (optional)
+     * @param heroIds Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)
+     * @param minBoughtAtS Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
+     * @param maxBoughtAtS Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
+     * @param itemIds Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param minPurchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20L)
+     * @return ApiResponse<kotlin.collections.List<ItemWpaStats>?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun itemWpaStatsWithHttpInfo(bucket: BucketItemWpaStats?, minUnixTimestamp: kotlin.Long?, maxUnixTimestamp: kotlin.Long?, halfLifeDays: kotlin.Double?, minAverageBadge: kotlin.Int?, maxAverageBadge: kotlin.Int?, heroIds: kotlin.String?, minBoughtAtS: kotlin.Long?, maxBoughtAtS: kotlin.Long?, itemIds: kotlin.String?, minPurchases: kotlin.Long?) : ApiResponse<kotlin.collections.List<ItemWpaStats>?> {
+        val localVariableConfig = itemWpaStatsRequestConfig(bucket = bucket, minUnixTimestamp = minUnixTimestamp, maxUnixTimestamp = maxUnixTimestamp, halfLifeDays = halfLifeDays, minAverageBadge = minAverageBadge, maxAverageBadge = maxAverageBadge, heroIds = heroIds, minBoughtAtS = minBoughtAtS, maxBoughtAtS = maxBoughtAtS, itemIds = itemIds, minPurchases = minPurchases)
+
+        return request<Unit, kotlin.collections.List<ItemWpaStats>>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation itemWpaStats
+     *
+     * @param bucket Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)
+     * @param minUnixTimestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200L)
+     * @param maxUnixTimestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)
+     * @param halfLifeDays Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+     * @param minAverageBadge Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)
+     * @param maxAverageBadge See &#x60;min_average_badge&#x60;. (optional)
+     * @param heroIds Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)
+     * @param minBoughtAtS Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
+     * @param maxBoughtAtS Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
+     * @param itemIds Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param minPurchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20L)
+     * @return RequestConfig
+     */
+    fun itemWpaStatsRequestConfig(bucket: BucketItemWpaStats?, minUnixTimestamp: kotlin.Long?, maxUnixTimestamp: kotlin.Long?, halfLifeDays: kotlin.Double?, minAverageBadge: kotlin.Int?, maxAverageBadge: kotlin.Int?, heroIds: kotlin.String?, minBoughtAtS: kotlin.Long?, maxBoughtAtS: kotlin.Long?, itemIds: kotlin.String?, minPurchases: kotlin.Long?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (bucket != null) {
+                    put("bucket", listOf(bucket.value))
+                }
+                if (minUnixTimestamp != null) {
+                    put("min_unix_timestamp", listOf(minUnixTimestamp.toString()))
+                }
+                if (maxUnixTimestamp != null) {
+                    put("max_unix_timestamp", listOf(maxUnixTimestamp.toString()))
+                }
+                if (halfLifeDays != null) {
+                    put("half_life_days", listOf(halfLifeDays.toString()))
+                }
+                if (minAverageBadge != null) {
+                    put("min_average_badge", listOf(minAverageBadge.toString()))
+                }
+                if (maxAverageBadge != null) {
+                    put("max_average_badge", listOf(maxAverageBadge.toString()))
+                }
+                if (heroIds != null) {
+                    put("hero_ids", listOf(heroIds.toString()))
+                }
+                if (minBoughtAtS != null) {
+                    put("min_bought_at_s", listOf(minBoughtAtS.toString()))
+                }
+                if (maxBoughtAtS != null) {
+                    put("max_bought_at_s", listOf(maxBoughtAtS.toString()))
+                }
+                if (itemIds != null) {
+                    put("item_ids", listOf(itemIds.toString()))
+                }
+                if (minPurchases != null) {
+                    put("min_purchases", listOf(minPurchases.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/analytics/item-wpa-stats",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = false,

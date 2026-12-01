@@ -165,6 +165,7 @@ deadlock_api_client/models/item_stats.py
 deadlock_api_client/models/item_tooltip_backer.py
 deadlock_api_client/models/item_tooltip_backers.py
 deadlock_api_client/models/item_type.py
+deadlock_api_client/models/item_wpa_stats.py
 deadlock_api_client/models/job_status.py
 deadlock_api_client/models/kill_death_stats.py
 deadlock_api_client/models/lane_info.py
@@ -292,6 +293,7 @@ deadlock_api_client/models/vertical_recoil.py
 deadlock_api_client/models/viewport.py
 deadlock_api_client/models/weapon.py
 deadlock_api_client/models/weapon_info.py
+deadlock_api_client/models/wpa_grade.py
 deadlock_api_client/models/ziplane_path.py
 deadlock_api_client/py.typed
 deadlock_api_client/rest.py
@@ -435,6 +437,7 @@ docs/ItemStats.md
 docs/ItemTooltipBacker.md
 docs/ItemTooltipBackers.md
 docs/ItemType.md
+docs/ItemWpaStats.md
 docs/ItemsApi.md
 docs/JobStatus.md
 docs/KillDeathStats.md
@@ -576,6 +579,7 @@ docs/VerticalRecoil.md
 docs/Viewport.md
 docs/Weapon.md
 docs/WeaponInfo.md
+docs/WpaGrade.md
 docs/ZiplanePath.md
 git_push.sh
 pyproject.toml
@@ -724,6 +728,7 @@ test/test_item_stats.py
 test/test_item_tooltip_backer.py
 test/test_item_tooltip_backers.py
 test/test_item_type.py
+test/test_item_wpa_stats.py
 test/test_items_api.py
 test/test_job_status.py
 test/test_kill_death_stats.py
@@ -865,5 +870,6 @@ test/test_vertical_recoil.py
 test/test_viewport.py
 test/test_weapon.py
 test/test_weapon_info.py
+test/test_wpa_grade.py
 test/test_ziplane_path.py
 tox.ini

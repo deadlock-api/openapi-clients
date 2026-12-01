@@ -300,6 +300,18 @@ class AnalyticsApiTest extends TestCase
     }
 
     /**
+     * Test case for itemWpaStats
+     *
+     * Item WPA Stats.
+     *
+     */
+    public function testItemWpaStats()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for killDeathStats
      *
      * Kill Death Stats.

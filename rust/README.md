@@ -72,6 +72,7 @@ Class | Method | HTTP request | Description
 *AnalyticsApi* | [**item_flow_stats**](docs/AnalyticsApi.md#item_flow_stats) | **GET** /v1/analytics/item-flow-stats | Item Flow Stats
 *AnalyticsApi* | [**item_permutation_stats**](docs/AnalyticsApi.md#item_permutation_stats) | **GET** /v1/analytics/item-permutation-stats | Item Permutation Stats
 *AnalyticsApi* | [**item_stats**](docs/AnalyticsApi.md#item_stats) | **GET** /v1/analytics/item-stats | Item Stats
+*AnalyticsApi* | [**item_wpa_stats**](docs/AnalyticsApi.md#item_wpa_stats) | **GET** /v1/analytics/item-wpa-stats | Item WPA Stats
 *AnalyticsApi* | [**kill_death_stats**](docs/AnalyticsApi.md#kill_death_stats) | **GET** /v1/analytics/kill-death-stats | Kill Death Stats
 *AnalyticsApi* | [**lane_matchup_stats**](docs/AnalyticsApi.md#lane_matchup_stats) | **GET** /v1/analytics/lane-matchup-stats | Lane Matchup Stats (Subject to Change)
 *AnalyticsApi* | [**lane_soul_curve**](docs/AnalyticsApi.md#lane_soul_curve) | **GET** /v1/analytics/lane-soul-curve | Lane Soul Curve (Subject to Change)
@@ -306,6 +307,7 @@ Class | Method | HTTP request | Description
  - [ItemTooltipBacker](docs/ItemTooltipBacker.md)
  - [ItemTooltipBackers](docs/ItemTooltipBackers.md)
  - [ItemType](docs/ItemType.md)
+ - [ItemWpaStats](docs/ItemWpaStats.md)
  - [JobStatus](docs/JobStatus.md)
  - [KillDeathStats](docs/KillDeathStats.md)
  - [LaneInfo](docs/LaneInfo.md)
@@ -433,6 +435,7 @@ Class | Method | HTTP request | Description
  - [Viewport](docs/Viewport.md)
  - [Weapon](docs/Weapon.md)
  - [WeaponInfo](docs/WeaponInfo.md)
+ - [WpaGrade](docs/WpaGrade.md)
  - [ZiplanePath](docs/ZiplanePath.md)
 
 

@@ -195,6 +195,8 @@ namespace DeadlockApiClient.Client
                 return StatsUsageFlagValueConverter.ToJsonValue(statsUsageFlag);
             if (obj is VariableCategory variableCategory)
                 return VariableCategoryValueConverter.ToJsonValue(variableCategory);
+            if (obj is WpaGrade wpaGrade)
+                return WpaGradeValueConverter.ToJsonValue(wpaGrade);
             if (obj is ICollection collection)
             {
                 List<string?> entries = new();

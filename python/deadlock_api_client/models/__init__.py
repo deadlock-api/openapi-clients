@@ -136,6 +136,7 @@ from deadlock_api_client.models.item_stats import ItemStats
 from deadlock_api_client.models.item_tooltip_backer import ItemTooltipBacker
 from deadlock_api_client.models.item_tooltip_backers import ItemTooltipBackers
 from deadlock_api_client.models.item_type import ItemType
+from deadlock_api_client.models.item_wpa_stats import ItemWpaStats
 from deadlock_api_client.models.job_status import JobStatus
 from deadlock_api_client.models.kill_death_stats import KillDeathStats
 from deadlock_api_client.models.lane_info import LaneInfo
@@ -263,5 +264,6 @@ from deadlock_api_client.models.vertical_recoil import VerticalRecoil
 from deadlock_api_client.models.viewport import Viewport
 from deadlock_api_client.models.weapon import Weapon
 from deadlock_api_client.models.weapon_info import WeaponInfo
+from deadlock_api_client.models.wpa_grade import WpaGrade
 from deadlock_api_client.models.ziplane_path import ZiplanePath
 

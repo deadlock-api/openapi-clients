@@ -158,6 +158,7 @@ docs/models/ItemStats.md
 docs/models/ItemTooltipBacker.md
 docs/models/ItemTooltipBackers.md
 docs/models/ItemType.md
+docs/models/ItemWpaStats.md
 docs/models/JobStatus.md
 docs/models/KillDeathStats.md
 docs/models/LaneInfo.md
@@ -285,6 +286,7 @@ docs/models/VerticalRecoil.md
 docs/models/Viewport.md
 docs/models/Weapon.md
 docs/models/WeaponInfo.md
+docs/models/WpaGrade.md
 docs/models/ZiplanePath.md
 docs/scripts/git_push.ps1
 docs/scripts/git_push.sh
@@ -445,6 +447,7 @@ src/DeadlockApiClient.Test/Model/ItemTests.cs
 src/DeadlockApiClient.Test/Model/ItemTooltipBackerTests.cs
 src/DeadlockApiClient.Test/Model/ItemTooltipBackersTests.cs
 src/DeadlockApiClient.Test/Model/ItemTypeTests.cs
+src/DeadlockApiClient.Test/Model/ItemWpaStatsTests.cs
 src/DeadlockApiClient.Test/Model/JobStatusTests.cs
 src/DeadlockApiClient.Test/Model/KillDeathStatsTests.cs
 src/DeadlockApiClient.Test/Model/LaneInfoTests.cs
@@ -572,6 +575,7 @@ src/DeadlockApiClient.Test/Model/VerticalRecoilTests.cs
 src/DeadlockApiClient.Test/Model/ViewportTests.cs
 src/DeadlockApiClient.Test/Model/WeaponInfoTests.cs
 src/DeadlockApiClient.Test/Model/WeaponTests.cs
+src/DeadlockApiClient.Test/Model/WpaGradeTests.cs
 src/DeadlockApiClient.Test/Model/ZiplanePathTests.cs
 src/DeadlockApiClient.Test/README.md
 src/DeadlockApiClient/Api/AccoladesApi.cs
@@ -752,6 +756,7 @@ src/DeadlockApiClient/Model/ItemStats.cs
 src/DeadlockApiClient/Model/ItemTooltipBacker.cs
 src/DeadlockApiClient/Model/ItemTooltipBackers.cs
 src/DeadlockApiClient/Model/ItemType.cs
+src/DeadlockApiClient/Model/ItemWpaStats.cs
 src/DeadlockApiClient/Model/JobStatus.cs
 src/DeadlockApiClient/Model/KillDeathStats.cs
 src/DeadlockApiClient/Model/LaneInfo.cs
@@ -879,5 +884,6 @@ src/DeadlockApiClient/Model/VerticalRecoil.cs
 src/DeadlockApiClient/Model/Viewport.cs
 src/DeadlockApiClient/Model/Weapon.cs
 src/DeadlockApiClient/Model/WeaponInfo.cs
+src/DeadlockApiClient/Model/WpaGrade.cs
 src/DeadlockApiClient/Model/ZiplanePath.cs
 src/DeadlockApiClient/README.md

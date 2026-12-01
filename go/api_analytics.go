@@ -6227,6 +6227,257 @@ func (a *AnalyticsAPIService) ItemStatsExecute(r ApiItemStatsRequest) ([]ItemSta
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiItemWpaStatsRequest struct {
+	ctx context.Context
+	ApiService *AnalyticsAPIService
+	bucket *string
+	minUnixTimestamp *int64
+	maxUnixTimestamp *int64
+	halfLifeDays *float64
+	minAverageBadge *int32
+	maxAverageBadge *int32
+	heroIds *string
+	minBoughtAtS *int64
+	maxBoughtAtS *int64
+	itemIds *string
+	minPurchases *int64
+}
+
+// Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;].
+func (r ApiItemWpaStatsRequest) Bucket(bucket string) ApiItemWpaStatsRequest {
+	r.bucket = &bucket
+	return r
+}
+
+// Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago.
+func (r ApiItemWpaStatsRequest) MinUnixTimestamp(minUnixTimestamp int64) ApiItemWpaStatsRequest {
+	r.minUnixTimestamp = &minUnixTimestamp
+	return r
+}
+
+// Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;.
+func (r ApiItemWpaStatsRequest) MaxUnixTimestamp(maxUnixTimestamp int64) ApiItemWpaStatsRequest {
+	r.maxUnixTimestamp = &maxUnixTimestamp
+	return r
+}
+
+// Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description).
+func (r ApiItemWpaStatsRequest) HalfLifeDays(halfLifeDays float64) ApiItemWpaStatsRequest {
+	r.halfLifeDays = &halfLifeDays
+	return r
+}
+
+// Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt;
+func (r ApiItemWpaStatsRequest) MinAverageBadge(minAverageBadge int32) ApiItemWpaStatsRequest {
+	r.minAverageBadge = &minAverageBadge
+	return r
+}
+
+// See &#x60;min_average_badge&#x60;.
+func (r ApiItemWpaStatsRequest) MaxAverageBadge(maxAverageBadge int32) ApiItemWpaStatsRequest {
+	r.maxAverageBadge = &maxAverageBadge
+	return r
+}
+
+// Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt;
+func (r ApiItemWpaStatsRequest) HeroIds(heroIds string) ApiItemWpaStatsRequest {
+	r.heroIds = &heroIds
+	return r
+}
+
+// Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;.
+func (r ApiItemWpaStatsRequest) MinBoughtAtS(minBoughtAtS int64) ApiItemWpaStatsRequest {
+	r.minBoughtAtS = &minBoughtAtS
+	return r
+}
+
+// Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;.
+func (r ApiItemWpaStatsRequest) MaxBoughtAtS(maxBoughtAtS int64) ApiItemWpaStatsRequest {
+	r.maxBoughtAtS = &maxBoughtAtS
+	return r
+}
+
+// Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt;
+func (r ApiItemWpaStatsRequest) ItemIds(itemIds string) ApiItemWpaStatsRequest {
+	r.itemIds = &itemIds
+	return r
+}
+
+// Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20.
+func (r ApiItemWpaStatsRequest) MinPurchases(minPurchases int64) ApiItemWpaStatsRequest {
+	r.minPurchases = &minPurchases
+	return r
+}
+
+func (r ApiItemWpaStatsRequest) Execute() ([]ItemWpaStats, *http.Response, error) {
+	return r.ApiService.ItemWpaStatsExecute(r)
+}
+
+/*
+ItemWpaStats Item WPA Stats
+
+
+How much each item helps its buyer's team win: **win probability added (WPA)**, in percentage points.
+
+A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10
+minutes) and win probability of the buyer's team when it was bought (estimated from the match state: minute, net-worth
+lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA
+compares like with like. Unlike win rates it says nothing about the buyer's skill beyond that situation.
+
+**How to read a row:** `wpa = 1.5` means the buyer's team won 1.5 percentage points more often than with the other
+items bought in the same situations. `wpa_low`..`wpa_high` is the interval and `grade` summarises it.
+
+**Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The
+comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range.
+`item_ids` and `min_purchases` only select rows.
+
+**Buckets:** `bucket` groups the rows by hero, rank tier, start day / week / month, game time or the buyer's win
+probability (see the parameter). Time periods and rank tiers are compared within themselves; with `bucket=hero` a
+hero × item value is shrunk toward the item's, so rare pairs are not noise.
+
+**Age decay:** by default a day's purchases weigh less the older they are, with a half-life calibrated daily from how
+fast item values drift, so changes from a patch show up within days. `half_life_days=0` turns it off.
+
+Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.
+
+Results are cached for **1 hour** based on the combination of query parameters provided.
+
+### Rate Limits:
+> These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
+| Type | Limit |
+| ---- | ----- |
+| IP | 26000 MB/min, 65000 MB/h |
+| Key | 104000 MB/min, 520000 MB/h |
+| Global | - |
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiItemWpaStatsRequest
+*/
+func (a *AnalyticsAPIService) ItemWpaStats(ctx context.Context) ApiItemWpaStatsRequest {
+	return ApiItemWpaStatsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return []ItemWpaStats
+func (a *AnalyticsAPIService) ItemWpaStatsExecute(r ApiItemWpaStatsRequest) ([]ItemWpaStats, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  []ItemWpaStats
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AnalyticsAPIService.ItemWpaStats")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/analytics/item-wpa-stats"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.bucket != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "bucket", r.bucket, "form", "")
+	}
+	if r.minUnixTimestamp != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "min_unix_timestamp", r.minUnixTimestamp, "form", "")
+	} else {
+		var defaultValue int64 = 1793491200
+		parameterAddToHeaderOrQuery(localVarQueryParams, "min_unix_timestamp", defaultValue, "form", "")
+		r.minUnixTimestamp = &defaultValue
+	}
+	if r.maxUnixTimestamp != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "max_unix_timestamp", r.maxUnixTimestamp, "form", "")
+	}
+	if r.halfLifeDays != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "half_life_days", r.halfLifeDays, "form", "")
+	}
+	if r.minAverageBadge != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "min_average_badge", r.minAverageBadge, "form", "")
+	}
+	if r.maxAverageBadge != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "max_average_badge", r.maxAverageBadge, "form", "")
+	}
+	if r.heroIds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hero_ids", r.heroIds, "form", "")
+	}
+	if r.minBoughtAtS != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "min_bought_at_s", r.minBoughtAtS, "form", "")
+	}
+	if r.maxBoughtAtS != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "max_bought_at_s", r.maxBoughtAtS, "form", "")
+	}
+	if r.itemIds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "item_ids", r.itemIds, "form", "")
+	}
+	if r.minPurchases != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "min_purchases", r.minPurchases, "form", "")
+	} else {
+		var defaultValue int64 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "min_purchases", defaultValue, "form", "")
+		r.minPurchases = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiKillDeathStatsRequest struct {
 	ctx context.Context
 	ApiService *AnalyticsAPIService

@@ -177,6 +177,7 @@ docs/ItemStats.md
 docs/ItemTooltipBacker.md
 docs/ItemTooltipBackers.md
 docs/ItemType.md
+docs/ItemWpaStats.md
 docs/ItemsApi.md
 docs/JobStatus.md
 docs/KillDeathStats.md
@@ -318,6 +319,7 @@ docs/VerticalRecoil.md
 docs/Viewport.md
 docs/Weapon.md
 docs/WeaponInfo.md
+docs/WpaGrade.md
 docs/ZiplanePath.md
 git_push.sh
 index.ts
@@ -444,6 +446,7 @@ models/item-stats.ts
 models/item-tooltip-backer.ts
 models/item-tooltip-backers.ts
 models/item-type.ts
+models/item-wpa-stats.ts
 models/item.ts
 models/job-status.ts
 models/kill-death-stats.ts
@@ -572,6 +575,7 @@ models/vertical-recoil.ts
 models/viewport.ts
 models/weapon-info.ts
 models/weapon.ts
+models/wpa-grade.ts
 models/ziplane-path.ts
 package.json
 tsconfig.esm.json

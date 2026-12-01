@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**ItemFlowStats**](AnalyticsAPI.md#ItemFlowStats) | **Get** /v1/analytics/item-flow-stats | Item Flow Stats
 [**ItemPermutationStats**](AnalyticsAPI.md#ItemPermutationStats) | **Get** /v1/analytics/item-permutation-stats | Item Permutation Stats
 [**ItemStats**](AnalyticsAPI.md#ItemStats) | **Get** /v1/analytics/item-stats | Item Stats
+[**ItemWpaStats**](AnalyticsAPI.md#ItemWpaStats) | **Get** /v1/analytics/item-wpa-stats | Item WPA Stats
 [**KillDeathStats**](AnalyticsAPI.md#KillDeathStats) | **Get** /v1/analytics/kill-death-stats | Kill Death Stats
 [**LaneMatchupStats**](AnalyticsAPI.md#LaneMatchupStats) | **Get** /v1/analytics/lane-matchup-stats | Lane Matchup Stats (Subject to Change)
 [**LaneSoulCurve**](AnalyticsAPI.md#LaneSoulCurve) | **Get** /v1/analytics/lane-soul-curve | Lane Soul Curve (Subject to Change)
@@ -1941,6 +1942,92 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**[]ItemStats**](ItemStats.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ItemWpaStats
+
+> []ItemWpaStats ItemWpaStats(ctx).Bucket(bucket).MinUnixTimestamp(minUnixTimestamp).MaxUnixTimestamp(maxUnixTimestamp).HalfLifeDays(halfLifeDays).MinAverageBadge(minAverageBadge).MaxAverageBadge(maxAverageBadge).HeroIds(heroIds).MinBoughtAtS(minBoughtAtS).MaxBoughtAtS(maxBoughtAtS).ItemIds(itemIds).MinPurchases(minPurchases).Execute()
+
+Item WPA Stats
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/deadlock-api/openapi-clients"
+)
+
+func main() {
+	bucket := "bucket_example" // string | Bucket allows you to group the stats by a specific field. See [`WpaBucket`]. (optional)
+	minUnixTimestamp := int64(789) // int64 | Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional) (default to 1793491200)
+	maxUnixTimestamp := int64(789) // int64 | Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after `min_unix_timestamp`. (optional)
+	halfLifeDays := float64(1.2) // float64 | Age decay: a day's purchases weigh `2^(-days before the last day / half_life_days)`, so the numbers follow balance changes without a hard cut. `0` weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+	minAverageBadge := int32(56) // int32 | Filter matches based on the average badge level (tier = first digits, subtier = last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: <https://api.deadlock-api.com/v1/assets/ranks> (optional)
+	maxAverageBadge := int32(56) // int32 | See `min_average_badge`. (optional)
+	heroIds := "heroIds_example" // string | Only purchases by these heroes, comma separated. Without `bucket=hero` this is the item's WPA among these heroes (compared with other purchases by these heroes). See more: <https://api.deadlock-api.com/v1/assets/heroes> (optional)
+	minBoughtAtS := int64(789) // int64 | Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within `[min_bought_at_s, max_bought_at_s)`. (optional)
+	maxBoughtAtS := int64(789) // int64 | Only purchases before this game time (seconds). See `min_bought_at_s`. (optional)
+	itemIds := "itemIds_example" // string | Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: <https://api.deadlock-api.com/v1/assets/items> (optional)
+	minPurchases := int64(789) // int64 | Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AnalyticsAPI.ItemWpaStats(context.Background()).Bucket(bucket).MinUnixTimestamp(minUnixTimestamp).MaxUnixTimestamp(maxUnixTimestamp).HalfLifeDays(halfLifeDays).MinAverageBadge(minAverageBadge).MaxAverageBadge(maxAverageBadge).HeroIds(heroIds).MinBoughtAtS(minBoughtAtS).MaxBoughtAtS(maxBoughtAtS).ItemIds(itemIds).MinPurchases(minPurchases).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AnalyticsAPI.ItemWpaStats``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ItemWpaStats`: []ItemWpaStats
+	fmt.Fprintf(os.Stdout, "Response from `AnalyticsAPI.ItemWpaStats`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiItemWpaStatsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bucket** | **string** | Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. | 
+ **minUnixTimestamp** | **int64** | Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. | [default to 1793491200]
+ **maxUnixTimestamp** | **int64** | Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. | 
+ **halfLifeDays** | **float64** | Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). | 
+ **minAverageBadge** | **int32** | Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; | 
+ **maxAverageBadge** | **int32** | See &#x60;min_average_badge&#x60;. | 
+ **heroIds** | **string** | Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; | 
+ **minBoughtAtS** | **int64** | Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. | 
+ **maxBoughtAtS** | **int64** | Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. | 
+ **itemIds** | **string** | Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; | 
+ **minPurchases** | **int64** | Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. | [default to 20]
+
+### Return type
+
+[**[]ItemWpaStats**](ItemWpaStats.md)
 
 ### Authorization
 

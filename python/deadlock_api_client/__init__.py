@@ -181,6 +181,7 @@ __all__ = [
     "ItemTooltipBacker",
     "ItemTooltipBackers",
     "ItemType",
+    "ItemWpaStats",
     "JobStatus",
     "KillDeathStats",
     "LaneInfo",
@@ -308,6 +309,7 @@ __all__ = [
     "Viewport",
     "Weapon",
     "WeaponInfo",
+    "WpaGrade",
     "ZiplanePath",
 ]
 
@@ -479,6 +481,7 @@ from deadlock_api_client.models.item_stats import ItemStats as ItemStats
 from deadlock_api_client.models.item_tooltip_backer import ItemTooltipBacker as ItemTooltipBacker
 from deadlock_api_client.models.item_tooltip_backers import ItemTooltipBackers as ItemTooltipBackers
 from deadlock_api_client.models.item_type import ItemType as ItemType
+from deadlock_api_client.models.item_wpa_stats import ItemWpaStats as ItemWpaStats
 from deadlock_api_client.models.job_status import JobStatus as JobStatus
 from deadlock_api_client.models.kill_death_stats import KillDeathStats as KillDeathStats
 from deadlock_api_client.models.lane_info import LaneInfo as LaneInfo
@@ -606,5 +609,6 @@ from deadlock_api_client.models.vertical_recoil import VerticalRecoil as Vertica
 from deadlock_api_client.models.viewport import Viewport as Viewport
 from deadlock_api_client.models.weapon import Weapon as Weapon
 from deadlock_api_client.models.weapon_info import WeaponInfo as WeaponInfo
+from deadlock_api_client.models.wpa_grade import WpaGrade as WpaGrade
 from deadlock_api_client.models.ziplane_path import ZiplanePath as ZiplanePath
 

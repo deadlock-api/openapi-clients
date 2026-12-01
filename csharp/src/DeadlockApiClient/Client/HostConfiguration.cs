@@ -176,6 +176,7 @@ namespace DeadlockApiClient.Client
             _jsonOptions.Converters.Add(new ItemTooltipBackersJsonConverter());
             _jsonOptions.Converters.Add(new ItemTypeJsonConverter());
             _jsonOptions.Converters.Add(new ItemTypeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new ItemWpaStatsJsonConverter());
             _jsonOptions.Converters.Add(new JobStatusJsonConverter());
             _jsonOptions.Converters.Add(new JobStatusNullableJsonConverter());
             _jsonOptions.Converters.Add(new KillDeathStatsJsonConverter());
@@ -310,6 +311,8 @@ namespace DeadlockApiClient.Client
             _jsonOptions.Converters.Add(new ViewportJsonConverter());
             _jsonOptions.Converters.Add(new WeaponJsonConverter());
             _jsonOptions.Converters.Add(new WeaponInfoJsonConverter());
+            _jsonOptions.Converters.Add(new WpaGradeJsonConverter());
+            _jsonOptions.Converters.Add(new WpaGradeNullableJsonConverter());
             _jsonOptions.Converters.Add(new ZiplanePathJsonConverter());
             JsonSerializerOptionsProvider jsonSerializerOptionsProvider = new(_jsonOptions);
             _services.AddSingleton(jsonSerializerOptionsProvider);

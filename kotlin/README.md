@@ -91,6 +91,7 @@ All URIs are relative to *https://api.deadlock-api.com*
 | *AnalyticsApi* | [**itemFlowStats**](docs/AnalyticsApi.md#itemflowstats) | **GET** /v1/analytics/item-flow-stats | Item Flow Stats |
 | *AnalyticsApi* | [**itemPermutationStats**](docs/AnalyticsApi.md#itempermutationstats) | **GET** /v1/analytics/item-permutation-stats | Item Permutation Stats |
 | *AnalyticsApi* | [**itemStats**](docs/AnalyticsApi.md#itemstats) | **GET** /v1/analytics/item-stats | Item Stats |
+| *AnalyticsApi* | [**itemWpaStats**](docs/AnalyticsApi.md#itemwpastats) | **GET** /v1/analytics/item-wpa-stats | Item WPA Stats |
 | *AnalyticsApi* | [**killDeathStats**](docs/AnalyticsApi.md#killdeathstats) | **GET** /v1/analytics/kill-death-stats | Kill Death Stats |
 | *AnalyticsApi* | [**laneMatchupStats**](docs/AnalyticsApi.md#lanematchupstats) | **GET** /v1/analytics/lane-matchup-stats | Lane Matchup Stats (Subject to Change) |
 | *AnalyticsApi* | [**laneSoulCurve**](docs/AnalyticsApi.md#lanesoulcurve) | **GET** /v1/analytics/lane-soul-curve | Lane Soul Curve (Subject to Change) |
@@ -326,6 +327,7 @@ All URIs are relative to *https://api.deadlock-api.com*
  - [deadlock_api_client.models.ItemTooltipBacker](docs/ItemTooltipBacker.md)
  - [deadlock_api_client.models.ItemTooltipBackers](docs/ItemTooltipBackers.md)
  - [deadlock_api_client.models.ItemType](docs/ItemType.md)
+ - [deadlock_api_client.models.ItemWpaStats](docs/ItemWpaStats.md)
  - [deadlock_api_client.models.JobStatus](docs/JobStatus.md)
  - [deadlock_api_client.models.KillDeathStats](docs/KillDeathStats.md)
  - [deadlock_api_client.models.LaneInfo](docs/LaneInfo.md)
@@ -453,6 +455,7 @@ All URIs are relative to *https://api.deadlock-api.com*
  - [deadlock_api_client.models.Viewport](docs/Viewport.md)
  - [deadlock_api_client.models.Weapon](docs/Weapon.md)
  - [deadlock_api_client.models.WeaponInfo](docs/WeaponInfo.md)
+ - [deadlock_api_client.models.WpaGrade](docs/WpaGrade.md)
  - [deadlock_api_client.models.ZiplanePath](docs/ZiplanePath.md)
 
 

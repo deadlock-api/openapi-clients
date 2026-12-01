@@ -45,6 +45,7 @@ import deadlock_api_client.models.HeroSynergyStats
 import deadlock_api_client.models.ItemFlowStats
 import deadlock_api_client.models.ItemPermutationStats
 import deadlock_api_client.models.ItemStats
+import deadlock_api_client.models.ItemWpaStats
 import deadlock_api_client.models.KillDeathStats
 import deadlock_api_client.models.LaneMatchupStats
 import deadlock_api_client.models.LaneSoulCurve
@@ -539,6 +540,24 @@ class AnalyticsApiTest : ShouldSpec() {
             //val includeCorruptedItems : kotlin.Boolean = true // kotlin.Boolean | Deprecated alias of `corrupted_items=include`. `corrupted_items` takes precedence when both are set.
             //val enhancedItems : kotlin.String = enhancedItems_example // kotlin.String | How to count enhanced items (Street Brawl only: a draft pick that is the enhanced version of an upgrade, with the same item id). `include`: enhanced purchases count as the normal item. `exclude`: only normal purchases. `only`: only enhanced purchases, so each row describes the enhanced variant of `item_id`. Compare it with the same request using `exclude`. Matches before 2026-04-08 do not record which purchases were enhanced, so `exclude` and `only` ignore earlier time and match-id bounds. `exclude` and `only` require `game_mode=street_brawl` and skip the pre-aggregated rollups, so those requests are slower. **Default:** `include`.
             //val result : kotlin.collections.List<ItemStats> = apiInstance.itemStats(bucket, gameMode, matchMode, heroIds, heroId, enemyHeroIds, enemyHeroIdsAllMatch, minEnemyNetworth, maxEnemyNetworth, sameLaneFilter, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minNetworth, maxNetworth, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, includeItemIds, excludeItemIds, abilityOrderPrefix, abilityUnlockOrderPrefix, heroBuildId, minMatches, maxMatches, accountId, accountIds, minBoughtAtS, maxBoughtAtS, itemOrder, corruptedItems, includeCorruptedItems, enhancedItems)
+            //result shouldBe ("TODO")
+        }
+
+        // to test itemWpaStats
+        should("test itemWpaStats") {
+            // uncomment below to test itemWpaStats
+            //val bucket : kotlin.String = bucket_example // kotlin.String | Bucket allows you to group the stats by a specific field. See [`WpaBucket`].
+            //val minUnixTimestamp : kotlin.Long = 789 // kotlin.Long | Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago.
+            //val maxUnixTimestamp : kotlin.Long = 789 // kotlin.Long | Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after `min_unix_timestamp`.
+            //val halfLifeDays : kotlin.Double = 1.2 // kotlin.Double | Age decay: a day's purchases weigh `2^(-days before the last day / half_life_days)`, so the numbers follow balance changes without a hard cut. `0` weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description).
+            //val minAverageBadge : kotlin.Int = 56 // kotlin.Int | Filter matches based on the average badge level (tier = first digits, subtier = last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: <https://api.deadlock-api.com/v1/assets/ranks>
+            //val maxAverageBadge : kotlin.Int = 56 // kotlin.Int | See `min_average_badge`.
+            //val heroIds : kotlin.String = heroIds_example // kotlin.String | Only purchases by these heroes, comma separated. Without `bucket=hero` this is the item's WPA among these heroes (compared with other purchases by these heroes). See more: <https://api.deadlock-api.com/v1/assets/heroes>
+            //val minBoughtAtS : kotlin.Long = 789 // kotlin.Long | Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within `[min_bought_at_s, max_bought_at_s)`.
+            //val maxBoughtAtS : kotlin.Long = 789 // kotlin.Long | Only purchases before this game time (seconds). See `min_bought_at_s`.
+            //val itemIds : kotlin.String = itemIds_example // kotlin.String | Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: <https://api.deadlock-api.com/v1/assets/items>
+            //val minPurchases : kotlin.Long = 789 // kotlin.Long | Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20.
+            //val result : kotlin.collections.List<ItemWpaStats> = apiInstance.itemWpaStats(bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, minPurchases)
             //result shouldBe ("TODO")
         }
 

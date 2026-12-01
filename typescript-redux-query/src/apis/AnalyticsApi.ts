@@ -69,6 +69,9 @@ import {
     ItemStats,
     ItemStatsFromJSON,
     ItemStatsToJSON,
+    ItemWpaStats,
+    ItemWpaStatsFromJSON,
+    ItemWpaStatsToJSON,
     KillDeathStats,
     KillDeathStatsFromJSON,
     KillDeathStatsToJSON,
@@ -496,6 +499,20 @@ export interface ItemStatsRequest {
     corruptedItems?: ItemStatsCorruptedItemsEnum;
     includeCorruptedItems?: boolean;
     enhancedItems?: ItemStatsEnhancedItemsEnum;
+}
+
+export interface ItemWpaStatsRequest {
+    bucket?: ItemWpaStatsBucketEnum;
+    minUnixTimestamp?: number;
+    maxUnixTimestamp?: number;
+    halfLifeDays?: number;
+    minAverageBadge?: number;
+    maxAverageBadge?: number;
+    heroIds?: string;
+    minBoughtAtS?: number;
+    maxBoughtAtS?: number;
+    itemIds?: string;
+    minPurchases?: number;
 }
 
 export interface KillDeathStatsRequest {
@@ -3273,6 +3290,106 @@ export function itemStats<T>(requestParameters: ItemStatsRequest, requestConfig?
 }
 
 /**
+ *  How much each item helps its buyer\'s team win: **win probability added (WPA)**, in percentage points.  A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10 minutes) and win probability of the buyer\'s team when it was bought (estimated from the match state: minute, net-worth lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA compares like with like. Unlike win rates it says nothing about the buyer\'s skill beyond that situation.  **How to read a row:** `wpa = 1.5` means the buyer\'s team won 1.5 percentage points more often than with the other items bought in the same situations. `wpa_low`..`wpa_high` is the interval and `grade` summarises it.  **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range. `item_ids` and `min_purchases` only select rows.  **Buckets:** `bucket` groups the rows by hero, rank tier, start day / week / month, game time or the buyer\'s win probability (see the parameter). Time periods and rank tiers are compared within themselves; with `bucket=hero` a hero × item value is shrunk toward the item\'s, so rare pairs are not noise.  **Age decay:** by default a day\'s purchases weigh less the older they are, with a half-life calibrated daily from how fast item values drift, so changes from a patch show up within days. `half_life_days=0` turns it off.  Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.  Results are cached for **1 hour** based on the combination of query parameters provided.  ### Rate Limits: > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.  | Type | Limit | | ---- | ----- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
+ * Item WPA Stats
+ */
+function itemWpaStatsRaw<T>(requestParameters: ItemWpaStatsRequest, requestConfig: runtime.TypedQueryConfig<T, Array<ItemWpaStats>> = {}): QueryConfig<T> {
+    let queryParameters = null;
+
+    queryParameters = {};
+
+
+    if (requestParameters.bucket !== undefined) {
+        queryParameters['bucket'] = requestParameters.bucket;
+    }
+
+
+    if (requestParameters.minUnixTimestamp !== undefined) {
+        queryParameters['min_unix_timestamp'] = requestParameters.minUnixTimestamp;
+    }
+
+
+    if (requestParameters.maxUnixTimestamp !== undefined) {
+        queryParameters['max_unix_timestamp'] = requestParameters.maxUnixTimestamp;
+    }
+
+
+    if (requestParameters.halfLifeDays !== undefined) {
+        queryParameters['half_life_days'] = requestParameters.halfLifeDays;
+    }
+
+
+    if (requestParameters.minAverageBadge !== undefined) {
+        queryParameters['min_average_badge'] = requestParameters.minAverageBadge;
+    }
+
+
+    if (requestParameters.maxAverageBadge !== undefined) {
+        queryParameters['max_average_badge'] = requestParameters.maxAverageBadge;
+    }
+
+
+    if (requestParameters.heroIds !== undefined) {
+        queryParameters['hero_ids'] = requestParameters.heroIds;
+    }
+
+
+    if (requestParameters.minBoughtAtS !== undefined) {
+        queryParameters['min_bought_at_s'] = requestParameters.minBoughtAtS;
+    }
+
+
+    if (requestParameters.maxBoughtAtS !== undefined) {
+        queryParameters['max_bought_at_s'] = requestParameters.maxBoughtAtS;
+    }
+
+
+    if (requestParameters.itemIds !== undefined) {
+        queryParameters['item_ids'] = requestParameters.itemIds;
+    }
+
+
+    if (requestParameters.minPurchases !== undefined) {
+        queryParameters['min_purchases'] = requestParameters.minPurchases;
+    }
+
+    const headerParameters : runtime.HttpHeaders = {};
+
+
+    const { meta = {} } = requestConfig;
+
+    const config: QueryConfig<T> = {
+        url: `${runtime.Configuration.basePath}/v1/analytics/item-wpa-stats`,
+        meta,
+        update: requestConfig.update,
+        queryKey: requestConfig.queryKey,
+        optimisticUpdate: requestConfig.optimisticUpdate,
+        force: requestConfig.force,
+        rollback: requestConfig.rollback,
+        options: {
+            method: 'GET',
+            headers: headerParameters,
+        },
+        body: queryParameters,
+    };
+
+    const { transform: requestTransform } = requestConfig;
+    if (requestTransform) {
+        config.transform = (body: ResponseBody, text: ResponseBody) => requestTransform(body.map(ItemWpaStatsFromJSON), text);
+    }
+
+    return config;
+}
+
+/**
+*  How much each item helps its buyer\'s team win: **win probability added (WPA)**, in percentage points.  A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10 minutes) and win probability of the buyer\'s team when it was bought (estimated from the match state: minute, net-worth lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA compares like with like. Unlike win rates it says nothing about the buyer\'s skill beyond that situation.  **How to read a row:** `wpa = 1.5` means the buyer\'s team won 1.5 percentage points more often than with the other items bought in the same situations. `wpa_low`..`wpa_high` is the interval and `grade` summarises it.  **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range. `item_ids` and `min_purchases` only select rows.  **Buckets:** `bucket` groups the rows by hero, rank tier, start day / week / month, game time or the buyer\'s win probability (see the parameter). Time periods and rank tiers are compared within themselves; with `bucket=hero` a hero × item value is shrunk toward the item\'s, so rare pairs are not noise.  **Age decay:** by default a day\'s purchases weigh less the older they are, with a half-life calibrated daily from how fast item values drift, so changes from a patch show up within days. `half_life_days=0` turns it off.  Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.  Results are cached for **1 hour** based on the combination of query parameters provided.  ### Rate Limits: > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.  | Type | Limit | | ---- | ----- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
+* Item WPA Stats
+*/
+export function itemWpaStats<T>(requestParameters: ItemWpaStatsRequest, requestConfig?: runtime.TypedQueryConfig<T, Array<ItemWpaStats>>): QueryConfig<T> {
+    return itemWpaStatsRaw(requestParameters, requestConfig);
+}
+
+/**
  *  This endpoint returns the kill-death statistics across a 128x128 pixel raster.  ### Rate Limits: > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.  | Type | Limit | | ---- | ----- | | IP | 26000 MB/min, 65000 MB/h | | Key | 104000 MB/min, 520000 MB/h | | Global | - | 
  * Kill Death Stats
  */
@@ -4525,6 +4642,20 @@ export enum ItemStatsEnhancedItemsEnum {
     Include = 'include',
     Exclude = 'exclude',
     Only = 'only'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum ItemWpaStatsBucketEnum {
+    NoBucket = 'no_bucket',
+    Hero = 'hero',
+    AvgBadge = 'avg_badge',
+    StartTimeDay = 'start_time_day',
+    StartTimeWeek = 'start_time_week',
+    StartTimeMonth = 'start_time_month',
+    GameTimeMin = 'game_time_min',
+    WinProbability = 'win_probability'
 }
 /**
     * @export

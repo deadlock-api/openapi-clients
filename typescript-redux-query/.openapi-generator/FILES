@@ -159,6 +159,7 @@ src/models/ItemStats.ts
 src/models/ItemTooltipBacker.ts
 src/models/ItemTooltipBackers.ts
 src/models/ItemType.ts
+src/models/ItemWpaStats.ts
 src/models/JobStatus.ts
 src/models/KillDeathStats.ts
 src/models/LaneInfo.ts
@@ -286,6 +287,7 @@ src/models/VerticalRecoil.ts
 src/models/Viewport.ts
 src/models/Weapon.ts
 src/models/WeaponInfo.ts
+src/models/WpaGrade.ts
 src/models/ZiplanePath.ts
 src/models/index.ts
 src/runtime.ts

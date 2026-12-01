@@ -36,6 +36,7 @@ Class | Method | HTTP request | Description
 *AnalyticsApi* | [**itemFlowStats**](Apis/AnalyticsApi.http#itemflowstats) | **GET** /v1/analytics/item-flow-stats | Item Flow Stats
 *AnalyticsApi* | [**itemPermutationStats**](Apis/AnalyticsApi.http#itempermutationstats) | **GET** /v1/analytics/item-permutation-stats | Item Permutation Stats
 *AnalyticsApi* | [**itemStats**](Apis/AnalyticsApi.http#itemstats) | **GET** /v1/analytics/item-stats | Item Stats
+*AnalyticsApi* | [**itemWpaStats**](Apis/AnalyticsApi.http#itemwpastats) | **GET** /v1/analytics/item-wpa-stats | Item WPA Stats
 *AnalyticsApi* | [**killDeathStats**](Apis/AnalyticsApi.http#killdeathstats) | **GET** /v1/analytics/kill-death-stats | Kill Death Stats
 *AnalyticsApi* | [**laneMatchupStats**](Apis/AnalyticsApi.http#lanematchupstats) | **GET** /v1/analytics/lane-matchup-stats | Lane Matchup Stats (Subject to Change)
 *AnalyticsApi* | [**laneSoulCurve**](Apis/AnalyticsApi.http#lanesoulcurve) | **GET** /v1/analytics/lane-soul-curve | Lane Soul Curve (Subject to Change)

@@ -141,6 +141,7 @@ docs/ItemStats.md
 docs/ItemTooltipBacker.md
 docs/ItemTooltipBackers.md
 docs/ItemType.md
+docs/ItemWpaStats.md
 docs/ItemsApi.md
 docs/JobStatus.md
 docs/KillDeathStats.md
@@ -282,6 +283,7 @@ docs/VerticalRecoil.md
 docs/Viewport.md
 docs/Weapon.md
 docs/WeaponInfo.md
+docs/WpaGrade.md
 docs/ZiplanePath.md
 settings.gradle
 src/main/kotlin/deadlock_api_client/apis/AccoladesApi.kt
@@ -455,6 +457,7 @@ src/main/kotlin/deadlock_api_client/models/ItemStats.kt
 src/main/kotlin/deadlock_api_client/models/ItemTooltipBacker.kt
 src/main/kotlin/deadlock_api_client/models/ItemTooltipBackers.kt
 src/main/kotlin/deadlock_api_client/models/ItemType.kt
+src/main/kotlin/deadlock_api_client/models/ItemWpaStats.kt
 src/main/kotlin/deadlock_api_client/models/JobStatus.kt
 src/main/kotlin/deadlock_api_client/models/KillDeathStats.kt
 src/main/kotlin/deadlock_api_client/models/LaneInfo.kt
@@ -582,6 +585,7 @@ src/main/kotlin/deadlock_api_client/models/VerticalRecoil.kt
 src/main/kotlin/deadlock_api_client/models/Viewport.kt
 src/main/kotlin/deadlock_api_client/models/Weapon.kt
 src/main/kotlin/deadlock_api_client/models/WeaponInfo.kt
+src/main/kotlin/deadlock_api_client/models/WpaGrade.kt
 src/main/kotlin/deadlock_api_client/models/ZiplanePath.kt
 src/test/kotlin/deadlock_api_client/apis/AccoladesApiTest.kt
 src/test/kotlin/deadlock_api_client/apis/AnalyticsApiTest.kt
@@ -737,6 +741,7 @@ src/test/kotlin/deadlock_api_client/models/ItemTest.kt
 src/test/kotlin/deadlock_api_client/models/ItemTooltipBackerTest.kt
 src/test/kotlin/deadlock_api_client/models/ItemTooltipBackersTest.kt
 src/test/kotlin/deadlock_api_client/models/ItemTypeTest.kt
+src/test/kotlin/deadlock_api_client/models/ItemWpaStatsTest.kt
 src/test/kotlin/deadlock_api_client/models/JobStatusTest.kt
 src/test/kotlin/deadlock_api_client/models/KillDeathStatsTest.kt
 src/test/kotlin/deadlock_api_client/models/LaneInfoTest.kt
@@ -864,4 +869,5 @@ src/test/kotlin/deadlock_api_client/models/VerticalRecoilTest.kt
 src/test/kotlin/deadlock_api_client/models/ViewportTest.kt
 src/test/kotlin/deadlock_api_client/models/WeaponInfoTest.kt
 src/test/kotlin/deadlock_api_client/models/WeaponTest.kt
+src/test/kotlin/deadlock_api_client/models/WpaGradeTest.kt
 src/test/kotlin/deadlock_api_client/models/ZiplanePathTest.kt

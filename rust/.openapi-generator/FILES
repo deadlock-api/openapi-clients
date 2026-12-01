@@ -143,6 +143,7 @@ docs/ItemStats.md
 docs/ItemTooltipBacker.md
 docs/ItemTooltipBackers.md
 docs/ItemType.md
+docs/ItemWpaStats.md
 docs/ItemsApi.md
 docs/JobStatus.md
 docs/KillDeathStats.md
@@ -284,6 +285,7 @@ docs/VerticalRecoil.md
 docs/Viewport.md
 docs/Weapon.md
 docs/WeaponInfo.md
+docs/WpaGrade.md
 docs/ZiplanePath.md
 git_push.sh
 src/apis/accolades_api.rs
@@ -443,6 +445,7 @@ src/models/item_stats.rs
 src/models/item_tooltip_backer.rs
 src/models/item_tooltip_backers.rs
 src/models/item_type.rs
+src/models/item_wpa_stats.rs
 src/models/job_status.rs
 src/models/kill_death_stats.rs
 src/models/lane_info.rs
@@ -571,4 +574,5 @@ src/models/vertical_recoil.rs
 src/models/viewport.rs
 src/models/weapon.rs
 src/models/weapon_info.rs
+src/models/wpa_grade.rs
 src/models/ziplane_path.rs

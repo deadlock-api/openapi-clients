@@ -5211,6 +5211,215 @@ paths:
       summary: Item Stats
       tags:
       - Analytics
+  /v1/analytics/item-wpa-stats:
+    get:
+      description: |2
+
+        How much each item helps its buyer's team win: **win probability added (WPA)**, in percentage points.
+
+        A purchase is compared with the other items bought in the same situation: the same item tier, hero, game time (10
+        minutes) and win probability of the buyer's team when it was bought (estimated from the match state: minute, net-worth
+        lead, item-value lead, objectives, dead players). Raw win rates mix up the item with when and by whom it is bought; WPA
+        compares like with like. Unlike win rates it says nothing about the buyer's skill beyond that situation.
+
+        **How to read a row:** `wpa = 1.5` means the buyer's team won 1.5 percentage points more often than with the other
+        items bought in the same situations. `wpa_low`..`wpa_high` is the interval and `grade` summarises it.
+
+        **Filters:** time range (whole UTC days, at most 62), age decay, rank range, heroes and game time of the purchase. The
+        comparison always stays within the filter: with a rank filter, buyers are compared with other buyers of that rank range.
+        `item_ids` and `min_purchases` only select rows.
+
+        **Buckets:** `bucket` groups the rows by hero, rank tier, start day / week / month, game time or the buyer's win
+        probability (see the parameter). Time periods and rank tiers are compared within themselves; with `bucket=hero` a
+        hero × item value is shrunk toward the item's, so rare pairs are not noise.
+
+        **Age decay:** by default a day's purchases weigh less the older they are, with a half-life calibrated daily from how
+        fast item values drift, so changes from a patch show up within days. `half_life_days=0` turns it off.
+
+        Data is live: a match counts once it is ingested. Only Normal-mode ranked and unranked matches count.
+
+        Results are cached for **1 hour** based on the combination of query parameters provided.
+
+        ### Rate Limits:
+        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
+        | Type | Limit |
+        | ---- | ----- |
+        | IP | 26000 MB/min, 65000 MB/h |
+        | Key | 104000 MB/min, 520000 MB/h |
+        | Global | - |
+      operationId: item_wpa_stats
+      parameters:
+      - description: "Bucket allows you to group the stats by a specific field. See\
+          \ [`WpaBucket`]."
+        explode: true
+        in: query
+        name: bucket
+        required: false
+        schema:
+          description: |-
+            How the rows are grouped.
+
+            Time periods and rank tiers are compared within themselves (each gets its own baselines, as with a filter); hero,
+            game time and win probability group the purchases of the same comparison.
+          enum:
+          - no_bucket
+          - hero
+          - avg_badge
+          - start_time_day
+          - start_time_week
+          - start_time_month
+          - game_time_min
+          - win_probability
+          type: string
+        style: form
+      - description: |-
+          Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day
+          of this timestamp is the first one. **Default:** 30 days ago.
+        explode: true
+        in: query
+        name: min_unix_timestamp
+        required: false
+        schema:
+          default: 1793491200
+          format: int64
+          nullable: true
+          type: integer
+        style: form
+      - description: |-
+          Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day
+          of this timestamp is the last one. **Default:** now. At most 62 days after `min_unix_timestamp`.
+        explode: true
+        in: query
+        name: max_unix_timestamp
+        required: false
+        schema:
+          format: int64
+          nullable: true
+          type: integer
+        style: form
+      - description: |-
+          Age decay: a day's purchases weigh `2^(-days before the last day / half_life_days)`, so the
+          numbers follow balance changes without a hard cut. `0` weighs every day equally.
+          **Default:** the half-life calibrated from how fast item values drift (see the description).
+        explode: true
+        in: query
+        name: half_life_days
+        required: false
+        schema:
+          format: double
+          maximum: 365
+          minimum: 0
+          nullable: true
+          type: number
+        style: form
+      - description: |-
+          Filter matches based on the average badge level (tier = first digits, subtier = last digit) of
+          *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves
+          out unranked matches, which have no badge. See more: <https://api.deadlock-api.com/v1/assets/ranks>
+        explode: true
+        in: query
+        name: min_average_badge
+        required: false
+        schema:
+          format: int32
+          maximum: 116
+          minimum: 0
+          nullable: true
+          type: integer
+        style: form
+      - description: See `min_average_badge`.
+        explode: true
+        in: query
+        name: max_average_badge
+        required: false
+        schema:
+          format: int32
+          maximum: 116
+          minimum: 0
+          nullable: true
+          type: integer
+        style: form
+      - description: |-
+          Only purchases by these heroes, comma separated. Without `bucket=hero` this is the item's
+          WPA among these heroes (compared with other purchases by these heroes). See more:
+          <https://api.deadlock-api.com/v1/assets/heroes>
+        explode: true
+        in: query
+        name: hero_ids
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: |-
+          Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute
+          buckets: a bucket counts when it starts within `[min_bought_at_s, max_bought_at_s)`.
+        explode: true
+        in: query
+        name: min_bought_at_s
+        required: false
+        schema:
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          nullable: true
+          type: integer
+        style: form
+      - description: Only purchases before this game time (seconds). See `min_bought_at_s`.
+        explode: true
+        in: query
+        name: max_bought_at_s
+        required: false
+        schema:
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          nullable: true
+          type: integer
+        style: form
+      - description: |-
+          Only return these items, comma separated. Does not change any value: every item is still
+          compared with all other purchases. See more: <https://api.deadlock-api.com/v1/assets/items>
+        explode: true
+        in: query
+        name: item_ids
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: |-
+          Only return rows with at least this many purchases. Rows with few purchases have wide intervals
+          and extreme values. **Default:** 20.
+        explode: true
+        in: query
+        name: min_purchases
+        required: false
+        schema:
+          default: 20
+          format: int64
+          minimum: 0
+          nullable: true
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ItemWpaStats"
+                type: array
+                default: null
+          description: Item WPA stats
+        "400":
+          description: Provided parameters are invalid.
+        "500":
+          description: Failed to fetch item WPA stats
+      summary: Item WPA Stats
+      tags:
+      - Analytics
   /v1/analytics/kill-death-stats:
     get:
       description: |2
@@ -20017,6 +20226,90 @@ components:
       - weapon
       - upgrade
       type: string
+    ItemWpaStats:
+      example:
+        bucket: 343953088
+        effective_purchases: 6.027456183070403
+        grade: clearly_better
+        hero_weight: 1.4658129805029452
+        hero_wpa_raw: 5.962133916683182
+        item_id: 2421234836
+        purchases: 0
+        standard_error: 7.061401241503109
+        wpa: 9.301444243932576
+        wpa_high: 3.616076749251911
+        wpa_low: 2.027123023002322
+      properties:
+        bucket:
+          description: The bucket value (depends on the bucket query parameter; 0
+            without one).
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          type: integer
+        effective_purchases:
+          description: "Purchases after the age decay: the sample size the standard\
+            \ error comes from."
+          format: double
+          type: number
+        grade:
+          $ref: "#/components/schemas/WpaGrade"
+        hero_weight:
+          description: |-
+            With `bucket=hero`: the share of `wpa` that is this hero's own data (the rest is the item's
+            WPA over all heroes). Near 0 for rare hero × item pairs, near 1 for common ones.
+          format: double
+          nullable: true
+          type: number
+        hero_wpa_raw:
+          description: "With `bucket=hero`: this hero's own WPA for the item, before\
+            \ it is shrunk toward the item's."
+          format: double
+          nullable: true
+          type: number
+        item_id:
+          description: "See more: <https://api.deadlock-api.com/v1/assets/items>"
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          type: integer
+        purchases:
+          description: Purchases in the filter.
+          format: int64
+          minimum: 0
+          type: integer
+        standard_error:
+          description: "Standard error of `wpa` from sampling alone, in percentage\
+            \ points."
+          format: double
+          type: number
+        wpa:
+          description: |-
+            Win probability added, in percentage points: how much more often the buyer's team won than
+            with the other items bought at the same tier, by the same hero, at the same game time and win
+            probability. `+1.5` means the buyer's team won 1.5 percentage points more often.
+          format: double
+          type: number
+        wpa_high:
+          description: High end of the interval of `wpa`.
+          format: double
+          type: number
+        wpa_low:
+          description: |-
+            Low end of the interval of `wpa`: the 95% sampling interval widened for one undetected
+            confounder (u = 0.35 pp).
+          format: double
+          type: number
+      required:
+      - bucket
+      - effective_purchases
+      - grade
+      - item_id
+      - purchases
+      - standard_error
+      - wpa
+      - wpa_high
+      - wpa_low
     JobStatus:
       enum:
       - queued
@@ -26158,6 +26451,20 @@ components:
           format: double
           nullable: true
           type: number
+    WpaGrade:
+      description: |-
+        How clearly an item helps or hurts, from its interval.
+
+        `clearly_better` / `clearly_worse` when
+        the whole interval is beyond ±u (the working uncertainty, 0.35 pp), `better` / `worse` when it
+        is above / below 0, otherwise `unclear`.
+      enum:
+      - clearly_better
+      - better
+      - unclear
+      - worse
+      - clearly_worse
+      type: string
     ZiplanePath:
       description: A single lane's zip-line cubic spline.
       example:

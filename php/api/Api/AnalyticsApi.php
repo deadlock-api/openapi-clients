@@ -131,6 +131,9 @@ class AnalyticsApi
         'itemStats' => [
             'application/json',
         ],
+        'itemWpaStats' => [
+            'application/json',
+        ],
         'killDeathStats' => [
             'application/json',
         ],
@@ -11422,6 +11425,465 @@ class AnalyticsApi
             $enhanced_items,
             'enhanced_items', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation itemWpaStats
+     *
+     * Item WPA Stats
+     *
+     * @param  string|null $bucket Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)
+     * @param  int|null $min_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)
+     * @param  int|null $max_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)
+     * @param  float|null $half_life_days Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+     * @param  int|null $min_average_badge Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)
+     * @param  int|null $max_average_badge See &#x60;min_average_badge&#x60;. (optional)
+     * @param  string|null $hero_ids Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)
+     * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
+     * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
+     * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\ItemWpaStats[]
+     */
+    public function itemWpaStats($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    {
+        list($response) = $this->itemWpaStatsWithHttpInfo($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $min_purchases, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation itemWpaStatsWithHttpInfo
+     *
+     * Item WPA Stats
+     *
+     * @param  string|null $bucket Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)
+     * @param  int|null $min_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)
+     * @param  int|null $max_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)
+     * @param  float|null $half_life_days Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+     * @param  int|null $min_average_badge Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)
+     * @param  int|null $max_average_badge See &#x60;min_average_badge&#x60;. (optional)
+     * @param  string|null $hero_ids Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)
+     * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
+     * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
+     * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\ItemWpaStats[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function itemWpaStatsWithHttpInfo($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    {
+        $request = $this->itemWpaStatsRequest($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $min_purchases, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ItemWpaStats[]',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\ItemWpaStats[]',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ItemWpaStats[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation itemWpaStatsAsync
+     *
+     * Item WPA Stats
+     *
+     * @param  string|null $bucket Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)
+     * @param  int|null $min_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)
+     * @param  int|null $max_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)
+     * @param  float|null $half_life_days Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+     * @param  int|null $min_average_badge Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)
+     * @param  int|null $max_average_badge See &#x60;min_average_badge&#x60;. (optional)
+     * @param  string|null $hero_ids Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)
+     * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
+     * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
+     * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function itemWpaStatsAsync($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    {
+        return $this->itemWpaStatsAsyncWithHttpInfo($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $min_purchases, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation itemWpaStatsAsyncWithHttpInfo
+     *
+     * Item WPA Stats
+     *
+     * @param  string|null $bucket Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)
+     * @param  int|null $min_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)
+     * @param  int|null $max_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)
+     * @param  float|null $half_life_days Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+     * @param  int|null $min_average_badge Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)
+     * @param  int|null $max_average_badge See &#x60;min_average_badge&#x60;. (optional)
+     * @param  string|null $hero_ids Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)
+     * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
+     * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
+     * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function itemWpaStatsAsyncWithHttpInfo($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\ItemWpaStats[]';
+        $request = $this->itemWpaStatsRequest($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $min_purchases, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'itemWpaStats'
+     *
+     * @param  string|null $bucket Bucket allows you to group the stats by a specific field. See [&#x60;WpaBucket&#x60;]. (optional)
+     * @param  int|null $min_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the first one. **Default:** 30 days ago. (optional, default to 1793491200)
+     * @param  int|null $max_unix_timestamp Filter matches based on their start time (Unix timestamp). Counted in whole UTC days: the day of this timestamp is the last one. **Default:** now. At most 62 days after &#x60;min_unix_timestamp&#x60;. (optional)
+     * @param  float|null $half_life_days Age decay: a day&#39;s purchases weigh &#x60;2^(-days before the last day / half_life_days)&#x60;, so the numbers follow balance changes without a hard cut. &#x60;0&#x60; weighs every day equally. **Default:** the half-life calibrated from how fast item values drift (see the description). (optional)
+     * @param  int|null $min_average_badge Filter matches based on the average badge level (tier &#x3D; first digits, subtier &#x3D; last digit) of *both* teams involved, at tier resolution (the subtier is ignored). Setting a badge filter leaves out unranked matches, which have no badge. See more: &lt;https://api.deadlock-api.com/v1/assets/ranks&gt; (optional)
+     * @param  int|null $max_average_badge See &#x60;min_average_badge&#x60;. (optional)
+     * @param  string|null $hero_ids Only purchases by these heroes, comma separated. Without &#x60;bucket&#x3D;hero&#x60; this is the item&#39;s WPA among these heroes (compared with other purchases by these heroes). See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt; (optional)
+     * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
+     * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
+     * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function itemWpaStatsRequest($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    {
+
+
+
+
+        if ($half_life_days !== null && $half_life_days > 365) {
+            throw new \InvalidArgumentException('invalid value for "$half_life_days" when calling AnalyticsApi.itemWpaStats, must be smaller than or equal to 365.');
+        }
+        if ($half_life_days !== null && $half_life_days < 0) {
+            throw new \InvalidArgumentException('invalid value for "$half_life_days" when calling AnalyticsApi.itemWpaStats, must be bigger than or equal to 0.');
+        }
+        
+        if ($min_average_badge !== null && $min_average_badge > 116) {
+            throw new \InvalidArgumentException('invalid value for "$min_average_badge" when calling AnalyticsApi.itemWpaStats, must be smaller than or equal to 116.');
+        }
+        if ($min_average_badge !== null && $min_average_badge < 0) {
+            throw new \InvalidArgumentException('invalid value for "$min_average_badge" when calling AnalyticsApi.itemWpaStats, must be bigger than or equal to 0.');
+        }
+        
+        if ($max_average_badge !== null && $max_average_badge > 116) {
+            throw new \InvalidArgumentException('invalid value for "$max_average_badge" when calling AnalyticsApi.itemWpaStats, must be smaller than or equal to 116.');
+        }
+        if ($max_average_badge !== null && $max_average_badge < 0) {
+            throw new \InvalidArgumentException('invalid value for "$max_average_badge" when calling AnalyticsApi.itemWpaStats, must be bigger than or equal to 0.');
+        }
+        
+
+        if ($min_bought_at_s !== null && $min_bought_at_s > 4294967295) {
+            throw new \InvalidArgumentException('invalid value for "$min_bought_at_s" when calling AnalyticsApi.itemWpaStats, must be smaller than or equal to 4294967295.');
+        }
+        if ($min_bought_at_s !== null && $min_bought_at_s < 0) {
+            throw new \InvalidArgumentException('invalid value for "$min_bought_at_s" when calling AnalyticsApi.itemWpaStats, must be bigger than or equal to 0.');
+        }
+        
+        if ($max_bought_at_s !== null && $max_bought_at_s > 4294967295) {
+            throw new \InvalidArgumentException('invalid value for "$max_bought_at_s" when calling AnalyticsApi.itemWpaStats, must be smaller than or equal to 4294967295.');
+        }
+        if ($max_bought_at_s !== null && $max_bought_at_s < 0) {
+            throw new \InvalidArgumentException('invalid value for "$max_bought_at_s" when calling AnalyticsApi.itemWpaStats, must be bigger than or equal to 0.');
+        }
+        
+
+        if ($min_purchases !== null && $min_purchases < 0) {
+            throw new \InvalidArgumentException('invalid value for "$min_purchases" when calling AnalyticsApi.itemWpaStats, must be bigger than or equal to 0.');
+        }
+        
+
+        $resourcePath = '/v1/analytics/item-wpa-stats';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $bucket,
+            'bucket', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $min_unix_timestamp,
+            'min_unix_timestamp', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $max_unix_timestamp,
+            'max_unix_timestamp', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $half_life_days,
+            'half_life_days', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $min_average_badge,
+            'min_average_badge', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $max_average_badge,
+            'max_average_badge', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hero_ids,
+            'hero_ids', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $min_bought_at_s,
+            'min_bought_at_s', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $max_bought_at_s,
+            'max_bought_at_s', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $item_ids,
+            'item_ids', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $min_purchases,
+            'min_purchases', // param base name
+            'integer', // openApiType
             'form', // style
             true, // explode
             false // required
