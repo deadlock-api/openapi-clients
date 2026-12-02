@@ -11505,6 +11505,7 @@ class AnalyticsApi
      * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
      * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
      * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $owned_item_id Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and &#x60;wpa&#x60; is shrunk toward the item&#39;s WPA over all buyers (&#x60;wpa_overall&#x60;); &#x60;wpa - wpa_overall&#x60; is the two items&#39; synergy. Not with &#x60;bucket&#x3D;hero&#x60;. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
      * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
      *
@@ -11512,9 +11513,9 @@ class AnalyticsApi
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\ItemWpaStats[]
      */
-    public function itemWpaStats($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    public function itemWpaStats($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $owned_item_id = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
     {
-        list($response) = $this->itemWpaStatsWithHttpInfo($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $min_purchases, $contentType);
+        list($response) = $this->itemWpaStatsWithHttpInfo($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $owned_item_id, $min_purchases, $contentType);
         return $response;
     }
 
@@ -11533,6 +11534,7 @@ class AnalyticsApi
      * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
      * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
      * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $owned_item_id Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and &#x60;wpa&#x60; is shrunk toward the item&#39;s WPA over all buyers (&#x60;wpa_overall&#x60;); &#x60;wpa - wpa_overall&#x60; is the two items&#39; synergy. Not with &#x60;bucket&#x3D;hero&#x60;. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
      * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
      *
@@ -11540,9 +11542,9 @@ class AnalyticsApi
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\ItemWpaStats[], HTTP status code, HTTP response headers (array of strings)
      */
-    public function itemWpaStatsWithHttpInfo($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    public function itemWpaStatsWithHttpInfo($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $owned_item_id = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
     {
-        $request = $this->itemWpaStatsRequest($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $min_purchases, $contentType);
+        $request = $this->itemWpaStatsRequest($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $owned_item_id, $min_purchases, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11629,15 +11631,16 @@ class AnalyticsApi
      * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
      * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
      * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $owned_item_id Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and &#x60;wpa&#x60; is shrunk toward the item&#39;s WPA over all buyers (&#x60;wpa_overall&#x60;); &#x60;wpa - wpa_overall&#x60; is the two items&#39; synergy. Not with &#x60;bucket&#x3D;hero&#x60;. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
      * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function itemWpaStatsAsync($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    public function itemWpaStatsAsync($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $owned_item_id = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
     {
-        return $this->itemWpaStatsAsyncWithHttpInfo($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $min_purchases, $contentType)
+        return $this->itemWpaStatsAsyncWithHttpInfo($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $owned_item_id, $min_purchases, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11660,16 +11663,17 @@ class AnalyticsApi
      * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
      * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
      * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $owned_item_id Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and &#x60;wpa&#x60; is shrunk toward the item&#39;s WPA over all buyers (&#x60;wpa_overall&#x60;); &#x60;wpa - wpa_overall&#x60; is the two items&#39; synergy. Not with &#x60;bucket&#x3D;hero&#x60;. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
      * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function itemWpaStatsAsyncWithHttpInfo($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    public function itemWpaStatsAsyncWithHttpInfo($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $owned_item_id = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
     {
         $returnType = '\OpenAPI\Client\Model\ItemWpaStats[]';
-        $request = $this->itemWpaStatsRequest($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $min_purchases, $contentType);
+        $request = $this->itemWpaStatsRequest($bucket, $min_unix_timestamp, $max_unix_timestamp, $half_life_days, $min_average_badge, $max_average_badge, $hero_ids, $min_bought_at_s, $max_bought_at_s, $item_ids, $owned_item_id, $min_purchases, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11728,13 +11732,14 @@ class AnalyticsApi
      * @param  int|null $min_bought_at_s Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. (optional)
      * @param  int|null $max_bought_at_s Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. (optional)
      * @param  string|null $item_ids Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
+     * @param  int|null $owned_item_id Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and &#x60;wpa&#x60; is shrunk toward the item&#39;s WPA over all buyers (&#x60;wpa_overall&#x60;); &#x60;wpa - wpa_overall&#x60; is the two items&#39; synergy. Not with &#x60;bucket&#x3D;hero&#x60;. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; (optional)
      * @param  int|null $min_purchases Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['itemWpaStats'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function itemWpaStatsRequest($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
+    public function itemWpaStatsRequest($bucket = null, $min_unix_timestamp = 1793491200, $max_unix_timestamp = null, $half_life_days = null, $min_average_badge = null, $max_average_badge = null, $hero_ids = null, $min_bought_at_s = null, $max_bought_at_s = null, $item_ids = null, $owned_item_id = null, $min_purchases = 20, string $contentType = self::contentTypes['itemWpaStats'][0])
     {
 
 
@@ -11777,6 +11782,13 @@ class AnalyticsApi
         }
         
 
+        if ($owned_item_id !== null && $owned_item_id > 4294967295) {
+            throw new \InvalidArgumentException('invalid value for "$owned_item_id" when calling AnalyticsApi.itemWpaStats, must be smaller than or equal to 4294967295.');
+        }
+        if ($owned_item_id !== null && $owned_item_id < 0) {
+            throw new \InvalidArgumentException('invalid value for "$owned_item_id" when calling AnalyticsApi.itemWpaStats, must be bigger than or equal to 0.');
+        }
+        
         if ($min_purchases !== null && $min_purchases < 0) {
             throw new \InvalidArgumentException('invalid value for "$min_purchases" when calling AnalyticsApi.itemWpaStats, must be bigger than or equal to 0.');
         }
@@ -11875,6 +11887,15 @@ class AnalyticsApi
             $item_ids,
             'item_ids', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $owned_item_id,
+            'owned_item_id', // param base name
+            'integer', // openApiType
             'form', // style
             true, // explode
             false // required

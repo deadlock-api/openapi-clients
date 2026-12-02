@@ -151,5 +151,23 @@ namespace DeadlockApiClient.Test.Model
         {
             // TODO unit test for the property 'HeroWpaRaw'
         }
+
+        /// <summary>
+        /// Test the property 'OwnedWeight'
+        /// </summary>
+        [Fact]
+        public void OwnedWeightTest()
+        {
+            // TODO unit test for the property 'OwnedWeight'
+        }
+
+        /// <summary>
+        /// Test the property 'WpaOverall'
+        /// </summary>
+        [Fact]
+        public void WpaOverallTest()
+        {
+            // TODO unit test for the property 'WpaOverall'
+        }
     }
 }

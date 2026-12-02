@@ -63,11 +63,13 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'hero_weight' => 'float',
         'hero_wpa_raw' => 'float',
         'item_id' => 'int',
+        'owned_weight' => 'float',
         'purchases' => 'int',
         'standard_error' => 'float',
         'wpa' => 'float',
         'wpa_high' => 'float',
-        'wpa_low' => 'float'
+        'wpa_low' => 'float',
+        'wpa_overall' => 'float'
     ];
 
     /**
@@ -84,11 +86,13 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'hero_weight' => 'double',
         'hero_wpa_raw' => 'double',
         'item_id' => 'int64',
+        'owned_weight' => 'double',
         'purchases' => 'int64',
         'standard_error' => 'double',
         'wpa' => 'double',
         'wpa_high' => 'double',
-        'wpa_low' => 'double'
+        'wpa_low' => 'double',
+        'wpa_overall' => 'double'
     ];
 
     /**
@@ -103,11 +107,13 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'hero_weight' => true,
         'hero_wpa_raw' => true,
         'item_id' => false,
+        'owned_weight' => true,
         'purchases' => false,
         'standard_error' => false,
         'wpa' => false,
         'wpa_high' => false,
-        'wpa_low' => false
+        'wpa_low' => false,
+        'wpa_overall' => true
     ];
 
     /**
@@ -202,11 +208,13 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'hero_weight' => 'hero_weight',
         'hero_wpa_raw' => 'hero_wpa_raw',
         'item_id' => 'item_id',
+        'owned_weight' => 'owned_weight',
         'purchases' => 'purchases',
         'standard_error' => 'standard_error',
         'wpa' => 'wpa',
         'wpa_high' => 'wpa_high',
-        'wpa_low' => 'wpa_low'
+        'wpa_low' => 'wpa_low',
+        'wpa_overall' => 'wpa_overall'
     ];
 
     /**
@@ -221,11 +229,13 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'hero_weight' => 'setHeroWeight',
         'hero_wpa_raw' => 'setHeroWpaRaw',
         'item_id' => 'setItemId',
+        'owned_weight' => 'setOwnedWeight',
         'purchases' => 'setPurchases',
         'standard_error' => 'setStandardError',
         'wpa' => 'setWpa',
         'wpa_high' => 'setWpaHigh',
-        'wpa_low' => 'setWpaLow'
+        'wpa_low' => 'setWpaLow',
+        'wpa_overall' => 'setWpaOverall'
     ];
 
     /**
@@ -240,11 +250,13 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'hero_weight' => 'getHeroWeight',
         'hero_wpa_raw' => 'getHeroWpaRaw',
         'item_id' => 'getItemId',
+        'owned_weight' => 'getOwnedWeight',
         'purchases' => 'getPurchases',
         'standard_error' => 'getStandardError',
         'wpa' => 'getWpa',
         'wpa_high' => 'getWpaHigh',
-        'wpa_low' => 'getWpaLow'
+        'wpa_low' => 'getWpaLow',
+        'wpa_overall' => 'getWpaOverall'
     ];
 
     /**
@@ -310,11 +322,13 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('hero_weight', $data ?? [], null);
         $this->setIfExists('hero_wpa_raw', $data ?? [], null);
         $this->setIfExists('item_id', $data ?? [], null);
+        $this->setIfExists('owned_weight', $data ?? [], null);
         $this->setIfExists('purchases', $data ?? [], null);
         $this->setIfExists('standard_error', $data ?? [], null);
         $this->setIfExists('wpa', $data ?? [], null);
         $this->setIfExists('wpa_high', $data ?? [], null);
         $this->setIfExists('wpa_low', $data ?? [], null);
+        $this->setIfExists('wpa_overall', $data ?? [], null);
     }
 
     /**
@@ -597,6 +611,40 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets owned_weight
+     *
+     * @return float|null
+     */
+    public function getOwnedWeight()
+    {
+        return $this->container['owned_weight'];
+    }
+
+    /**
+     * Sets owned_weight
+     *
+     * @param float|null $owned_weight With `owned_item_id`: the share of `wpa` that comes from the holders' own purchases (the rest is `wpa_overall`). Near 0 for rare pairs, near 1 for common ones.
+     *
+     * @return self
+     */
+    public function setOwnedWeight($owned_weight)
+    {
+        if (is_null($owned_weight)) {
+            array_push($this->openAPINullablesSetToNull, 'owned_weight');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('owned_weight', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['owned_weight'] = $owned_weight;
+
+        return $this;
+    }
+
+    /**
      * Gets purchases
      *
      * @return int
@@ -731,6 +779,40 @@ class ItemWpaStats implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable wpa_low cannot be null');
         }
         $this->container['wpa_low'] = $wpa_low;
+
+        return $this;
+    }
+
+    /**
+     * Gets wpa_overall
+     *
+     * @return float|null
+     */
+    public function getWpaOverall()
+    {
+        return $this->container['wpa_overall'];
+    }
+
+    /**
+     * Sets wpa_overall
+     *
+     * @param float|null $wpa_overall With `owned_item_id`: the item's WPA over all buyers, compared the same way (the same filter and comparison cells). `wpa - wpa_overall` is how much more (or less) the item adds when the buyer already holds the owned item.
+     *
+     * @return self
+     */
+    public function setWpaOverall($wpa_overall)
+    {
+        if (is_null($wpa_overall)) {
+            array_push($this->openAPINullablesSetToNull, 'wpa_overall');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wpa_overall', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['wpa_overall'] = $wpa_overall;
 
         return $this;
     }

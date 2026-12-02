@@ -40,6 +40,10 @@ export interface ItemWpaStats {
      */
     'item_id': number;
     /**
+     * With `owned_item_id`: the share of `wpa` that comes from the holders\' own purchases (the rest is `wpa_overall`). Near 0 for rare pairs, near 1 for common ones.
+     */
+    'owned_weight'?: number | null;
+    /**
      * Purchases in the filter.
      */
     'purchases': number;
@@ -59,6 +63,10 @@ export interface ItemWpaStats {
      * Low end of the interval of `wpa`: the 95% sampling interval widened for one undetected confounder (u = 0.35 pp).
      */
     'wpa_low': number;
+    /**
+     * With `owned_item_id`: the item\'s WPA over all buyers, compared the same way (the same filter and comparison cells). `wpa - wpa_overall` is how much more (or less) the item adds when the buyer already holds the owned item.
+     */
+    'wpa_overall'?: number | null;
 }
 
 

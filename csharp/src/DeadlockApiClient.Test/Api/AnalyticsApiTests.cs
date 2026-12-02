@@ -627,8 +627,9 @@ namespace DeadlockApiClient.Test.Api
             Client.Option<long?> minBoughtAtS = default!;
             Client.Option<long?> maxBoughtAtS = default!;
             Client.Option<string?> itemIds = default!;
+            Client.Option<long?> ownedItemId = default!;
             Client.Option<long?> minPurchases = default!;
-            var response = await _instance.ItemWpaStatsAsync(bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, minPurchases);
+            var response = await _instance.ItemWpaStatsAsync(bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, ownedItemId, minPurchases);
             var model = response.Ok();
             Assert.IsType<List<ItemWpaStats>>(model);
         }

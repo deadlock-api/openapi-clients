@@ -97,7 +97,7 @@ Accept: application/json
 
 ### Item WPA Stats
 ## Item WPA Stats
-GET https://api.deadlock-api.com/v1/analytics/item-wpa-stats?bucket={{bucket}}&minUnixTimestamp={{minUnixTimestamp}}&maxUnixTimestamp={{maxUnixTimestamp}}&halfLifeDays={{halfLifeDays}}&minAverageBadge={{minAverageBadge}}&maxAverageBadge={{maxAverageBadge}}&heroIds={{heroIds}}&minBoughtAtS={{minBoughtAtS}}&maxBoughtAtS={{maxBoughtAtS}}&itemIds={{itemIds}}&minPurchases={{minPurchases}}
+GET https://api.deadlock-api.com/v1/analytics/item-wpa-stats?bucket={{bucket}}&minUnixTimestamp={{minUnixTimestamp}}&maxUnixTimestamp={{maxUnixTimestamp}}&halfLifeDays={{halfLifeDays}}&minAverageBadge={{minAverageBadge}}&maxAverageBadge={{maxAverageBadge}}&heroIds={{heroIds}}&minBoughtAtS={{minBoughtAtS}}&maxBoughtAtS={{maxBoughtAtS}}&itemIds={{itemIds}}&ownedItemId={{ownedItemId}}&minPurchases={{minPurchases}}
 Accept: application/json
 
 ### Kill Death Stats

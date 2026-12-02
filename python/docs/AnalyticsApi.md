@@ -2335,10 +2335,12 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **item_wpa_stats**
-> List[ItemWpaStats] item_wpa_stats(bucket=bucket, min_unix_timestamp=min_unix_timestamp, max_unix_timestamp=max_unix_timestamp, half_life_days=half_life_days, min_average_badge=min_average_badge, max_average_badge=max_average_badge, hero_ids=hero_ids, min_bought_at_s=min_bought_at_s, max_bought_at_s=max_bought_at_s, item_ids=item_ids, min_purchases=min_purchases)
+> List[ItemWpaStats] item_wpa_stats(bucket=bucket, min_unix_timestamp=min_unix_timestamp, max_unix_timestamp=max_unix_timestamp, half_life_days=half_life_days, min_average_badge=min_average_badge, max_average_badge=max_average_badge, hero_ids=hero_ids, min_bought_at_s=min_bought_at_s, max_bought_at_s=max_bought_at_s, item_ids=item_ids, owned_item_id=owned_item_id, min_purchases=min_purchases)
 
 Item WPA Stats
 
+
+> **Experimental:** the method, the parameters and the response may still change without notice.
 
 How much each item helps its buyer's team win: **win probability added (WPA)**, in percentage points.
 
@@ -2357,6 +2359,10 @@ comparison always stays within the filter: with a rank filter, buyers are compar
 **Buckets:** `bucket` groups the rows by hero, rank tier, start day / week / month, game time or the buyer's win
 probability (see the parameter). Time periods and rank tiers are compared within themselves; with `bucket=hero` a
 hero × item value is shrunk toward the item's, so rare pairs are not noise.
+
+**Items already held:** `owned_item_id` answers *what to buy next when I already have this item*: it
+compares only purchases by buyers who hold that item, in coarser cells (item tier, hero, 10 minutes, win probability),
+and reports the item's WPA over all buyers beside it (`wpa_overall`); the difference is the two items' synergy.
 
 **Age decay:** by default a day's purchases weigh less the older they are, with a half-life calibrated daily from how
 fast item values drift, so changes from a patch show up within days. `half_life_days=0` turns it off.
@@ -2405,11 +2411,12 @@ with deadlock_api_client.ApiClient(configuration) as api_client:
     min_bought_at_s = 56 # int | Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within `[min_bought_at_s, max_bought_at_s)`. (optional)
     max_bought_at_s = 56 # int | Only purchases before this game time (seconds). See `min_bought_at_s`. (optional)
     item_ids = 'item_ids_example' # str | Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: <https://api.deadlock-api.com/v1/assets/items> (optional)
+    owned_item_id = 56 # int | Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and `wpa` is shrunk toward the item's WPA over all buyers (`wpa_overall`); `wpa - wpa_overall` is the two items' synergy. Not with `bucket=hero`. See more: <https://api.deadlock-api.com/v1/assets/items> (optional)
     min_purchases = 20 # int | Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional) (default to 20)
 
     try:
         # Item WPA Stats
-        api_response = api_instance.item_wpa_stats(bucket=bucket, min_unix_timestamp=min_unix_timestamp, max_unix_timestamp=max_unix_timestamp, half_life_days=half_life_days, min_average_badge=min_average_badge, max_average_badge=max_average_badge, hero_ids=hero_ids, min_bought_at_s=min_bought_at_s, max_bought_at_s=max_bought_at_s, item_ids=item_ids, min_purchases=min_purchases)
+        api_response = api_instance.item_wpa_stats(bucket=bucket, min_unix_timestamp=min_unix_timestamp, max_unix_timestamp=max_unix_timestamp, half_life_days=half_life_days, min_average_badge=min_average_badge, max_average_badge=max_average_badge, hero_ids=hero_ids, min_bought_at_s=min_bought_at_s, max_bought_at_s=max_bought_at_s, item_ids=item_ids, owned_item_id=owned_item_id, min_purchases=min_purchases)
         print("The response of AnalyticsApi->item_wpa_stats:\n")
         pprint(api_response)
     except Exception as e:
@@ -2433,6 +2440,7 @@ Name | Type | Description  | Notes
  **min_bought_at_s** | **int**| Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. | [optional] 
  **max_bought_at_s** | **int**| Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. | [optional] 
  **item_ids** | **str**| Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; | [optional] 
+ **owned_item_id** | **int**| Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and &#x60;wpa&#x60; is shrunk toward the item&#39;s WPA over all buyers (&#x60;wpa_overall&#x60;); &#x60;wpa - wpa_overall&#x60; is the two items&#39; synergy. Not with &#x60;bucket&#x3D;hero&#x60;. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; | [optional] 
  **min_purchases** | **int**| Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. | [optional] [default to 20]
 
 ### Return type

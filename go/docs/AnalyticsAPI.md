@@ -1959,7 +1959,7 @@ No authorization required
 
 ## ItemWpaStats
 
-> []ItemWpaStats ItemWpaStats(ctx).Bucket(bucket).MinUnixTimestamp(minUnixTimestamp).MaxUnixTimestamp(maxUnixTimestamp).HalfLifeDays(halfLifeDays).MinAverageBadge(minAverageBadge).MaxAverageBadge(maxAverageBadge).HeroIds(heroIds).MinBoughtAtS(minBoughtAtS).MaxBoughtAtS(maxBoughtAtS).ItemIds(itemIds).MinPurchases(minPurchases).Execute()
+> []ItemWpaStats ItemWpaStats(ctx).Bucket(bucket).MinUnixTimestamp(minUnixTimestamp).MaxUnixTimestamp(maxUnixTimestamp).HalfLifeDays(halfLifeDays).MinAverageBadge(minAverageBadge).MaxAverageBadge(maxAverageBadge).HeroIds(heroIds).MinBoughtAtS(minBoughtAtS).MaxBoughtAtS(maxBoughtAtS).ItemIds(itemIds).OwnedItemId(ownedItemId).MinPurchases(minPurchases).Execute()
 
 Item WPA Stats
 
@@ -1988,11 +1988,12 @@ func main() {
 	minBoughtAtS := int64(789) // int64 | Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within `[min_bought_at_s, max_bought_at_s)`. (optional)
 	maxBoughtAtS := int64(789) // int64 | Only purchases before this game time (seconds). See `min_bought_at_s`. (optional)
 	itemIds := "itemIds_example" // string | Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: <https://api.deadlock-api.com/v1/assets/items> (optional)
+	ownedItemId := int64(789) // int64 | Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and `wpa` is shrunk toward the item's WPA over all buyers (`wpa_overall`); `wpa - wpa_overall` is the two items' synergy. Not with `bucket=hero`. See more: <https://api.deadlock-api.com/v1/assets/items> (optional)
 	minPurchases := int64(789) // int64 | Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AnalyticsAPI.ItemWpaStats(context.Background()).Bucket(bucket).MinUnixTimestamp(minUnixTimestamp).MaxUnixTimestamp(maxUnixTimestamp).HalfLifeDays(halfLifeDays).MinAverageBadge(minAverageBadge).MaxAverageBadge(maxAverageBadge).HeroIds(heroIds).MinBoughtAtS(minBoughtAtS).MaxBoughtAtS(maxBoughtAtS).ItemIds(itemIds).MinPurchases(minPurchases).Execute()
+	resp, r, err := apiClient.AnalyticsAPI.ItemWpaStats(context.Background()).Bucket(bucket).MinUnixTimestamp(minUnixTimestamp).MaxUnixTimestamp(maxUnixTimestamp).HalfLifeDays(halfLifeDays).MinAverageBadge(minAverageBadge).MaxAverageBadge(maxAverageBadge).HeroIds(heroIds).MinBoughtAtS(minBoughtAtS).MaxBoughtAtS(maxBoughtAtS).ItemIds(itemIds).OwnedItemId(ownedItemId).MinPurchases(minPurchases).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AnalyticsAPI.ItemWpaStats``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2023,6 +2024,7 @@ Name | Type | Description  | Notes
  **minBoughtAtS** | **int64** | Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within &#x60;[min_bought_at_s, max_bought_at_s)&#x60;. | 
  **maxBoughtAtS** | **int64** | Only purchases before this game time (seconds). See &#x60;min_bought_at_s&#x60;. | 
  **itemIds** | **string** | Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; | 
+ **ownedItemId** | **int64** | Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and &#x60;wpa&#x60; is shrunk toward the item&#39;s WPA over all buyers (&#x60;wpa_overall&#x60;); &#x60;wpa - wpa_overall&#x60; is the two items&#39; synergy. Not with &#x60;bucket&#x3D;hero&#x60;. See more: &lt;https://api.deadlock-api.com/v1/assets/items&gt; | 
  **minPurchases** | **int64** | Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20. | [default to 20]
 
 ### Return type
