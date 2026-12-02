@@ -201,7 +201,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -539,7 +539,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -881,7 +881,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -1216,7 +1216,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -1382,7 +1382,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -1575,7 +1575,7 @@ paths:
         name: min_last_updated_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -1674,7 +1674,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -1957,7 +1957,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -2133,7 +2133,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -2407,7 +2407,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -2663,7 +2663,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -2975,7 +2975,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -3277,7 +3277,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -3636,7 +3636,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -3794,7 +3794,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -4099,7 +4099,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -4484,7 +4484,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -4849,7 +4849,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -5287,7 +5287,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -5443,10 +5443,10 @@ paths:
       summary: Item WPA Stats
       tags:
       - Analytics
-      x-scalar-stability: experimental
       x-badges:
       - name: Experimental
         color: orange
+      x-scalar-stability: experimental
   /v1/analytics/kill-death-stats:
     get:
       description: |2
@@ -5509,7 +5509,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -5822,7 +5822,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -6112,7 +6112,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -6418,7 +6418,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -6735,7 +6735,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -7117,7 +7117,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
@@ -13406,7 +13406,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793491200
+          default: 1793577600
           format: int64
           nullable: true
           type: integer
