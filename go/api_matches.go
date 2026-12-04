@@ -293,6 +293,7 @@ type ApiBulkMetadataRequest struct {
 	includePlayerStats *bool
 	includePlayerFinalStats *bool
 	includePlayerDeathDetails *bool
+	includePlayerDamageMatrix *bool
 	gameMode *string
 	matchMode *string
 	matchIds *[]int64
@@ -378,6 +379,12 @@ func (r ApiBulkMetadataRequest) IncludePlayerFinalStats(includePlayerFinalStats 
 // Include player death details in the response.
 func (r ApiBulkMetadataRequest) IncludePlayerDeathDetails(includePlayerDeathDetails bool) ApiBulkMetadataRequest {
 	r.includePlayerDeathDetails = &includePlayerDeathDetails
+	return r
+}
+
+// Include each player&#39;s damage matrix as &#x60;damage_matrix&#x60;, and the match&#39;s &#x60;slot_hero_ids&#x60;. &#x60;damage_matrix&#x60; is an array of end-of-match totals, one object per (&#x60;stat_type&#x60;, &#x60;source&#x60;, &#x60;dealer_slot&#x60;, &#x60;target_slot&#x60;): &#x60;stat_type&#x60; is &#x60;damage&#x60;, &#x60;healing&#x60;, &#x60;heal_prevented&#x60;, &#x60;regen&#x60;, &#x60;crowd_control&#x60; (milliseconds) or &#x60;mitigated_by_source&#x60;; &#x60;source&#x60; is the ability, item or weapon class name, a category (&#x60;Bullet&#x60;, &#x60;Ability&#x60;, &#x60;Melee&#x60;, &#x60;Misc&#x60;, &#x60;UnknownAbility&#x60;, not always the sum of the specific sources) or the crowd control / mitigation kind. &#x60;damage&#x60; entries also carry &#x60;mitigated&#x60; (damage the target&#39;s resistances prevented) and &#x60;lethal&#x60;. Slot 0 is every non-hero unit (troopers, neutrals, bosses, objectives); the hero of slot &#x60;s&#x60; is &#x60;slot_hero_ids[s]&#x60; (JSON arrays count from 0). For &#x60;mitigated_by_source&#x60; the dealer is the defender and the target the attacker. The per-sample series are only in &#x60;/v1/matches/{match_id}/metadata&#x60;. Adds ~130 entries per player, which count against the read budget.
+func (r ApiBulkMetadataRequest) IncludePlayerDamageMatrix(includePlayerDamageMatrix bool) ApiBulkMetadataRequest {
+	r.includePlayerDamageMatrix = &includePlayerDamageMatrix
 	return r
 }
 
@@ -627,6 +634,9 @@ func (a *MatchesAPIService) BulkMetadataExecute(r ApiBulkMetadataRequest) ([]map
 	}
 	if r.includePlayerDeathDetails != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "include_player_death_details", r.includePlayerDeathDetails, "form", "")
+	}
+	if r.includePlayerDamageMatrix != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include_player_damage_matrix", r.includePlayerDamageMatrix, "form", "")
 	}
 	if r.gameMode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "game_mode", r.gameMode, "form", "")

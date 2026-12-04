@@ -314,6 +314,7 @@ declare const _default: {
             mid_boss: number[];
             street_brawl_rounds: number[];
             banned_hero_ids: number[];
+            slot_hero_ids: number[];
             first_mid_boss_time_s: number[];
             first_objective_destroyed_time_s: number[];
             players: number[];
@@ -469,6 +470,8 @@ declare const _default: {
             upgrades: number[];
             stats: number[];
             death_details: number[];
+            damage_matrix: number[];
+            slot_hero_ids: number[];
             accolades: number[];
             book_reward: number[];
             power_up_buffs: number[];

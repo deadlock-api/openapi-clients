@@ -351,6 +351,11 @@ export interface Match {
     mid_boss: (Scalars['JsonScalar'] | null)
     street_brawl_rounds: (Scalars['JsonScalar'] | null)
     banned_hero_ids: (Scalars['JsonScalar'] | null)
+    /**
+     * Hero id of every player slot of the match, indexed by slot (index 0 is slot 0, which is
+     * no player): resolves the slots of `players.damage_matrix`. 0 where no player has the slot.
+     */
+    slot_hero_ids: (Scalars['JsonScalar'] | null)
     first_mid_boss_time_s: (Scalars['Int'] | null)
     first_objective_destroyed_time_s: (Scalars['Int'] | null)
     players: (MatchPlayer[] | null)
@@ -516,6 +521,22 @@ export interface MatchPlayer {
     upgrades: (UpgradePurchase[] | null)
     stats: (Stat[] | null)
     death_details: (Scalars['JsonScalar'] | null)
+    /**
+     * End-of-match totals of the player's damage matrix, one object per (`stat_type`, `source`,
+     * `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`,
+     * `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability,
+     * item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`,
+     * `UnknownAbility`, not always the sum of the specific sources) or the crowd control /
+     * mitigation kind. `damage` entries also carry `mitigated` and `lethal`. Slot 0 is every
+     * non-hero unit; `slot_hero_ids` gives the hero of each slot. For `mitigated_by_source` the
+     * dealer is the defender and the target the attacker.
+     */
+    damage_matrix: (Scalars['JsonScalar'] | null)
+    /**
+     * Hero id of every player slot of the match, indexed by slot (index 0 is slot 0, which is
+     * no player): resolves the slots of `players.damage_matrix`. 0 where no player has the slot.
+     */
+    slot_hero_ids: (Scalars['JsonScalar'] | null)
     accolades: (Scalars['JsonScalar'] | null)
     book_reward: (Scalars['JsonScalar'] | null)
     power_up_buffs: (Scalars['JsonScalar'] | null)
@@ -1317,6 +1338,11 @@ export interface MatchGenqlSelection{
     mid_boss?: boolean | number
     street_brawl_rounds?: boolean | number
     banned_hero_ids?: boolean | number
+    /**
+     * Hero id of every player slot of the match, indexed by slot (index 0 is slot 0, which is
+     * no player): resolves the slots of `players.damage_matrix`. 0 where no player has the slot.
+     */
+    slot_hero_ids?: boolean | number
     first_mid_boss_time_s?: boolean | number
     first_objective_destroyed_time_s?: boolean | number
     players?: MatchPlayerGenqlSelection
@@ -1488,6 +1514,22 @@ export interface MatchPlayerGenqlSelection{
     upgrades?: UpgradePurchaseGenqlSelection
     stats?: StatGenqlSelection
     death_details?: boolean | number
+    /**
+     * End-of-match totals of the player's damage matrix, one object per (`stat_type`, `source`,
+     * `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`,
+     * `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability,
+     * item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`,
+     * `UnknownAbility`, not always the sum of the specific sources) or the crowd control /
+     * mitigation kind. `damage` entries also carry `mitigated` and `lethal`. Slot 0 is every
+     * non-hero unit; `slot_hero_ids` gives the hero of each slot. For `mitigated_by_source` the
+     * dealer is the defender and the target the attacker.
+     */
+    damage_matrix?: boolean | number
+    /**
+     * Hero id of every player slot of the match, indexed by slot (index 0 is slot 0, which is
+     * no player): resolves the slots of `players.damage_matrix`. 0 where no player has the slot.
+     */
+    slot_hero_ids?: boolean | number
     accolades?: boolean | number
     book_reward?: boolean | number
     power_up_buffs?: boolean | number

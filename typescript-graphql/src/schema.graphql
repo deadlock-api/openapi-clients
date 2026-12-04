@@ -507,6 +507,12 @@ type Match {
   mid_boss: JsonScalar
   street_brawl_rounds: JsonScalar
   banned_hero_ids: JsonScalar
+
+  """
+  Hero id of every player slot of the match, indexed by slot (index 0 is slot 0, which is
+  no player): resolves the slots of `players.damage_matrix`. 0 where no player has the slot.
+  """
+  slot_hero_ids: JsonScalar
   first_mid_boss_time_s: Int
   first_objective_destroyed_time_s: Int
   players: [MatchPlayer!]
@@ -721,6 +727,24 @@ type MatchPlayer {
   upgrades: [UpgradePurchase!]
   stats: [Stat!]
   death_details: JsonScalar
+
+  """
+  End-of-match totals of the player's damage matrix, one object per (`stat_type`, `source`,
+  `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`,
+  `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability,
+  item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`,
+  `UnknownAbility`, not always the sum of the specific sources) or the crowd control /
+  mitigation kind. `damage` entries also carry `mitigated` and `lethal`. Slot 0 is every
+  non-hero unit; `slot_hero_ids` gives the hero of each slot. For `mitigated_by_source` the
+  dealer is the defender and the target the attacker.
+  """
+  damage_matrix: JsonScalar
+
+  """
+  Hero id of every player slot of the match, indexed by slot (index 0 is slot 0, which is
+  no player): resolves the slots of `players.damage_matrix`. 0 where no player has the slot.
+  """
+  slot_hero_ids: JsonScalar
   accolades: JsonScalar
   book_reward: JsonScalar
   power_up_buffs: JsonScalar

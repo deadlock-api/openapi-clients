@@ -834,6 +834,9 @@ export default {
             "banned_hero_ids": [
                 38
             ],
+            "slot_hero_ids": [
+                38
+            ],
             "first_mid_boss_time_s": [
                 33
             ],
@@ -1285,6 +1288,12 @@ export default {
                 58
             ],
             "death_details": [
+                38
+            ],
+            "damage_matrix": [
+                38
+            ],
+            "slot_hero_ids": [
                 38
             ],
             "accolades": [

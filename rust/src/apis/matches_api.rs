@@ -46,6 +46,8 @@ pub struct BulkMetadataParams {
     pub include_player_final_stats: Option<bool>,
     /// Include player death details in the response.
     pub include_player_death_details: Option<bool>,
+    /// Include each player's damage matrix as `damage_matrix`, and the match's `slot_hero_ids`. `damage_matrix` is an array of end-of-match totals, one object per (`stat_type`, `source`, `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`, `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability, item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`, `UnknownAbility`, not always the sum of the specific sources) or the crowd control / mitigation kind. `damage` entries also carry `mitigated` (damage the target's resistances prevented) and `lethal`. Slot 0 is every non-hero unit (troopers, neutrals, bosses, objectives); the hero of slot `s` is `slot_hero_ids[s]` (JSON arrays count from 0). For `mitigated_by_source` the dealer is the defender and the target the attacker. The per-sample series are only in `/v1/matches/{match_id}/metadata`. Adds ~130 entries per player, which count against the read budget.
+    pub include_player_damage_matrix: Option<bool>,
     /// Filter matches based on their game mode. Valid values: `normal`, `street_brawl`. Omit or pass empty string for no filter.
     pub game_mode: Option<String>,
     /// Filter matches based on the match mode. Valid values: `unranked`, `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`. **Default:** `ranked,unranked`.
@@ -352,6 +354,9 @@ pub async fn bulk_metadata(configuration: &configuration::Configuration, params:
     }
     if let Some(ref param_value) = params.include_player_death_details {
         req_builder = req_builder.query(&[("include_player_death_details", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.include_player_damage_matrix {
+        req_builder = req_builder.query(&[("include_player_damage_matrix", &param_value.to_string())]);
     }
     if let Some(ref param_value) = params.game_mode {
         req_builder = req_builder.query(&[("game_mode", &param_value.to_string())]);

@@ -590,6 +590,7 @@ class MatchesApi:
         include_player_stats: Annotated[Optional[StrictBool], Field(description="Include player stats in the response.")] = None,
         include_player_final_stats: Annotated[Optional[StrictBool], Field(description="Include only the final per-player stats (last sample of every `stats.*` time-series) as a single `final_stats` object. Far cheaper than `include_player_stats`, which returns the whole array per field.")] = None,
         include_player_death_details: Annotated[Optional[StrictBool], Field(description="Include player death details in the response.")] = None,
+        include_player_damage_matrix: Annotated[Optional[StrictBool], Field(description="Include each player's damage matrix as `damage_matrix`, and the match's `slot_hero_ids`. `damage_matrix` is an array of end-of-match totals, one object per (`stat_type`, `source`, `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`, `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability, item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`, `UnknownAbility`, not always the sum of the specific sources) or the crowd control / mitigation kind. `damage` entries also carry `mitigated` (damage the target's resistances prevented) and `lethal`. Slot 0 is every non-hero unit (troopers, neutrals, bosses, objectives); the hero of slot `s` is `slot_hero_ids[s]` (JSON arrays count from 0). For `mitigated_by_source` the dealer is the defender and the target the attacker. The per-sample series are only in `/v1/matches/{match_id}/metadata`. Adds ~130 entries per player, which count against the read budget.")] = None,
         game_mode: Annotated[Optional[StrictStr], Field(description="Filter matches based on their game mode. Valid values: `normal`, `street_brawl`. Omit or pass empty string for no filter.")] = None,
         match_mode: Annotated[Optional[StrictStr], Field(description="Filter matches based on the match mode. Valid values: `unranked`, `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`. **Default:** `ranked,unranked`.")] = None,
         match_ids: Annotated[Optional[Annotated[List[Annotated[int, Field(strict=True, ge=0)]], Field(min_length=1, max_length=1000)]], Field(description="Comma separated list of match ids, limited by `limit`")] = None,
@@ -653,6 +654,8 @@ class MatchesApi:
         :type include_player_final_stats: bool
         :param include_player_death_details: Include player death details in the response.
         :type include_player_death_details: bool
+        :param include_player_damage_matrix: Include each player's damage matrix as `damage_matrix`, and the match's `slot_hero_ids`. `damage_matrix` is an array of end-of-match totals, one object per (`stat_type`, `source`, `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`, `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability, item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`, `UnknownAbility`, not always the sum of the specific sources) or the crowd control / mitigation kind. `damage` entries also carry `mitigated` (damage the target's resistances prevented) and `lethal`. Slot 0 is every non-hero unit (troopers, neutrals, bosses, objectives); the hero of slot `s` is `slot_hero_ids[s]` (JSON arrays count from 0). For `mitigated_by_source` the dealer is the defender and the target the attacker. The per-sample series are only in `/v1/matches/{match_id}/metadata`. Adds ~130 entries per player, which count against the read budget.
+        :type include_player_damage_matrix: bool
         :param game_mode: Filter matches based on their game mode. Valid values: `normal`, `street_brawl`. Omit or pass empty string for no filter.
         :type game_mode: str
         :param match_mode: Filter matches based on the match mode. Valid values: `unranked`, `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`. **Default:** `ranked,unranked`.
@@ -738,6 +741,7 @@ class MatchesApi:
             include_player_stats=include_player_stats,
             include_player_final_stats=include_player_final_stats,
             include_player_death_details=include_player_death_details,
+            include_player_damage_matrix=include_player_damage_matrix,
             game_mode=game_mode,
             match_mode=match_mode,
             match_ids=match_ids,
@@ -799,6 +803,7 @@ class MatchesApi:
         include_player_stats: Annotated[Optional[StrictBool], Field(description="Include player stats in the response.")] = None,
         include_player_final_stats: Annotated[Optional[StrictBool], Field(description="Include only the final per-player stats (last sample of every `stats.*` time-series) as a single `final_stats` object. Far cheaper than `include_player_stats`, which returns the whole array per field.")] = None,
         include_player_death_details: Annotated[Optional[StrictBool], Field(description="Include player death details in the response.")] = None,
+        include_player_damage_matrix: Annotated[Optional[StrictBool], Field(description="Include each player's damage matrix as `damage_matrix`, and the match's `slot_hero_ids`. `damage_matrix` is an array of end-of-match totals, one object per (`stat_type`, `source`, `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`, `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability, item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`, `UnknownAbility`, not always the sum of the specific sources) or the crowd control / mitigation kind. `damage` entries also carry `mitigated` (damage the target's resistances prevented) and `lethal`. Slot 0 is every non-hero unit (troopers, neutrals, bosses, objectives); the hero of slot `s` is `slot_hero_ids[s]` (JSON arrays count from 0). For `mitigated_by_source` the dealer is the defender and the target the attacker. The per-sample series are only in `/v1/matches/{match_id}/metadata`. Adds ~130 entries per player, which count against the read budget.")] = None,
         game_mode: Annotated[Optional[StrictStr], Field(description="Filter matches based on their game mode. Valid values: `normal`, `street_brawl`. Omit or pass empty string for no filter.")] = None,
         match_mode: Annotated[Optional[StrictStr], Field(description="Filter matches based on the match mode. Valid values: `unranked`, `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`. **Default:** `ranked,unranked`.")] = None,
         match_ids: Annotated[Optional[Annotated[List[Annotated[int, Field(strict=True, ge=0)]], Field(min_length=1, max_length=1000)]], Field(description="Comma separated list of match ids, limited by `limit`")] = None,
@@ -862,6 +867,8 @@ class MatchesApi:
         :type include_player_final_stats: bool
         :param include_player_death_details: Include player death details in the response.
         :type include_player_death_details: bool
+        :param include_player_damage_matrix: Include each player's damage matrix as `damage_matrix`, and the match's `slot_hero_ids`. `damage_matrix` is an array of end-of-match totals, one object per (`stat_type`, `source`, `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`, `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability, item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`, `UnknownAbility`, not always the sum of the specific sources) or the crowd control / mitigation kind. `damage` entries also carry `mitigated` (damage the target's resistances prevented) and `lethal`. Slot 0 is every non-hero unit (troopers, neutrals, bosses, objectives); the hero of slot `s` is `slot_hero_ids[s]` (JSON arrays count from 0). For `mitigated_by_source` the dealer is the defender and the target the attacker. The per-sample series are only in `/v1/matches/{match_id}/metadata`. Adds ~130 entries per player, which count against the read budget.
+        :type include_player_damage_matrix: bool
         :param game_mode: Filter matches based on their game mode. Valid values: `normal`, `street_brawl`. Omit or pass empty string for no filter.
         :type game_mode: str
         :param match_mode: Filter matches based on the match mode. Valid values: `unranked`, `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`. **Default:** `ranked,unranked`.
@@ -947,6 +954,7 @@ class MatchesApi:
             include_player_stats=include_player_stats,
             include_player_final_stats=include_player_final_stats,
             include_player_death_details=include_player_death_details,
+            include_player_damage_matrix=include_player_damage_matrix,
             game_mode=game_mode,
             match_mode=match_mode,
             match_ids=match_ids,
@@ -1008,6 +1016,7 @@ class MatchesApi:
         include_player_stats: Annotated[Optional[StrictBool], Field(description="Include player stats in the response.")] = None,
         include_player_final_stats: Annotated[Optional[StrictBool], Field(description="Include only the final per-player stats (last sample of every `stats.*` time-series) as a single `final_stats` object. Far cheaper than `include_player_stats`, which returns the whole array per field.")] = None,
         include_player_death_details: Annotated[Optional[StrictBool], Field(description="Include player death details in the response.")] = None,
+        include_player_damage_matrix: Annotated[Optional[StrictBool], Field(description="Include each player's damage matrix as `damage_matrix`, and the match's `slot_hero_ids`. `damage_matrix` is an array of end-of-match totals, one object per (`stat_type`, `source`, `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`, `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability, item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`, `UnknownAbility`, not always the sum of the specific sources) or the crowd control / mitigation kind. `damage` entries also carry `mitigated` (damage the target's resistances prevented) and `lethal`. Slot 0 is every non-hero unit (troopers, neutrals, bosses, objectives); the hero of slot `s` is `slot_hero_ids[s]` (JSON arrays count from 0). For `mitigated_by_source` the dealer is the defender and the target the attacker. The per-sample series are only in `/v1/matches/{match_id}/metadata`. Adds ~130 entries per player, which count against the read budget.")] = None,
         game_mode: Annotated[Optional[StrictStr], Field(description="Filter matches based on their game mode. Valid values: `normal`, `street_brawl`. Omit or pass empty string for no filter.")] = None,
         match_mode: Annotated[Optional[StrictStr], Field(description="Filter matches based on the match mode. Valid values: `unranked`, `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`. **Default:** `ranked,unranked`.")] = None,
         match_ids: Annotated[Optional[Annotated[List[Annotated[int, Field(strict=True, ge=0)]], Field(min_length=1, max_length=1000)]], Field(description="Comma separated list of match ids, limited by `limit`")] = None,
@@ -1071,6 +1080,8 @@ class MatchesApi:
         :type include_player_final_stats: bool
         :param include_player_death_details: Include player death details in the response.
         :type include_player_death_details: bool
+        :param include_player_damage_matrix: Include each player's damage matrix as `damage_matrix`, and the match's `slot_hero_ids`. `damage_matrix` is an array of end-of-match totals, one object per (`stat_type`, `source`, `dealer_slot`, `target_slot`): `stat_type` is `damage`, `healing`, `heal_prevented`, `regen`, `crowd_control` (milliseconds) or `mitigated_by_source`; `source` is the ability, item or weapon class name, a category (`Bullet`, `Ability`, `Melee`, `Misc`, `UnknownAbility`, not always the sum of the specific sources) or the crowd control / mitigation kind. `damage` entries also carry `mitigated` (damage the target's resistances prevented) and `lethal`. Slot 0 is every non-hero unit (troopers, neutrals, bosses, objectives); the hero of slot `s` is `slot_hero_ids[s]` (JSON arrays count from 0). For `mitigated_by_source` the dealer is the defender and the target the attacker. The per-sample series are only in `/v1/matches/{match_id}/metadata`. Adds ~130 entries per player, which count against the read budget.
+        :type include_player_damage_matrix: bool
         :param game_mode: Filter matches based on their game mode. Valid values: `normal`, `street_brawl`. Omit or pass empty string for no filter.
         :type game_mode: str
         :param match_mode: Filter matches based on the match mode. Valid values: `unranked`, `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`. **Default:** `ranked,unranked`.
@@ -1156,6 +1167,7 @@ class MatchesApi:
             include_player_stats=include_player_stats,
             include_player_final_stats=include_player_final_stats,
             include_player_death_details=include_player_death_details,
+            include_player_damage_matrix=include_player_damage_matrix,
             game_mode=game_mode,
             match_mode=match_mode,
             match_ids=match_ids,
@@ -1212,6 +1224,7 @@ class MatchesApi:
         include_player_stats,
         include_player_final_stats,
         include_player_death_details,
+        include_player_damage_matrix,
         game_mode,
         match_mode,
         match_ids,
@@ -1301,6 +1314,10 @@ class MatchesApi:
         if include_player_death_details is not None:
             
             _query_params.append(('include_player_death_details', include_player_death_details))
+            
+        if include_player_damage_matrix is not None:
+            
+            _query_params.append(('include_player_damage_matrix', include_player_damage_matrix))
             
         if game_mode is not None:
             
