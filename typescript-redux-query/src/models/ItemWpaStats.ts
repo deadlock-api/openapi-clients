@@ -61,12 +61,6 @@ export interface ItemWpaStats  {
      */
     itemId: number;
     /**
-     * With `owned_item_id`: the share of `wpa` that comes from the holders\' own purchases (the rest is `wpa_overall`). Near 0 for rare pairs, near 1 for common ones.
-     * @type {number}
-     * @memberof ItemWpaStats
-     */
-    ownedWeight?: number;
-    /**
      * Purchases in the filter.
      * @type {number}
      * @memberof ItemWpaStats
@@ -96,12 +90,6 @@ export interface ItemWpaStats  {
      * @memberof ItemWpaStats
      */
     wpaLow: number;
-    /**
-     * With `owned_item_id`: the item\'s WPA over all buyers, compared the same way (the same filter and comparison cells). `wpa - wpa_overall` is how much more (or less) the item adds when the buyer already holds the owned item.
-     * @type {number}
-     * @memberof ItemWpaStats
-     */
-    wpaOverall?: number;
 }
 
 export function ItemWpaStatsFromJSON(json: any): ItemWpaStats {
@@ -112,13 +100,11 @@ export function ItemWpaStatsFromJSON(json: any): ItemWpaStats {
         'heroWeight': !exists(json, 'hero_weight') ? undefined : json['hero_weight'],
         'heroWpaRaw': !exists(json, 'hero_wpa_raw') ? undefined : json['hero_wpa_raw'],
         'itemId': json['item_id'],
-        'ownedWeight': !exists(json, 'owned_weight') ? undefined : json['owned_weight'],
         'purchases': json['purchases'],
         'standardError': json['standard_error'],
         'wpa': json['wpa'],
         'wpaHigh': json['wpa_high'],
         'wpaLow': json['wpa_low'],
-        'wpaOverall': !exists(json, 'wpa_overall') ? undefined : json['wpa_overall'],
     };
 }
 
@@ -133,13 +119,11 @@ export function ItemWpaStatsToJSON(value?: ItemWpaStats): any {
         'hero_weight': value.heroWeight,
         'hero_wpa_raw': value.heroWpaRaw,
         'item_id': value.itemId,
-        'owned_weight': value.ownedWeight,
         'purchases': value.purchases,
         'standard_error': value.standardError,
         'wpa': value.wpa,
         'wpa_high': value.wpaHigh,
         'wpa_low': value.wpaLow,
-        'wpa_overall': value.wpaOverall,
     };
 }
 

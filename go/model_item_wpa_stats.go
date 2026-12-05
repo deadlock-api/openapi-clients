@@ -32,8 +32,6 @@ type ItemWpaStats struct {
 	HeroWpaRaw NullableFloat64 `json:"hero_wpa_raw,omitempty"`
 	// See more: <https://api.deadlock-api.com/v1/assets/items>
 	ItemId int64 `json:"item_id"`
-	// With `owned_item_id`: the share of `wpa` that comes from the holders' own purchases (the rest is `wpa_overall`). Near 0 for rare pairs, near 1 for common ones.
-	OwnedWeight NullableFloat64 `json:"owned_weight,omitempty"`
 	// Purchases in the filter.
 	Purchases int64 `json:"purchases"`
 	// Standard error of `wpa` from sampling alone, in percentage points.
@@ -44,8 +42,6 @@ type ItemWpaStats struct {
 	WpaHigh float64 `json:"wpa_high"`
 	// Low end of the interval of `wpa`: the 95% sampling interval widened for one undetected confounder (u = 0.35 pp).
 	WpaLow float64 `json:"wpa_low"`
-	// With `owned_item_id`: the item's WPA over all buyers, compared the same way (the same filter and comparison cells). `wpa - wpa_overall` is how much more (or less) the item adds when the buyer already holds the owned item.
-	WpaOverall NullableFloat64 `json:"wpa_overall,omitempty"`
 }
 
 type _ItemWpaStats ItemWpaStats
@@ -256,48 +252,6 @@ func (o *ItemWpaStats) SetItemId(v int64) {
 	o.ItemId = v
 }
 
-// GetOwnedWeight returns the OwnedWeight field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ItemWpaStats) GetOwnedWeight() float64 {
-	if o == nil || IsNil(o.OwnedWeight.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.OwnedWeight.Get()
-}
-
-// GetOwnedWeightOk returns a tuple with the OwnedWeight field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ItemWpaStats) GetOwnedWeightOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.OwnedWeight.Get(), o.OwnedWeight.IsSet()
-}
-
-// HasOwnedWeight returns a boolean if a field has been set.
-func (o *ItemWpaStats) HasOwnedWeight() bool {
-	if o != nil && o.OwnedWeight.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOwnedWeight gets a reference to the given NullableFloat64 and assigns it to the OwnedWeight field.
-func (o *ItemWpaStats) SetOwnedWeight(v float64) {
-	o.OwnedWeight.Set(&v)
-}
-// SetOwnedWeightNil sets the value for OwnedWeight to be an explicit nil
-func (o *ItemWpaStats) SetOwnedWeightNil() {
-	o.OwnedWeight.Set(nil)
-}
-
-// UnsetOwnedWeight ensures that no value is present for OwnedWeight, not even an explicit nil
-func (o *ItemWpaStats) UnsetOwnedWeight() {
-	o.OwnedWeight.Unset()
-}
-
 // GetPurchases returns the Purchases field value
 func (o *ItemWpaStats) GetPurchases() int64 {
 	if o == nil {
@@ -418,48 +372,6 @@ func (o *ItemWpaStats) SetWpaLow(v float64) {
 	o.WpaLow = v
 }
 
-// GetWpaOverall returns the WpaOverall field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ItemWpaStats) GetWpaOverall() float64 {
-	if o == nil || IsNil(o.WpaOverall.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.WpaOverall.Get()
-}
-
-// GetWpaOverallOk returns a tuple with the WpaOverall field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ItemWpaStats) GetWpaOverallOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.WpaOverall.Get(), o.WpaOverall.IsSet()
-}
-
-// HasWpaOverall returns a boolean if a field has been set.
-func (o *ItemWpaStats) HasWpaOverall() bool {
-	if o != nil && o.WpaOverall.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWpaOverall gets a reference to the given NullableFloat64 and assigns it to the WpaOverall field.
-func (o *ItemWpaStats) SetWpaOverall(v float64) {
-	o.WpaOverall.Set(&v)
-}
-// SetWpaOverallNil sets the value for WpaOverall to be an explicit nil
-func (o *ItemWpaStats) SetWpaOverallNil() {
-	o.WpaOverall.Set(nil)
-}
-
-// UnsetWpaOverall ensures that no value is present for WpaOverall, not even an explicit nil
-func (o *ItemWpaStats) UnsetWpaOverall() {
-	o.WpaOverall.Unset()
-}
-
 func (o ItemWpaStats) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -480,17 +392,11 @@ func (o ItemWpaStats) ToMap() (map[string]interface{}, error) {
 		toSerialize["hero_wpa_raw"] = o.HeroWpaRaw.Get()
 	}
 	toSerialize["item_id"] = o.ItemId
-	if o.OwnedWeight.IsSet() {
-		toSerialize["owned_weight"] = o.OwnedWeight.Get()
-	}
 	toSerialize["purchases"] = o.Purchases
 	toSerialize["standard_error"] = o.StandardError
 	toSerialize["wpa"] = o.Wpa
 	toSerialize["wpa_high"] = o.WpaHigh
 	toSerialize["wpa_low"] = o.WpaLow
-	if o.WpaOverall.IsSet() {
-		toSerialize["wpa_overall"] = o.WpaOverall.Get()
-	}
 	return toSerialize, nil
 }
 

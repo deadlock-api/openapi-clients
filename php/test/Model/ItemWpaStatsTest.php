@@ -134,15 +134,6 @@ class ItemWpaStatsTest extends TestCase
     }
 
     /**
-     * Test attribute "owned_weight"
-     */
-    public function testPropertyOwnedWeight()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "purchases"
      */
     public function testPropertyPurchases()
@@ -182,15 +173,6 @@ class ItemWpaStatsTest extends TestCase
      * Test attribute "wpa_low"
      */
     public function testPropertyWpaLow()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "wpa_overall"
-     */
-    public function testPropertyWpaOverall()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

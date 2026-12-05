@@ -30,9 +30,6 @@ pub struct ItemWpaStats {
     /// See more: <https://api.deadlock-api.com/v1/assets/items>
     #[serde(rename = "item_id")]
     pub item_id: u32,
-    /// With `owned_item_id`: the share of `wpa` that comes from the holders' own purchases (the rest is `wpa_overall`). Near 0 for rare pairs, near 1 for common ones.
-    #[serde(rename = "owned_weight", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owned_weight: Option<Option<f64>>,
     /// Purchases in the filter.
     #[serde(rename = "purchases")]
     pub purchases: u64,
@@ -48,9 +45,6 @@ pub struct ItemWpaStats {
     /// Low end of the interval of `wpa`: the 95% sampling interval widened for one undetected confounder (u = 0.35 pp).
     #[serde(rename = "wpa_low")]
     pub wpa_low: f64,
-    /// With `owned_item_id`: the item's WPA over all buyers, compared the same way (the same filter and comparison cells). `wpa - wpa_overall` is how much more (or less) the item adds when the buyer already holds the owned item.
-    #[serde(rename = "wpa_overall", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub wpa_overall: Option<Option<f64>>,
 }
 
 impl ItemWpaStats {
@@ -62,13 +56,11 @@ impl ItemWpaStats {
             hero_weight: None,
             hero_wpa_raw: None,
             item_id,
-            owned_weight: None,
             purchases,
             standard_error,
             wpa,
             wpa_high,
             wpa_low,
-            wpa_overall: None,
         }
     }
 }

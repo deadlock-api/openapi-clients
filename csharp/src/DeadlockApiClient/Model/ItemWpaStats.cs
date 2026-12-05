@@ -44,10 +44,8 @@ namespace DeadlockApiClient.Model
         /// <param name="wpaLow">Low end of the interval of &#x60;wpa&#x60;: the 95% sampling interval widened for one undetected confounder (u &#x3D; 0.35 pp).</param>
         /// <param name="heroWeight">With &#x60;bucket&#x3D;hero&#x60;: the share of &#x60;wpa&#x60; that is this hero&#39;s own data (the rest is the item&#39;s WPA over all heroes). Near 0 for rare hero × item pairs, near 1 for common ones.</param>
         /// <param name="heroWpaRaw">With &#x60;bucket&#x3D;hero&#x60;: this hero&#39;s own WPA for the item, before it is shrunk toward the item&#39;s.</param>
-        /// <param name="ownedWeight">With &#x60;owned_item_id&#x60;: the share of &#x60;wpa&#x60; that comes from the holders&#39; own purchases (the rest is &#x60;wpa_overall&#x60;). Near 0 for rare pairs, near 1 for common ones.</param>
-        /// <param name="wpaOverall">With &#x60;owned_item_id&#x60;: the item&#39;s WPA over all buyers, compared the same way (the same filter and comparison cells). &#x60;wpa - wpa_overall&#x60; is how much more (or less) the item adds when the buyer already holds the owned item.</param>
         [JsonConstructor]
-        public ItemWpaStats(long bucket, double effectivePurchases, WpaGrade grade, long itemId, long purchases, double standardError, double wpa, double wpaHigh, double wpaLow, Option<double?> heroWeight = default, Option<double?> heroWpaRaw = default, Option<double?> ownedWeight = default, Option<double?> wpaOverall = default)
+        public ItemWpaStats(long bucket, double effectivePurchases, WpaGrade grade, long itemId, long purchases, double standardError, double wpa, double wpaHigh, double wpaLow, Option<double?> heroWeight = default, Option<double?> heroWpaRaw = default)
         {
             Bucket = bucket;
             EffectivePurchases = effectivePurchases;
@@ -60,8 +58,6 @@ namespace DeadlockApiClient.Model
             WpaLow = wpaLow;
             HeroWeightOption = heroWeight;
             HeroWpaRawOption = heroWpaRaw;
-            OwnedWeightOption = ownedWeight;
-            WpaOverallOption = wpaOverall;
             OnCreated();
         }
 
@@ -158,34 +154,6 @@ namespace DeadlockApiClient.Model
         public double? HeroWpaRaw { get { return this.HeroWpaRawOption.Value; } set { this.HeroWpaRawOption = new(value); } }
 
         /// <summary>
-        /// Used to track the state of OwnedWeight
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<double?> OwnedWeightOption { get; private set; }
-
-        /// <summary>
-        /// With &#x60;owned_item_id&#x60;: the share of &#x60;wpa&#x60; that comes from the holders&#39; own purchases (the rest is &#x60;wpa_overall&#x60;). Near 0 for rare pairs, near 1 for common ones.
-        /// </summary>
-        /// <value>With &#x60;owned_item_id&#x60;: the share of &#x60;wpa&#x60; that comes from the holders&#39; own purchases (the rest is &#x60;wpa_overall&#x60;). Near 0 for rare pairs, near 1 for common ones.</value>
-        [JsonPropertyName("owned_weight")]
-        public double? OwnedWeight { get { return this.OwnedWeightOption.Value; } set { this.OwnedWeightOption = new(value); } }
-
-        /// <summary>
-        /// Used to track the state of WpaOverall
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<double?> WpaOverallOption { get; private set; }
-
-        /// <summary>
-        /// With &#x60;owned_item_id&#x60;: the item&#39;s WPA over all buyers, compared the same way (the same filter and comparison cells). &#x60;wpa - wpa_overall&#x60; is how much more (or less) the item adds when the buyer already holds the owned item.
-        /// </summary>
-        /// <value>With &#x60;owned_item_id&#x60;: the item&#39;s WPA over all buyers, compared the same way (the same filter and comparison cells). &#x60;wpa - wpa_overall&#x60; is how much more (or less) the item adds when the buyer already holds the owned item.</value>
-        [JsonPropertyName("wpa_overall")]
-        public double? WpaOverall { get { return this.WpaOverallOption.Value; } set { this.WpaOverallOption = new(value); } }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -204,8 +172,6 @@ namespace DeadlockApiClient.Model
             sb.Append("  WpaLow: ").Append(WpaLow).Append("\n");
             sb.Append("  HeroWeight: ").Append(HeroWeight).Append("\n");
             sb.Append("  HeroWpaRaw: ").Append(HeroWpaRaw).Append("\n");
-            sb.Append("  OwnedWeight: ").Append(OwnedWeight).Append("\n");
-            sb.Append("  WpaOverall: ").Append(WpaOverall).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -294,8 +260,6 @@ namespace DeadlockApiClient.Model
             Option<double?> wpaLow = default;
             Option<double?> heroWeight = default;
             Option<double?> heroWpaRaw = default;
-            Option<double?> ownedWeight = default;
-            Option<double?> wpaOverall = default;
 
             while (utf8JsonReader.Read())
             {
@@ -344,12 +308,6 @@ namespace DeadlockApiClient.Model
                             break;
                         case "hero_wpa_raw":
                             heroWpaRaw = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
-                            break;
-                        case "owned_weight":
-                            ownedWeight = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
-                            break;
-                        case "wpa_overall":
-                            wpaOverall = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
                         default:
                             break;
@@ -411,7 +369,7 @@ namespace DeadlockApiClient.Model
             if (wpaLow.IsSet && wpaLow.Value == null)
                 throw new JsonException("Property is not nullable for class ItemWpaStats: wpa_low.");
 
-            return new ItemWpaStats(bucket.Value!.Value!, effectivePurchases.Value!.Value!, grade.Value!.Value!, itemId.Value!.Value!, purchases.Value!.Value!, standardError.Value!.Value!, wpa.Value!.Value!, wpaHigh.Value!.Value!, wpaLow.Value!.Value!, heroWeight, heroWpaRaw, ownedWeight, wpaOverall);
+            return new ItemWpaStats(bucket.Value!.Value!, effectivePurchases.Value!.Value!, grade.Value!.Value!, itemId.Value!.Value!, purchases.Value!.Value!, standardError.Value!.Value!, wpa.Value!.Value!, wpaHigh.Value!.Value!, wpaLow.Value!.Value!, heroWeight, heroWpaRaw);
         }
 
         /// <summary>
@@ -466,18 +424,6 @@ namespace DeadlockApiClient.Model
                     writer.WriteNumber("hero_wpa_raw", itemWpaStats.HeroWpaRawOption.Value!.Value);
                 else
                     writer.WriteNull("hero_wpa_raw");
-
-            if (itemWpaStats.OwnedWeightOption.IsSet)
-                if (itemWpaStats.OwnedWeightOption.Value != null)
-                    writer.WriteNumber("owned_weight", itemWpaStats.OwnedWeightOption.Value!.Value);
-                else
-                    writer.WriteNull("owned_weight");
-
-            if (itemWpaStats.WpaOverallOption.IsSet)
-                if (itemWpaStats.WpaOverallOption.Value != null)
-                    writer.WriteNumber("wpa_overall", itemWpaStats.WpaOverallOption.Value!.Value);
-                else
-                    writer.WriteNull("wpa_overall");
         }
     }
 }

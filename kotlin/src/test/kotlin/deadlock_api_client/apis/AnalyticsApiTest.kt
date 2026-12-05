@@ -556,9 +556,8 @@ class AnalyticsApiTest : ShouldSpec() {
             //val minBoughtAtS : kotlin.Long = 789 // kotlin.Long | Only purchases at or after this game time (seconds). Purchase times are kept in 5-minute buckets: a bucket counts when it starts within `[min_bought_at_s, max_bought_at_s)`.
             //val maxBoughtAtS : kotlin.Long = 789 // kotlin.Long | Only purchases before this game time (seconds). See `min_bought_at_s`.
             //val itemIds : kotlin.String = itemIds_example // kotlin.String | Only return these items, comma separated. Does not change any value: every item is still compared with all other purchases. See more: <https://api.deadlock-api.com/v1/assets/items>
-            //val ownedItemId : kotlin.Long = 789 // kotlin.Long | Only purchases by buyers who already hold this item when they buy (an item id): which items help most **given you already have it**. Every purchase is then compared with the other items bought by holders of it, and `wpa` is shrunk toward the item's WPA over all buyers (`wpa_overall`); `wpa - wpa_overall` is the two items' synergy. Not with `bucket=hero`. See more: <https://api.deadlock-api.com/v1/assets/items>
             //val minPurchases : kotlin.Long = 789 // kotlin.Long | Only return rows with at least this many purchases. Rows with few purchases have wide intervals and extreme values. **Default:** 20.
-            //val result : kotlin.collections.List<ItemWpaStats> = apiInstance.itemWpaStats(bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, ownedItemId, minPurchases)
+            //val result : kotlin.collections.List<ItemWpaStats> = apiInstance.itemWpaStats(bucket, minUnixTimestamp, maxUnixTimestamp, halfLifeDays, minAverageBadge, maxAverageBadge, heroIds, minBoughtAtS, maxBoughtAtS, itemIds, minPurchases)
             //result shouldBe ("TODO")
         }
 

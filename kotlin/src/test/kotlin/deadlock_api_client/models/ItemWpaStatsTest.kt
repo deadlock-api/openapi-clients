@@ -100,17 +100,5 @@ class ItemWpaStatsTest : ShouldSpec() {
             //modelInstance.heroWpaRaw shouldBe ("TODO")
         }
 
-        // to test the property `ownedWeight` - With `owned_item_id`: the share of `wpa` that comes from the holders' own purchases (the rest is `wpa_overall`). Near 0 for rare pairs, near 1 for common ones.
-        should("test ownedWeight") {
-            // uncomment below to test the property
-            //modelInstance.ownedWeight shouldBe ("TODO")
-        }
-
-        // to test the property `wpaOverall` - With `owned_item_id`: the item's WPA over all buyers, compared the same way (the same filter and comparison cells). `wpa - wpa_overall` is how much more (or less) the item adds when the buyer already holds the owned item.
-        should("test wpaOverall") {
-            // uncomment below to test the property
-            //modelInstance.wpaOverall shouldBe ("TODO")
-        }
-
     }
 }

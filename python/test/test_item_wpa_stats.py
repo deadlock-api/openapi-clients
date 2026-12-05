@@ -41,13 +41,11 @@ class TestItemWpaStats(unittest.TestCase):
                 hero_weight = 1.337,
                 hero_wpa_raw = 1.337,
                 item_id = 0,
-                owned_weight = 1.337,
                 purchases = 0,
                 standard_error = 1.337,
                 wpa = 1.337,
                 wpa_high = 1.337,
-                wpa_low = 1.337,
-                wpa_overall = 1.337
+                wpa_low = 1.337
             )
         else:
             return ItemWpaStats(

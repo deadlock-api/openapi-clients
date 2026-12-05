@@ -201,7 +201,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -539,7 +539,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -881,7 +881,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -1216,7 +1216,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -1382,7 +1382,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -1575,7 +1575,7 @@ paths:
         name: min_last_updated_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -1674,7 +1674,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -1957,7 +1957,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -2133,7 +2133,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -2407,7 +2407,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -2663,7 +2663,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -2975,7 +2975,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -3277,7 +3277,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -3636,7 +3636,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -3794,7 +3794,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -4099,7 +4099,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -4484,7 +4484,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -4849,7 +4849,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -5235,10 +5235,6 @@ paths:
         probability (see the parameter). Time periods and rank tiers are compared within themselves; with `bucket=hero` a
         hero × item value is shrunk toward the item's, so rare pairs are not noise.
 
-        **Items already held:** `owned_item_id` answers *what to buy next when I already have this item*: it
-        compares only purchases by buyers who hold that item, in coarser cells (item tier, hero, 10 minutes, win probability),
-        and reports the item's WPA over all buyers beside it (`wpa_overall`); the difference is the two items' synergy.
-
         **Age decay:** by default a day's purchases weigh less the older they are, with a half-life calibrated daily from how
         fast item values drift, so changes from a patch show up within days. `half_life_days=0` turns it off.
 
@@ -5287,7 +5283,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -5396,23 +5392,6 @@ paths:
           type: string
         style: form
       - description: |-
-          Only purchases by buyers who already hold this item when they buy (an item id): which items
-          help most **given you already have it**. Every purchase is then compared with the other items
-          bought by holders of it, and `wpa` is shrunk toward the item's WPA over all buyers
-          (`wpa_overall`); `wpa - wpa_overall` is the two items' synergy. Not with `bucket=hero`.
-          See more: <https://api.deadlock-api.com/v1/assets/items>
-        explode: true
-        in: query
-        name: owned_item_id
-        required: false
-        schema:
-          format: int64
-          maximum: 4294967295
-          minimum: 0
-          nullable: true
-          type: integer
-        style: form
-      - description: |-
           Only return rows with at least this many purchases. Rows with few purchases have wide intervals
           and extreme values. **Default:** 20.
         explode: true
@@ -5443,10 +5422,10 @@ paths:
       summary: Item WPA Stats
       tags:
       - Analytics
+      x-scalar-stability: experimental
       x-badges:
       - name: Experimental
         color: orange
-      x-scalar-stability: experimental
   /v1/analytics/kill-death-stats:
     get:
       description: |2
@@ -5509,7 +5488,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -5822,7 +5801,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -6112,7 +6091,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -6418,7 +6397,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -6735,7 +6714,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -7117,7 +7096,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -13426,7 +13405,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793664000
+          default: 1793750400
           format: int64
           nullable: true
           type: integer
@@ -20281,13 +20260,11 @@ components:
         hero_weight: 1.4658129805029452
         hero_wpa_raw: 5.962133916683182
         item_id: 2421234836
-        owned_weight: 2.3021358869347655
         purchases: 0
-        standard_error: 9.301444243932576
-        wpa: 3.616076749251911
-        wpa_high: 2.027123023002322
-        wpa_low: 4.145608029883936
-        wpa_overall: 7.386281948385884
+        standard_error: 7.061401241503109
+        wpa: 9.301444243932576
+        wpa_high: 3.616076749251911
+        wpa_low: 2.027123023002322
       properties:
         bucket:
           description: The bucket value (depends on the bucket query parameter; 0
@@ -20322,13 +20299,6 @@ components:
           maximum: 4294967295
           minimum: 0
           type: integer
-        owned_weight:
-          description: |-
-            With `owned_item_id`: the share of `wpa` that comes from the holders' own purchases (the rest
-            is `wpa_overall`). Near 0 for rare pairs, near 1 for common ones.
-          format: double
-          nullable: true
-          type: number
         purchases:
           description: Purchases in the filter.
           format: int64
@@ -20355,14 +20325,6 @@ components:
             Low end of the interval of `wpa`: the 95% sampling interval widened for one undetected
             confounder (u = 0.35 pp).
           format: double
-          type: number
-        wpa_overall:
-          description: |-
-            With `owned_item_id`: the item's WPA over all buyers, compared the same way (the same filter
-            and comparison cells). `wpa - wpa_overall` is how much more (or less) the item adds when the
-            buyer already holds the owned item.
-          format: double
-          nullable: true
           type: number
       required:
       - bucket
