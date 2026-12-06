@@ -3946,6 +3946,7 @@ export declare const GameStatsBucketEnum: {
     readonly StartTimeDay: "start_time_day";
     readonly StartTimeWeek: "start_time_week";
     readonly StartTimeMonth: "start_time_month";
+    readonly Hero: "hero";
 };
 export type GameStatsBucketEnum = typeof GameStatsBucketEnum[keyof typeof GameStatsBucketEnum];
 export declare const GameStatsGameModeEnum: {

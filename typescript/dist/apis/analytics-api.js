@@ -4049,6 +4049,7 @@ export const GameStatsBucketEnum = {
     StartTimeDay: 'start_time_day',
     StartTimeWeek: 'start_time_week',
     StartTimeMonth: 'start_time_month',
+    Hero: 'hero',
 };
 export const GameStatsGameModeEnum = {
     Normal: 'normal',

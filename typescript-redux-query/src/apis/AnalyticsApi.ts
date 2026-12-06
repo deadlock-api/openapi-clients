@@ -4354,7 +4354,8 @@ export enum GameStatsBucketEnum {
     StartTimeHour = 'start_time_hour',
     StartTimeDay = 'start_time_day',
     StartTimeWeek = 'start_time_week',
-    StartTimeMonth = 'start_time_month'
+    StartTimeMonth = 'start_time_month',
+    Hero = 'hero'
 }
 /**
     * @export

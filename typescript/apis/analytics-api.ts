@@ -7298,6 +7298,7 @@ export const GameStatsBucketEnum = {
     StartTimeDay: 'start_time_day',
     StartTimeWeek: 'start_time_week',
     StartTimeMonth: 'start_time_month',
+    Hero: 'hero',
 } as const;
 export type GameStatsBucketEnum = typeof GameStatsBucketEnum[keyof typeof GameStatsBucketEnum];
 export const GameStatsGameModeEnum = {

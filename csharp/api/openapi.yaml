@@ -201,7 +201,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -539,7 +539,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -881,7 +881,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -1216,7 +1216,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -1382,7 +1382,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -1575,7 +1575,7 @@ paths:
         name: min_last_updated_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -1629,8 +1629,8 @@ paths:
         name: bucket
         required: false
         schema:
-          description: "How the match-level analytics group their rows: by the match's\
-            \ start time or badge."
+          description: "How game stats group their rows: [`BucketQuery`]'s match-level\
+            \ buckets, or the player's hero."
           enum:
           - no_bucket
           - avg_badge
@@ -1638,6 +1638,7 @@ paths:
           - start_time_day
           - start_time_week
           - start_time_month
+          - hero
           type: string
         style: form
       - description: "Filter matches based on their game mode. Valid values: `normal`,\
@@ -1674,7 +1675,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -1957,7 +1958,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -2133,7 +2134,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -2407,7 +2408,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -2663,7 +2664,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -2975,7 +2976,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -3277,7 +3278,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -3636,7 +3637,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -3794,7 +3795,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -4099,7 +4100,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -4484,7 +4485,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -4849,7 +4850,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -5283,7 +5284,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -5488,7 +5489,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -5801,7 +5802,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -6091,7 +6092,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -6397,7 +6398,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -6714,7 +6715,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -7096,7 +7097,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
@@ -13405,7 +13406,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793750400
+          default: 1793836800
           format: int64
           nullable: true
           type: integer
