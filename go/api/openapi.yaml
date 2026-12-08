@@ -201,7 +201,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -539,7 +539,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -881,7 +881,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -1216,7 +1216,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -1382,7 +1382,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -1575,7 +1575,7 @@ paths:
         name: min_last_updated_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -1675,7 +1675,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -1958,7 +1958,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -2134,7 +2134,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -2408,7 +2408,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -2664,7 +2664,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -2976,7 +2976,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -3278,7 +3278,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -3637,7 +3637,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -3795,7 +3795,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -4100,7 +4100,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -4485,7 +4485,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -4850,7 +4850,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -5284,7 +5284,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -5489,7 +5489,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -5802,7 +5802,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -6092,7 +6092,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -6336,6 +6336,13 @@ paths:
 
         Retrieves player performance statistics (net worth, kills, deaths, assists, souls per source, damage and kills per target, healing, barriers and self damage) over time throughout matches.
 
+        With `bucket=avg_badge` the response holds the curve of every average badge from one request, each
+        point with an extra `bucket` field holding the badge. A curve for a range of badges costs about
+        as much as all badges at once, so fetch the buckets once instead of one request per badge range.
+        Wider ranges combine exactly from the buckets' points: with `n = samples`,
+        `avg = Σ n·avg / Σ n` and `std = sqrt(Σ n·(std² + avg²) / Σ n − avg²)` (`permanent_buffs` only
+        counts players with pickup timings, so it combines approximately).
+
         Results are cached for **1 hour** based on the unique combination of query parameters provided.
 
         ### Rate Limits:
@@ -6348,6 +6355,20 @@ paths:
         | Global | - |
       operationId: player_performance_curve
       parameters:
+      - description: |-
+          Split the curve by a field. With `avg_badge` the response holds one curve per average
+          badge, each point with the badge in `bucket`, ordered by badge and then `game_time`.
+        explode: true
+        in: query
+        name: bucket
+        required: false
+        schema:
+          description: How to split the curve.
+          enum:
+          - no_bucket
+          - avg_badge
+          type: string
+        style: form
       - description: |-
           Resolution for relative game times in percent (0-100).
           **Default:** 10 (buckets of 10%).
@@ -6398,7 +6419,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -6715,7 +6736,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -7097,7 +7118,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -13406,7 +13427,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1793923200
+          default: 1794009600
           format: int64
           nullable: true
           type: integer
@@ -23205,71 +23226,72 @@ components:
         boss_damage_std: 5.962133916683182
         boss_kills_avg: 5.637376656633329
         boss_kills_std: 2.3021358869347655
-        creep_damage_avg: 7.061401241503109
-        creep_damage_std: 9.301444243932576
-        creep_kills_avg: 3.616076749251911
-        creep_kills_std: 2.027123023002322
-        deaths_avg: 4.145608029883936
-        deaths_std: 7.386281948385884
-        denies_avg: 1.2315135367772556
-        denies_std: 1.0246457001441578
-        game_time: 639699262
-        game_time_avg: 6.84685269835264
-        gold_ability_assassinate_avg: 7.457744773683766
-        gold_ability_assassinate_std: 1.1730742509559433
-        gold_assists_avg: 4.965218492984954
-        gold_assists_std: 5.025004791520295
-        gold_boss_avg: 9.965781217890562
-        gold_boss_orb_avg: 9.369310271410669
-        gold_boss_orb_std: 6.683562403749608
-        gold_boss_std: 8.762042012749001
-        gold_breakable_avg: 9.018348186070783
-        gold_breakable_std: 6.438423552598547
-        gold_death_loss_avg: 3.5571952270680973
-        gold_death_loss_std: 6.965117697638846
-        gold_denied_avg: 1.284659006116532
-        gold_denied_std: 2.8841621266687802
-        gold_item_cultist_sacrifice_avg: 6.778324963048013
-        gold_item_cultist_sacrifice_std: 6.878052220127876
-        gold_item_goose_egg_avg: 5.944895607614016
-        gold_item_goose_egg_std: 6.704019297950036
-        gold_item_trophy_collector_avg: 3.353193347011243
-        gold_item_trophy_collector_std: 3.0937452626664474
-        gold_lane_creep_avg: 7.143538047012306
-        gold_lane_creep_orbs_avg: 0.8851374739011653
-        gold_lane_creep_orbs_std: 7.058770351582356
-        gold_lane_creep_std: 6.519180951018382
-        gold_neutral_creep_avg: 0.10263654006109402
-        gold_neutral_creep_orbs_avg: 4.652396432933246
-        gold_neutral_creep_orbs_std: 8.969578798196912
-        gold_neutral_creep_std: 7.740351818741173
-        gold_player_avg: 3.0205796992916243
-        gold_player_orbs_avg: 3.0576100241049344
-        gold_player_orbs_std: 7.04836565559697
-        gold_player_std: 5.533258397034986
-        gold_team_bonus_avg: 3.2588565619047607
-        gold_team_bonus_std: 4.078845849666752
-        gold_treasure_avg: 0.2025324113236393
-        gold_treasure_std: 6.628464275087742
-        kills_avg: 4.258773108174356
-        kills_std: 1.041444916118296
-        net_worth_avg: 4.678947989005849
-        net_worth_std: 7.260521264802104
-        neutral_damage_avg: 9.132027271330688
-        neutral_damage_std: 0.8774076871421566
-        neutral_kills_avg: 9.702963800023566
-        neutral_kills_std: 0.5199002018724985
-        permanent_buffs_avg: 7.933506881737151
-        permanent_buffs_std: 5.507386964179881
-        player_barriering_avg: 4.86315908102884
-        player_barriering_std: 6.073898085781152
-        player_damage_avg: 8.251625748923757
-        player_damage_std: 4.459605034958679
-        player_healing_avg: 3.901545264248647
-        player_healing_std: 0.43431398824148815
+        bucket: 3032848738
+        creep_damage_avg: 9.301444243932576
+        creep_damage_std: 3.616076749251911
+        creep_kills_avg: 2.027123023002322
+        creep_kills_std: 4.145608029883936
+        deaths_avg: 7.386281948385884
+        deaths_std: 1.2315135367772556
+        denies_avg: 1.0246457001441578
+        denies_std: 1.4894159098541704
+        game_time: 2940700841
+        game_time_avg: 7.457744773683766
+        gold_ability_assassinate_avg: 1.1730742509559433
+        gold_ability_assassinate_std: 4.965218492984954
+        gold_assists_avg: 5.025004791520295
+        gold_assists_std: 9.965781217890562
+        gold_boss_avg: 9.369310271410669
+        gold_boss_orb_avg: 6.683562403749608
+        gold_boss_orb_std: 8.762042012749001
+        gold_boss_std: 9.018348186070783
+        gold_breakable_avg: 6.438423552598547
+        gold_breakable_std: 3.5571952270680973
+        gold_death_loss_avg: 6.965117697638846
+        gold_death_loss_std: 1.284659006116532
+        gold_denied_avg: 2.8841621266687802
+        gold_denied_std: 6.778324963048013
+        gold_item_cultist_sacrifice_avg: 6.878052220127876
+        gold_item_cultist_sacrifice_std: 5.944895607614016
+        gold_item_goose_egg_avg: 6.704019297950036
+        gold_item_goose_egg_std: 3.353193347011243
+        gold_item_trophy_collector_avg: 3.0937452626664474
+        gold_item_trophy_collector_std: 7.143538047012306
+        gold_lane_creep_avg: 0.8851374739011653
+        gold_lane_creep_orbs_avg: 7.058770351582356
+        gold_lane_creep_orbs_std: 6.519180951018382
+        gold_lane_creep_std: 0.10263654006109402
+        gold_neutral_creep_avg: 4.652396432933246
+        gold_neutral_creep_orbs_avg: 8.969578798196912
+        gold_neutral_creep_orbs_std: 7.740351818741173
+        gold_neutral_creep_std: 3.0205796992916243
+        gold_player_avg: 3.0576100241049344
+        gold_player_orbs_avg: 7.04836565559697
+        gold_player_orbs_std: 5.533258397034986
+        gold_player_std: 3.2588565619047607
+        gold_team_bonus_avg: 4.078845849666752
+        gold_team_bonus_std: 0.2025324113236393
+        gold_treasure_avg: 6.628464275087742
+        gold_treasure_std: 4.258773108174356
+        kills_avg: 1.041444916118296
+        kills_std: 4.678947989005849
+        net_worth_avg: 7.260521264802104
+        net_worth_std: 9.132027271330688
+        neutral_damage_avg: 0.8774076871421566
+        neutral_damage_std: 9.702963800023566
+        neutral_kills_avg: 0.5199002018724985
+        neutral_kills_std: 7.933506881737151
+        permanent_buffs_avg: 5.507386964179881
+        permanent_buffs_std: 4.86315908102884
+        player_barriering_avg: 6.073898085781152
+        player_barriering_std: 8.251625748923757
+        player_damage_avg: 4.459605034958679
+        player_damage_std: 3.901545264248647
+        player_healing_avg: 0.43431398824148815
+        player_healing_std: 2.9409642974827896
         samples: 0
-        self_damage_avg: 1.7325933120207193
-        self_damage_std: 8.28965939814297
+        self_damage_avg: 8.28965939814297
+        self_damage_std: 6.623518433804886
       properties:
         assists_avg:
           description: Average assists at this time point
@@ -23295,6 +23317,15 @@ components:
           description: Standard deviation of `boss_kills_avg` at this time point
           format: double
           type: number
+        bucket:
+          description: |-
+            The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`.
+            Absent without bucketing.
+          format: int64
+          maximum: 4294967295
+          minimum: 0
+          nullable: true
+          type: integer
         creep_damage_avg:
           description: Average damage dealt to lane creeps at this time point
           format: double

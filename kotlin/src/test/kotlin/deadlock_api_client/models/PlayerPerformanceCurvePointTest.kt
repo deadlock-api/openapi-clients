@@ -447,6 +447,12 @@ class PlayerPerformanceCurvePointTest : ShouldSpec() {
             //modelInstance.selfDamageStd shouldBe ("TODO")
         }
 
+        // to test the property `bucket` - The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing.
+        should("test bucket") {
+            // uncomment below to test the property
+            //modelInstance.bucket shouldBe ("TODO")
+        }
+
         // to test the property `permanentBuffsAvg` - Average permanent buff (power-up) pickups collected up to this time point. Only matches since build 6712 (2026-09-29) record pickup times, so only players with at least one timed permanent pickup count; `null` when there are none.
         should("test permanentBuffsAvg") {
             // uncomment below to test the property

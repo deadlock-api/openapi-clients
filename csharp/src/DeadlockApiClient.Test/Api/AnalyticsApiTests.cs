@@ -735,6 +735,7 @@ namespace DeadlockApiClient.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task PlayerPerformanceCurveAsyncTest()
         {
+            Client.Option<string> bucket = default!;
             Client.Option<int?> resolution = default!;
             Client.Option<string?> gameMode = default!;
             Client.Option<string?> matchMode = default!;
@@ -755,7 +756,7 @@ namespace DeadlockApiClient.Test.Api
             Client.Option<List<long>?> abilityOrderPrefix = default!;
             Client.Option<List<long>?> abilityUnlockOrderPrefix = default!;
             Client.Option<List<long>?> accountIds = default!;
-            var response = await _instance.PlayerPerformanceCurveAsync(resolution, gameMode, matchMode, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minNetworth, maxNetworth, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, heroIds, heroBuildId, includeItemIds, excludeItemIds, abilityOrderPrefix, abilityUnlockOrderPrefix, accountIds);
+            var response = await _instance.PlayerPerformanceCurveAsync(bucket, resolution, gameMode, matchMode, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minNetworth, maxNetworth, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, heroIds, heroBuildId, includeItemIds, excludeItemIds, abilityOrderPrefix, abilityUnlockOrderPrefix, accountIds);
             var model = response.Ok();
             Assert.IsType<List<PlayerPerformanceCurvePoint>>(model);
         }

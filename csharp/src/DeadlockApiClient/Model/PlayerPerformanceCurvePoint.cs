@@ -102,10 +102,11 @@ namespace DeadlockApiClient.Model
         /// <param name="samples">Number of stats snapshots (one per player per snapshot time) averaged in this point. Each match has a snapshot at 100%, but only some matches have one in any earlier bucket, and longer matches more often.</param>
         /// <param name="selfDamageAvg">Average self-inflicted damage at this time point</param>
         /// <param name="selfDamageStd">Standard deviation of &#x60;self_damage_avg&#x60; at this time point</param>
+        /// <param name="bucket">The point&#39;s bucket with &#x60;bucket&#x60; set: the average badge for &#x60;bucket&#x3D;avg_badge&#x60;. Absent without bucketing.</param>
         /// <param name="permanentBuffsAvg">Average permanent buff (power-up) pickups collected up to this time point. Only matches since build 6712 (2026-09-29) record pickup times, so only players with at least one timed permanent pickup count; &#x60;null&#x60; when there are none.</param>
         /// <param name="permanentBuffsStd">Standard deviation of &#x60;permanent_buffs_avg&#x60; at this time point; &#x60;null&#x60; when there are no players with timed permanent pickups.</param>
         [JsonConstructor]
-        public PlayerPerformanceCurvePoint(double assistsAvg, double assistsStd, double bossDamageAvg, double bossDamageStd, double bossKillsAvg, double bossKillsStd, double creepDamageAvg, double creepDamageStd, double creepKillsAvg, double creepKillsStd, double deathsAvg, double deathsStd, double deniesAvg, double deniesStd, long gameTime, double gameTimeAvg, double goldAbilityAssassinateAvg, double goldAbilityAssassinateStd, double goldAssistsAvg, double goldAssistsStd, double goldBossAvg, double goldBossOrbAvg, double goldBossOrbStd, double goldBossStd, double goldBreakableAvg, double goldBreakableStd, double goldDeathLossAvg, double goldDeathLossStd, double goldDeniedAvg, double goldDeniedStd, double goldItemCultistSacrificeAvg, double goldItemCultistSacrificeStd, double goldItemGooseEggAvg, double goldItemGooseEggStd, double goldItemTrophyCollectorAvg, double goldItemTrophyCollectorStd, double goldLaneCreepAvg, double goldLaneCreepOrbsAvg, double goldLaneCreepOrbsStd, double goldLaneCreepStd, double goldNeutralCreepAvg, double goldNeutralCreepOrbsAvg, double goldNeutralCreepOrbsStd, double goldNeutralCreepStd, double goldPlayerAvg, double goldPlayerOrbsAvg, double goldPlayerOrbsStd, double goldPlayerStd, double goldTeamBonusAvg, double goldTeamBonusStd, double goldTreasureAvg, double goldTreasureStd, double killsAvg, double killsStd, double netWorthAvg, double netWorthStd, double neutralDamageAvg, double neutralDamageStd, double neutralKillsAvg, double neutralKillsStd, double playerBarrieringAvg, double playerBarrieringStd, double playerDamageAvg, double playerDamageStd, double playerHealingAvg, double playerHealingStd, long samples, double selfDamageAvg, double selfDamageStd, Option<double?> permanentBuffsAvg = default, Option<double?> permanentBuffsStd = default)
+        public PlayerPerformanceCurvePoint(double assistsAvg, double assistsStd, double bossDamageAvg, double bossDamageStd, double bossKillsAvg, double bossKillsStd, double creepDamageAvg, double creepDamageStd, double creepKillsAvg, double creepKillsStd, double deathsAvg, double deathsStd, double deniesAvg, double deniesStd, long gameTime, double gameTimeAvg, double goldAbilityAssassinateAvg, double goldAbilityAssassinateStd, double goldAssistsAvg, double goldAssistsStd, double goldBossAvg, double goldBossOrbAvg, double goldBossOrbStd, double goldBossStd, double goldBreakableAvg, double goldBreakableStd, double goldDeathLossAvg, double goldDeathLossStd, double goldDeniedAvg, double goldDeniedStd, double goldItemCultistSacrificeAvg, double goldItemCultistSacrificeStd, double goldItemGooseEggAvg, double goldItemGooseEggStd, double goldItemTrophyCollectorAvg, double goldItemTrophyCollectorStd, double goldLaneCreepAvg, double goldLaneCreepOrbsAvg, double goldLaneCreepOrbsStd, double goldLaneCreepStd, double goldNeutralCreepAvg, double goldNeutralCreepOrbsAvg, double goldNeutralCreepOrbsStd, double goldNeutralCreepStd, double goldPlayerAvg, double goldPlayerOrbsAvg, double goldPlayerOrbsStd, double goldPlayerStd, double goldTeamBonusAvg, double goldTeamBonusStd, double goldTreasureAvg, double goldTreasureStd, double killsAvg, double killsStd, double netWorthAvg, double netWorthStd, double neutralDamageAvg, double neutralDamageStd, double neutralKillsAvg, double neutralKillsStd, double playerBarrieringAvg, double playerBarrieringStd, double playerDamageAvg, double playerDamageStd, double playerHealingAvg, double playerHealingStd, long samples, double selfDamageAvg, double selfDamageStd, Option<long?> bucket = default, Option<double?> permanentBuffsAvg = default, Option<double?> permanentBuffsStd = default)
         {
             AssistsAvg = assistsAvg;
             AssistsStd = assistsStd;
@@ -176,6 +177,7 @@ namespace DeadlockApiClient.Model
             Samples = samples;
             SelfDamageAvg = selfDamageAvg;
             SelfDamageStd = selfDamageStd;
+            BucketOption = bucket;
             PermanentBuffsAvgOption = permanentBuffsAvg;
             PermanentBuffsStdOption = permanentBuffsStd;
             OnCreated();
@@ -667,6 +669,20 @@ namespace DeadlockApiClient.Model
         public double SelfDamageStd { get; set; }
 
         /// <summary>
+        /// Used to track the state of Bucket
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<long?> BucketOption { get; private set; }
+
+        /// <summary>
+        /// The point&#39;s bucket with &#x60;bucket&#x60; set: the average badge for &#x60;bucket&#x3D;avg_badge&#x60;. Absent without bucketing.
+        /// </summary>
+        /// <value>The point&#39;s bucket with &#x60;bucket&#x60; set: the average badge for &#x60;bucket&#x3D;avg_badge&#x60;. Absent without bucketing.</value>
+        [JsonPropertyName("bucket")]
+        public long? Bucket { get { return this.BucketOption.Value; } set { this.BucketOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of PermanentBuffsAvg
         /// </summary>
         [JsonIgnore]
@@ -771,6 +787,7 @@ namespace DeadlockApiClient.Model
             sb.Append("  Samples: ").Append(Samples).Append("\n");
             sb.Append("  SelfDamageAvg: ").Append(SelfDamageAvg).Append("\n");
             sb.Append("  SelfDamageStd: ").Append(SelfDamageStd).Append("\n");
+            sb.Append("  Bucket: ").Append(Bucket).Append("\n");
             sb.Append("  PermanentBuffsAvg: ").Append(PermanentBuffsAvg).Append("\n");
             sb.Append("  PermanentBuffsStd: ").Append(PermanentBuffsStd).Append("\n");
             sb.Append("}\n");
@@ -800,6 +817,18 @@ namespace DeadlockApiClient.Model
             if (this.Samples < (long)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Samples, must be a value greater than or equal to 0.", new [] { "Samples" });
+            }
+
+            // Bucket (long) maximum
+            if (this.BucketOption.IsSet && this.BucketOption.Value > (long)4294967295)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Bucket, must be a value less than or equal to 4294967295.", new [] { "Bucket" });
+            }
+
+            // Bucket (long) minimum
+            if (this.BucketOption.IsSet && this.BucketOption.Value < (long)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Bucket, must be a value greater than or equal to 0.", new [] { "Bucket" });
             }
 
             yield break;
@@ -907,6 +936,7 @@ namespace DeadlockApiClient.Model
             Option<long?> samples = default;
             Option<double?> selfDamageAvg = default;
             Option<double?> selfDamageStd = default;
+            Option<long?> bucket = default;
             Option<double?> permanentBuffsAvg = default;
             Option<double?> permanentBuffsStd = default;
 
@@ -1131,6 +1161,9 @@ namespace DeadlockApiClient.Model
                             break;
                         case "self_damage_std":
                             selfDamageStd = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "bucket":
+                            bucket = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
                         case "permanent_buffs_avg":
                             permanentBuffsAvg = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
@@ -1558,7 +1591,7 @@ namespace DeadlockApiClient.Model
             if (selfDamageStd.IsSet && selfDamageStd.Value == null)
                 throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: self_damage_std.");
 
-            return new PlayerPerformanceCurvePoint(assistsAvg.Value!.Value!, assistsStd.Value!.Value!, bossDamageAvg.Value!.Value!, bossDamageStd.Value!.Value!, bossKillsAvg.Value!.Value!, bossKillsStd.Value!.Value!, creepDamageAvg.Value!.Value!, creepDamageStd.Value!.Value!, creepKillsAvg.Value!.Value!, creepKillsStd.Value!.Value!, deathsAvg.Value!.Value!, deathsStd.Value!.Value!, deniesAvg.Value!.Value!, deniesStd.Value!.Value!, gameTime.Value!.Value!, gameTimeAvg.Value!.Value!, goldAbilityAssassinateAvg.Value!.Value!, goldAbilityAssassinateStd.Value!.Value!, goldAssistsAvg.Value!.Value!, goldAssistsStd.Value!.Value!, goldBossAvg.Value!.Value!, goldBossOrbAvg.Value!.Value!, goldBossOrbStd.Value!.Value!, goldBossStd.Value!.Value!, goldBreakableAvg.Value!.Value!, goldBreakableStd.Value!.Value!, goldDeathLossAvg.Value!.Value!, goldDeathLossStd.Value!.Value!, goldDeniedAvg.Value!.Value!, goldDeniedStd.Value!.Value!, goldItemCultistSacrificeAvg.Value!.Value!, goldItemCultistSacrificeStd.Value!.Value!, goldItemGooseEggAvg.Value!.Value!, goldItemGooseEggStd.Value!.Value!, goldItemTrophyCollectorAvg.Value!.Value!, goldItemTrophyCollectorStd.Value!.Value!, goldLaneCreepAvg.Value!.Value!, goldLaneCreepOrbsAvg.Value!.Value!, goldLaneCreepOrbsStd.Value!.Value!, goldLaneCreepStd.Value!.Value!, goldNeutralCreepAvg.Value!.Value!, goldNeutralCreepOrbsAvg.Value!.Value!, goldNeutralCreepOrbsStd.Value!.Value!, goldNeutralCreepStd.Value!.Value!, goldPlayerAvg.Value!.Value!, goldPlayerOrbsAvg.Value!.Value!, goldPlayerOrbsStd.Value!.Value!, goldPlayerStd.Value!.Value!, goldTeamBonusAvg.Value!.Value!, goldTeamBonusStd.Value!.Value!, goldTreasureAvg.Value!.Value!, goldTreasureStd.Value!.Value!, killsAvg.Value!.Value!, killsStd.Value!.Value!, netWorthAvg.Value!.Value!, netWorthStd.Value!.Value!, neutralDamageAvg.Value!.Value!, neutralDamageStd.Value!.Value!, neutralKillsAvg.Value!.Value!, neutralKillsStd.Value!.Value!, playerBarrieringAvg.Value!.Value!, playerBarrieringStd.Value!.Value!, playerDamageAvg.Value!.Value!, playerDamageStd.Value!.Value!, playerHealingAvg.Value!.Value!, playerHealingStd.Value!.Value!, samples.Value!.Value!, selfDamageAvg.Value!.Value!, selfDamageStd.Value!.Value!, permanentBuffsAvg, permanentBuffsStd);
+            return new PlayerPerformanceCurvePoint(assistsAvg.Value!.Value!, assistsStd.Value!.Value!, bossDamageAvg.Value!.Value!, bossDamageStd.Value!.Value!, bossKillsAvg.Value!.Value!, bossKillsStd.Value!.Value!, creepDamageAvg.Value!.Value!, creepDamageStd.Value!.Value!, creepKillsAvg.Value!.Value!, creepKillsStd.Value!.Value!, deathsAvg.Value!.Value!, deathsStd.Value!.Value!, deniesAvg.Value!.Value!, deniesStd.Value!.Value!, gameTime.Value!.Value!, gameTimeAvg.Value!.Value!, goldAbilityAssassinateAvg.Value!.Value!, goldAbilityAssassinateStd.Value!.Value!, goldAssistsAvg.Value!.Value!, goldAssistsStd.Value!.Value!, goldBossAvg.Value!.Value!, goldBossOrbAvg.Value!.Value!, goldBossOrbStd.Value!.Value!, goldBossStd.Value!.Value!, goldBreakableAvg.Value!.Value!, goldBreakableStd.Value!.Value!, goldDeathLossAvg.Value!.Value!, goldDeathLossStd.Value!.Value!, goldDeniedAvg.Value!.Value!, goldDeniedStd.Value!.Value!, goldItemCultistSacrificeAvg.Value!.Value!, goldItemCultistSacrificeStd.Value!.Value!, goldItemGooseEggAvg.Value!.Value!, goldItemGooseEggStd.Value!.Value!, goldItemTrophyCollectorAvg.Value!.Value!, goldItemTrophyCollectorStd.Value!.Value!, goldLaneCreepAvg.Value!.Value!, goldLaneCreepOrbsAvg.Value!.Value!, goldLaneCreepOrbsStd.Value!.Value!, goldLaneCreepStd.Value!.Value!, goldNeutralCreepAvg.Value!.Value!, goldNeutralCreepOrbsAvg.Value!.Value!, goldNeutralCreepOrbsStd.Value!.Value!, goldNeutralCreepStd.Value!.Value!, goldPlayerAvg.Value!.Value!, goldPlayerOrbsAvg.Value!.Value!, goldPlayerOrbsStd.Value!.Value!, goldPlayerStd.Value!.Value!, goldTeamBonusAvg.Value!.Value!, goldTeamBonusStd.Value!.Value!, goldTreasureAvg.Value!.Value!, goldTreasureStd.Value!.Value!, killsAvg.Value!.Value!, killsStd.Value!.Value!, netWorthAvg.Value!.Value!, netWorthStd.Value!.Value!, neutralDamageAvg.Value!.Value!, neutralDamageStd.Value!.Value!, neutralKillsAvg.Value!.Value!, neutralKillsStd.Value!.Value!, playerBarrieringAvg.Value!.Value!, playerBarrieringStd.Value!.Value!, playerDamageAvg.Value!.Value!, playerDamageStd.Value!.Value!, playerHealingAvg.Value!.Value!, playerHealingStd.Value!.Value!, samples.Value!.Value!, selfDamageAvg.Value!.Value!, selfDamageStd.Value!.Value!, bucket, permanentBuffsAvg, permanentBuffsStd);
         }
 
         /// <summary>
@@ -1720,6 +1753,12 @@ namespace DeadlockApiClient.Model
             writer.WriteNumber("self_damage_avg", playerPerformanceCurvePoint.SelfDamageAvg);
 
             writer.WriteNumber("self_damage_std", playerPerformanceCurvePoint.SelfDamageStd);
+
+            if (playerPerformanceCurvePoint.BucketOption.IsSet)
+                if (playerPerformanceCurvePoint.BucketOption.Value != null)
+                    writer.WriteNumber("bucket", playerPerformanceCurvePoint.BucketOption.Value!.Value);
+                else
+                    writer.WriteNull("bucket");
 
             if (playerPerformanceCurvePoint.PermanentBuffsAvgOption.IsSet)
                 if (playerPerformanceCurvePoint.PermanentBuffsAvgOption.Value != null)

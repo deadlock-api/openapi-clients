@@ -31,6 +31,9 @@ pub struct PlayerPerformanceCurvePoint {
     /// Standard deviation of `boss_kills_avg` at this time point
     #[serde(rename = "boss_kills_std")]
     pub boss_kills_std: f64,
+    /// The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing.
+    #[serde(rename = "bucket", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<Option<u32>>,
     /// Average damage dealt to lane creeps at this time point
     #[serde(rename = "creep_damage_avg")]
     pub creep_damage_avg: f64,
@@ -237,6 +240,7 @@ impl PlayerPerformanceCurvePoint {
             boss_damage_std,
             boss_kills_avg,
             boss_kills_std,
+            bucket: None,
             creep_damage_avg,
             creep_damage_std,
             creep_kills_avg,

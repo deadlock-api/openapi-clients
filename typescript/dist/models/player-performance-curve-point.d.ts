@@ -35,6 +35,10 @@ export interface PlayerPerformanceCurvePoint {
      */
     'boss_kills_std': number;
     /**
+     * The point\'s bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing.
+     */
+    'bucket'?: number | null;
+    /**
      * Average damage dealt to lane creeps at this time point
      */
     'creep_damage_avg': number;

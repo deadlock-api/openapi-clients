@@ -134,6 +134,15 @@ class PlayerPerformanceCurvePointTest extends TestCase
     }
 
     /**
+     * Test attribute "bucket"
+     */
+    public function testPropertyBucket()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "creep_damage_avg"
      */
     public function testPropertyCreepDamageAvg()

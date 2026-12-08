@@ -98,6 +98,7 @@ import java.io.Serializable
  * @param samples Number of stats snapshots (one per player per snapshot time) averaged in this point. Each match has a snapshot at 100%, but only some matches have one in any earlier bucket, and longer matches more often.
  * @param selfDamageAvg Average self-inflicted damage at this time point
  * @param selfDamageStd Standard deviation of `self_damage_avg` at this time point
+ * @param bucket The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing.
  * @param permanentBuffsAvg Average permanent buff (power-up) pickups collected up to this time point. Only matches since build 6712 (2026-09-29) record pickup times, so only players with at least one timed permanent pickup count; `null` when there are none.
  * @param permanentBuffsStd Standard deviation of `permanent_buffs_avg` at this time point; `null` when there are no players with timed permanent pickups.
  */
@@ -380,6 +381,10 @@ data class PlayerPerformanceCurvePoint (
     /* Standard deviation of `self_damage_avg` at this time point */
     @Json(name = "self_damage_std")
     val selfDamageStd: kotlin.Double,
+
+    /* The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing. */
+    @Json(name = "bucket")
+    val bucket: kotlin.Long? = null,
 
     /* Average permanent buff (power-up) pickups collected up to this time point. Only matches since build 6712 (2026-09-29) record pickup times, so only players with at least one timed permanent pickup count; `null` when there are none. */
     @Json(name = "permanent_buffs_avg")

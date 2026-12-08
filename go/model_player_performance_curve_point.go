@@ -33,6 +33,8 @@ type PlayerPerformanceCurvePoint struct {
 	BossKillsAvg float64 `json:"boss_kills_avg"`
 	// Standard deviation of `boss_kills_avg` at this time point
 	BossKillsStd float64 `json:"boss_kills_std"`
+	// The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing.
+	Bucket NullableInt64 `json:"bucket,omitempty"`
 	// Average damage dealt to lane creeps at this time point
 	CreepDamageAvg float64 `json:"creep_damage_avg"`
 	// Standard deviation of `creep_damage_avg` at this time point
@@ -395,6 +397,48 @@ func (o *PlayerPerformanceCurvePoint) GetBossKillsStdOk() (*float64, bool) {
 // SetBossKillsStd sets field value
 func (o *PlayerPerformanceCurvePoint) SetBossKillsStd(v float64) {
 	o.BossKillsStd = v
+}
+
+// GetBucket returns the Bucket field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PlayerPerformanceCurvePoint) GetBucket() int64 {
+	if o == nil || IsNil(o.Bucket.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Bucket.Get()
+}
+
+// GetBucketOk returns a tuple with the Bucket field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PlayerPerformanceCurvePoint) GetBucketOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Bucket.Get(), o.Bucket.IsSet()
+}
+
+// HasBucket returns a boolean if a field has been set.
+func (o *PlayerPerformanceCurvePoint) HasBucket() bool {
+	if o != nil && o.Bucket.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBucket gets a reference to the given NullableInt64 and assigns it to the Bucket field.
+func (o *PlayerPerformanceCurvePoint) SetBucket(v int64) {
+	o.Bucket.Set(&v)
+}
+// SetBucketNil sets the value for Bucket to be an explicit nil
+func (o *PlayerPerformanceCurvePoint) SetBucketNil() {
+	o.Bucket.Set(nil)
+}
+
+// UnsetBucket ensures that no value is present for Bucket, not even an explicit nil
+func (o *PlayerPerformanceCurvePoint) UnsetBucket() {
+	o.Bucket.Unset()
 }
 
 // GetCreepDamageAvg returns the CreepDamageAvg field value
@@ -2009,6 +2053,9 @@ func (o PlayerPerformanceCurvePoint) ToMap() (map[string]interface{}, error) {
 	toSerialize["boss_damage_std"] = o.BossDamageStd
 	toSerialize["boss_kills_avg"] = o.BossKillsAvg
 	toSerialize["boss_kills_std"] = o.BossKillsStd
+	if o.Bucket.IsSet() {
+		toSerialize["bucket"] = o.Bucket.Get()
+	}
 	toSerialize["creep_damage_avg"] = o.CreepDamageAvg
 	toSerialize["creep_damage_std"] = o.CreepDamageStd
 	toSerialize["creep_kills_avg"] = o.CreepKillsAvg

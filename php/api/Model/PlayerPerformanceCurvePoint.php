@@ -63,6 +63,7 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
         'boss_damage_std' => 'float',
         'boss_kills_avg' => 'float',
         'boss_kills_std' => 'float',
+        'bucket' => 'int',
         'creep_damage_avg' => 'float',
         'creep_damage_std' => 'float',
         'creep_kills_avg' => 'float',
@@ -144,6 +145,7 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
         'boss_damage_std' => 'double',
         'boss_kills_avg' => 'double',
         'boss_kills_std' => 'double',
+        'bucket' => 'int64',
         'creep_damage_avg' => 'double',
         'creep_damage_std' => 'double',
         'creep_kills_avg' => 'double',
@@ -223,6 +225,7 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
         'boss_damage_std' => false,
         'boss_kills_avg' => false,
         'boss_kills_std' => false,
+        'bucket' => true,
         'creep_damage_avg' => false,
         'creep_damage_std' => false,
         'creep_kills_avg' => false,
@@ -382,6 +385,7 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
         'boss_damage_std' => 'boss_damage_std',
         'boss_kills_avg' => 'boss_kills_avg',
         'boss_kills_std' => 'boss_kills_std',
+        'bucket' => 'bucket',
         'creep_damage_avg' => 'creep_damage_avg',
         'creep_damage_std' => 'creep_damage_std',
         'creep_kills_avg' => 'creep_kills_avg',
@@ -461,6 +465,7 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
         'boss_damage_std' => 'setBossDamageStd',
         'boss_kills_avg' => 'setBossKillsAvg',
         'boss_kills_std' => 'setBossKillsStd',
+        'bucket' => 'setBucket',
         'creep_damage_avg' => 'setCreepDamageAvg',
         'creep_damage_std' => 'setCreepDamageStd',
         'creep_kills_avg' => 'setCreepKillsAvg',
@@ -540,6 +545,7 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
         'boss_damage_std' => 'getBossDamageStd',
         'boss_kills_avg' => 'getBossKillsAvg',
         'boss_kills_std' => 'getBossKillsStd',
+        'bucket' => 'getBucket',
         'creep_damage_avg' => 'getCreepDamageAvg',
         'creep_damage_std' => 'getCreepDamageStd',
         'creep_kills_avg' => 'getCreepKillsAvg',
@@ -670,6 +676,7 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('boss_damage_std', $data ?? [], null);
         $this->setIfExists('boss_kills_avg', $data ?? [], null);
         $this->setIfExists('boss_kills_std', $data ?? [], null);
+        $this->setIfExists('bucket', $data ?? [], null);
         $this->setIfExists('creep_damage_avg', $data ?? [], null);
         $this->setIfExists('creep_damage_std', $data ?? [], null);
         $this->setIfExists('creep_kills_avg', $data ?? [], null);
@@ -782,6 +789,14 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
         if ($this->container['boss_kills_std'] === null) {
             $invalidProperties[] = "'boss_kills_std' can't be null";
         }
+        if (!is_null($this->container['bucket']) && ($this->container['bucket'] > 4294967295)) {
+            $invalidProperties[] = "invalid value for 'bucket', must be smaller than or equal to 4294967295.";
+        }
+
+        if (!is_null($this->container['bucket']) && ($this->container['bucket'] < 0)) {
+            $invalidProperties[] = "invalid value for 'bucket', must be bigger than or equal to 0.";
+        }
+
         if ($this->container['creep_damage_avg'] === null) {
             $invalidProperties[] = "'creep_damage_avg' can't be null";
         }
@@ -1156,6 +1171,47 @@ class PlayerPerformanceCurvePoint implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable boss_kills_std cannot be null');
         }
         $this->container['boss_kills_std'] = $boss_kills_std;
+
+        return $this;
+    }
+
+    /**
+     * Gets bucket
+     *
+     * @return int|null
+     */
+    public function getBucket()
+    {
+        return $this->container['bucket'];
+    }
+
+    /**
+     * Sets bucket
+     *
+     * @param int|null $bucket The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing.
+     *
+     * @return self
+     */
+    public function setBucket($bucket)
+    {
+        if (is_null($bucket)) {
+            array_push($this->openAPINullablesSetToNull, 'bucket');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('bucket', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($bucket) && ($bucket > 4294967295)) {
+            throw new \InvalidArgumentException('invalid value for $bucket when calling PlayerPerformanceCurvePoint., must be smaller than or equal to 4294967295.');
+        }
+        if (!is_null($bucket) && ($bucket < 0)) {
+            throw new \InvalidArgumentException('invalid value for $bucket when calling PlayerPerformanceCurvePoint., must be bigger than or equal to 0.');
+        }
+
+        $this->container['bucket'] = $bucket;
 
         return $this;
     }

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **boss_damage_std** | **float** | Standard deviation of &#x60;boss_damage_avg&#x60; at this time point |
 **boss_kills_avg** | **float** | Average objectives killed (last hits) at this time point |
 **boss_kills_std** | **float** | Standard deviation of &#x60;boss_kills_avg&#x60; at this time point |
+**bucket** | **int** | The point&#39;s bucket with &#x60;bucket&#x60; set: the average badge for &#x60;bucket&#x3D;avg_badge&#x60;. Absent without bucketing. | [optional]
 **creep_damage_avg** | **float** | Average damage dealt to lane creeps at this time point |
 **creep_damage_std** | **float** | Standard deviation of &#x60;creep_damage_avg&#x60; at this time point |
 **creep_kills_avg** | **float** | Average lane creeps killed (last hits) at this time point |

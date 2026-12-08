@@ -34,6 +34,7 @@ class PlayerPerformanceCurvePoint(BaseModel):
     boss_damage_std: Union[StrictFloat, StrictInt] = Field(description="Standard deviation of `boss_damage_avg` at this time point")
     boss_kills_avg: Union[StrictFloat, StrictInt] = Field(description="Average objectives killed (last hits) at this time point")
     boss_kills_std: Union[StrictFloat, StrictInt] = Field(description="Standard deviation of `boss_kills_avg` at this time point")
+    bucket: Optional[Annotated[int, Field(le=4294967295, strict=True, ge=0)]] = Field(default=None, description="The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing.")
     creep_damage_avg: Union[StrictFloat, StrictInt] = Field(description="Average damage dealt to lane creeps at this time point")
     creep_damage_std: Union[StrictFloat, StrictInt] = Field(description="Standard deviation of `creep_damage_avg` at this time point")
     creep_kills_avg: Union[StrictFloat, StrictInt] = Field(description="Average lane creeps killed (last hits) at this time point")
@@ -99,7 +100,7 @@ class PlayerPerformanceCurvePoint(BaseModel):
     samples: Annotated[int, Field(strict=True, ge=0)] = Field(description="Number of stats snapshots (one per player per snapshot time) averaged in this point. Each match has a snapshot at 100%, but only some matches have one in any earlier bucket, and longer matches more often.")
     self_damage_avg: Union[StrictFloat, StrictInt] = Field(description="Average self-inflicted damage at this time point")
     self_damage_std: Union[StrictFloat, StrictInt] = Field(description="Standard deviation of `self_damage_avg` at this time point")
-    __properties: ClassVar[List[str]] = ["assists_avg", "assists_std", "boss_damage_avg", "boss_damage_std", "boss_kills_avg", "boss_kills_std", "creep_damage_avg", "creep_damage_std", "creep_kills_avg", "creep_kills_std", "deaths_avg", "deaths_std", "denies_avg", "denies_std", "game_time", "game_time_avg", "gold_ability_assassinate_avg", "gold_ability_assassinate_std", "gold_assists_avg", "gold_assists_std", "gold_boss_avg", "gold_boss_orb_avg", "gold_boss_orb_std", "gold_boss_std", "gold_breakable_avg", "gold_breakable_std", "gold_death_loss_avg", "gold_death_loss_std", "gold_denied_avg", "gold_denied_std", "gold_item_cultist_sacrifice_avg", "gold_item_cultist_sacrifice_std", "gold_item_goose_egg_avg", "gold_item_goose_egg_std", "gold_item_trophy_collector_avg", "gold_item_trophy_collector_std", "gold_lane_creep_avg", "gold_lane_creep_orbs_avg", "gold_lane_creep_orbs_std", "gold_lane_creep_std", "gold_neutral_creep_avg", "gold_neutral_creep_orbs_avg", "gold_neutral_creep_orbs_std", "gold_neutral_creep_std", "gold_player_avg", "gold_player_orbs_avg", "gold_player_orbs_std", "gold_player_std", "gold_team_bonus_avg", "gold_team_bonus_std", "gold_treasure_avg", "gold_treasure_std", "kills_avg", "kills_std", "net_worth_avg", "net_worth_std", "neutral_damage_avg", "neutral_damage_std", "neutral_kills_avg", "neutral_kills_std", "permanent_buffs_avg", "permanent_buffs_std", "player_barriering_avg", "player_barriering_std", "player_damage_avg", "player_damage_std", "player_healing_avg", "player_healing_std", "samples", "self_damage_avg", "self_damage_std"]
+    __properties: ClassVar[List[str]] = ["assists_avg", "assists_std", "boss_damage_avg", "boss_damage_std", "boss_kills_avg", "boss_kills_std", "bucket", "creep_damage_avg", "creep_damage_std", "creep_kills_avg", "creep_kills_std", "deaths_avg", "deaths_std", "denies_avg", "denies_std", "game_time", "game_time_avg", "gold_ability_assassinate_avg", "gold_ability_assassinate_std", "gold_assists_avg", "gold_assists_std", "gold_boss_avg", "gold_boss_orb_avg", "gold_boss_orb_std", "gold_boss_std", "gold_breakable_avg", "gold_breakable_std", "gold_death_loss_avg", "gold_death_loss_std", "gold_denied_avg", "gold_denied_std", "gold_item_cultist_sacrifice_avg", "gold_item_cultist_sacrifice_std", "gold_item_goose_egg_avg", "gold_item_goose_egg_std", "gold_item_trophy_collector_avg", "gold_item_trophy_collector_std", "gold_lane_creep_avg", "gold_lane_creep_orbs_avg", "gold_lane_creep_orbs_std", "gold_lane_creep_std", "gold_neutral_creep_avg", "gold_neutral_creep_orbs_avg", "gold_neutral_creep_orbs_std", "gold_neutral_creep_std", "gold_player_avg", "gold_player_orbs_avg", "gold_player_orbs_std", "gold_player_std", "gold_team_bonus_avg", "gold_team_bonus_std", "gold_treasure_avg", "gold_treasure_std", "kills_avg", "kills_std", "net_worth_avg", "net_worth_std", "neutral_damage_avg", "neutral_damage_std", "neutral_kills_avg", "neutral_kills_std", "permanent_buffs_avg", "permanent_buffs_std", "player_barriering_avg", "player_barriering_std", "player_damage_avg", "player_damage_std", "player_healing_avg", "player_healing_std", "samples", "self_damage_avg", "self_damage_std"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -140,6 +141,11 @@ class PlayerPerformanceCurvePoint(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if bucket (nullable) is None
+        # and model_fields_set contains the field
+        if self.bucket is None and "bucket" in self.model_fields_set:
+            _dict['bucket'] = None
+
         # set to None if permanent_buffs_avg (nullable) is None
         # and model_fields_set contains the field
         if self.permanent_buffs_avg is None and "permanent_buffs_avg" in self.model_fields_set:
@@ -168,6 +174,7 @@ class PlayerPerformanceCurvePoint(BaseModel):
             "boss_damage_std": obj.get("boss_damage_std"),
             "boss_kills_avg": obj.get("boss_kills_avg"),
             "boss_kills_std": obj.get("boss_kills_std"),
+            "bucket": obj.get("bucket"),
             "creep_damage_avg": obj.get("creep_damage_avg"),
             "creep_damage_std": obj.get("creep_damage_std"),
             "creep_kills_avg": obj.get("creep_kills_avg"),

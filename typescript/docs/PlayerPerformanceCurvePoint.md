@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **boss_damage_std** | **number** | Standard deviation of &#x60;boss_damage_avg&#x60; at this time point | [default to undefined]
 **boss_kills_avg** | **number** | Average objectives killed (last hits) at this time point | [default to undefined]
 **boss_kills_std** | **number** | Standard deviation of &#x60;boss_kills_avg&#x60; at this time point | [default to undefined]
+**bucket** | **number** | The point\&#39;s bucket with &#x60;bucket&#x60; set: the average badge for &#x60;bucket&#x3D;avg_badge&#x60;. Absent without bucketing. | [optional] [default to undefined]
 **creep_damage_avg** | **number** | Average damage dealt to lane creeps at this time point | [default to undefined]
 **creep_damage_std** | **number** | Standard deviation of &#x60;creep_damage_avg&#x60; at this time point | [default to undefined]
 **creep_kills_avg** | **number** | Average lane creeps killed (last hits) at this time point | [default to undefined]
@@ -89,6 +90,7 @@ const instance: PlayerPerformanceCurvePoint = {
     boss_damage_std,
     boss_kills_avg,
     boss_kills_std,
+    bucket,
     creep_damage_avg,
     creep_damage_std,
     creep_kills_avg,

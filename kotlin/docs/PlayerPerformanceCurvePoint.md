@@ -73,6 +73,7 @@
 | **samples** | **kotlin.Long** | Number of stats snapshots (one per player per snapshot time) averaged in this point. Each match has a snapshot at 100%, but only some matches have one in any earlier bucket, and longer matches more often. |  |
 | **selfDamageAvg** | **kotlin.Double** | Average self-inflicted damage at this time point |  |
 | **selfDamageStd** | **kotlin.Double** | Standard deviation of &#x60;self_damage_avg&#x60; at this time point |  |
+| **bucket** | **kotlin.Long** | The point&#39;s bucket with &#x60;bucket&#x60; set: the average badge for &#x60;bucket&#x3D;avg_badge&#x60;. Absent without bucketing. |  [optional] |
 | **permanentBuffsAvg** | **kotlin.Double** | Average permanent buff (power-up) pickups collected up to this time point. Only matches since build 6712 (2026-09-29) record pickup times, so only players with at least one timed permanent pickup count; &#x60;null&#x60; when there are none. |  [optional] |
 | **permanentBuffsStd** | **kotlin.Double** | Standard deviation of &#x60;permanent_buffs_avg&#x60; at this time point; &#x60;null&#x60; when there are no players with timed permanent pickups. |  [optional] |
 

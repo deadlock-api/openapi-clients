@@ -55,6 +55,12 @@ export interface PlayerPerformanceCurvePoint  {
      */
     bossKillsStd: number;
     /**
+     * The point\'s bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing.
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    bucket?: number;
+    /**
      * Average damage dealt to lane creeps at this time point
      * @type {number}
      * @memberof PlayerPerformanceCurvePoint
@@ -454,6 +460,7 @@ export function PlayerPerformanceCurvePointFromJSON(json: any): PlayerPerformanc
         'bossDamageStd': json['boss_damage_std'],
         'bossKillsAvg': json['boss_kills_avg'],
         'bossKillsStd': json['boss_kills_std'],
+        'bucket': !exists(json, 'bucket') ? undefined : json['bucket'],
         'creepDamageAvg': json['creep_damage_avg'],
         'creepDamageStd': json['creep_damage_std'],
         'creepKillsAvg': json['creep_kills_avg'],
@@ -533,6 +540,7 @@ export function PlayerPerformanceCurvePointToJSON(value?: PlayerPerformanceCurve
         'boss_damage_std': value.bossDamageStd,
         'boss_kills_avg': value.bossKillsAvg,
         'boss_kills_std': value.bossKillsStd,
+        'bucket': value.bucket,
         'creep_damage_avg': value.creepDamageAvg,
         'creep_damage_std': value.creepDamageStd,
         'creep_kills_avg': value.creepKillsAvg,

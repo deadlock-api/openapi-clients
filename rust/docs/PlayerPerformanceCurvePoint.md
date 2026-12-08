@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **boss_damage_std** | **f64** | Standard deviation of `boss_damage_avg` at this time point | 
 **boss_kills_avg** | **f64** | Average objectives killed (last hits) at this time point | 
 **boss_kills_std** | **f64** | Standard deviation of `boss_kills_avg` at this time point | 
+**bucket** | Option<**u32**> | The point's bucket with `bucket` set: the average badge for `bucket=avg_badge`. Absent without bucketing. | [optional]
 **creep_damage_avg** | **f64** | Average damage dealt to lane creeps at this time point | 
 **creep_damage_std** | **f64** | Standard deviation of `creep_damage_avg` at this time point | 
 **creep_kills_avg** | **f64** | Average lane creeps killed (last hits) at this time point | 

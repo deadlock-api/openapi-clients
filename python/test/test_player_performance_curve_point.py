@@ -41,6 +41,7 @@ class TestPlayerPerformanceCurvePoint(unittest.TestCase):
                 boss_damage_std = 1.337,
                 boss_kills_avg = 1.337,
                 boss_kills_std = 1.337,
+                bucket = 0,
                 creep_damage_avg = 1.337,
                 creep_damage_std = 1.337,
                 creep_kills_avg = 1.337,

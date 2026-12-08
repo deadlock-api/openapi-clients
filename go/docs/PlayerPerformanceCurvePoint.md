@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **BossDamageStd** | **float64** | Standard deviation of &#x60;boss_damage_avg&#x60; at this time point | 
 **BossKillsAvg** | **float64** | Average objectives killed (last hits) at this time point | 
 **BossKillsStd** | **float64** | Standard deviation of &#x60;boss_kills_avg&#x60; at this time point | 
+**Bucket** | Pointer to **NullableInt64** | The point&#39;s bucket with &#x60;bucket&#x60; set: the average badge for &#x60;bucket&#x3D;avg_badge&#x60;. Absent without bucketing. | [optional] 
 **CreepDamageAvg** | **float64** | Average damage dealt to lane creeps at this time point | 
 **CreepDamageStd** | **float64** | Standard deviation of &#x60;creep_damage_avg&#x60; at this time point | 
 **CreepKillsAvg** | **float64** | Average lane creeps killed (last hits) at this time point | 
@@ -215,6 +216,41 @@ and a boolean to check if the value has been set.
 SetBossKillsStd sets BossKillsStd field to given value.
 
 
+### GetBucket
+
+`func (o *PlayerPerformanceCurvePoint) GetBucket() int64`
+
+GetBucket returns the Bucket field if non-nil, zero value otherwise.
+
+### GetBucketOk
+
+`func (o *PlayerPerformanceCurvePoint) GetBucketOk() (*int64, bool)`
+
+GetBucketOk returns a tuple with the Bucket field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBucket
+
+`func (o *PlayerPerformanceCurvePoint) SetBucket(v int64)`
+
+SetBucket sets Bucket field to given value.
+
+### HasBucket
+
+`func (o *PlayerPerformanceCurvePoint) HasBucket() bool`
+
+HasBucket returns a boolean if a field has been set.
+
+### SetBucketNil
+
+`func (o *PlayerPerformanceCurvePoint) SetBucketNil(b bool)`
+
+ SetBucketNil sets the value for Bucket to be an explicit nil
+
+### UnsetBucket
+`func (o *PlayerPerformanceCurvePoint) UnsetBucket()`
+
+UnsetBucket ensures that no value is present for Bucket, not even an explicit nil
 ### GetCreepDamageAvg
 
 `func (o *PlayerPerformanceCurvePoint) GetCreepDamageAvg() float64`
