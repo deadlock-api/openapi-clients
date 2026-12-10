@@ -249,6 +249,7 @@ namespace DeadlockApiClient.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task HeroBanStatsAsyncTest()
         {
+            Client.Option<string?> gameMode = default!;
             Client.Option<string?> matchMode = default!;
             Client.Option<string> bucket = default!;
             Client.Option<long?> minUnixTimestamp = default!;
@@ -259,7 +260,7 @@ namespace DeadlockApiClient.Test.Api
             Client.Option<int?> maxAverageBadge = default!;
             Client.Option<long?> minMatchId = default!;
             Client.Option<long?> maxMatchId = default!;
-            var response = await _instance.HeroBanStatsAsync(matchMode, bucket, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId);
+            var response = await _instance.HeroBanStatsAsync(gameMode, matchMode, bucket, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId);
             var model = response.Ok();
             Assert.IsType<List<HeroBanStats>>(model);
         }
@@ -271,6 +272,7 @@ namespace DeadlockApiClient.Test.Api
         public async Task HeroBuildStatsAsyncTest()
         {
             long heroId = default!;
+            Client.Option<string?> gameMode = default!;
             Client.Option<string?> matchMode = default!;
             Client.Option<string> bucket = default!;
             Client.Option<long?> minUnixTimestamp = default!;
@@ -288,7 +290,7 @@ namespace DeadlockApiClient.Test.Api
             Client.Option<List<long>?> accountIds = default!;
             Client.Option<List<long>?> abilityOrderPrefix = default!;
             Client.Option<List<long>?> abilityUnlockOrderPrefix = default!;
-            var response = await _instance.HeroBuildStatsAsync(heroId, matchMode, bucket, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, heroBuildId, includePerformance, minMatches, accountId, accountIds, abilityOrderPrefix, abilityUnlockOrderPrefix);
+            var response = await _instance.HeroBuildStatsAsync(heroId, gameMode, matchMode, bucket, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, heroBuildId, includePerformance, minMatches, accountId, accountIds, abilityOrderPrefix, abilityUnlockOrderPrefix);
             var model = response.Ok();
             Assert.IsType<List<HeroBuildStats>>(model);
         }
@@ -300,6 +302,7 @@ namespace DeadlockApiClient.Test.Api
         public async Task HeroBuildStatsByHeroesAsyncTest()
         {
             Client.Option<string?> heroIds = default!;
+            Client.Option<string?> gameMode = default!;
             Client.Option<string?> matchMode = default!;
             Client.Option<string> bucket = default!;
             Client.Option<long?> minUnixTimestamp = default!;
@@ -317,7 +320,7 @@ namespace DeadlockApiClient.Test.Api
             Client.Option<List<long>?> accountIds = default!;
             Client.Option<List<long>?> abilityOrderPrefix = default!;
             Client.Option<List<long>?> abilityUnlockOrderPrefix = default!;
-            var response = await _instance.HeroBuildStatsByHeroesAsync(heroIds, matchMode, bucket, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, heroBuildId, includePerformance, minMatches, accountId, accountIds, abilityOrderPrefix, abilityUnlockOrderPrefix);
+            var response = await _instance.HeroBuildStatsByHeroesAsync(heroIds, gameMode, matchMode, bucket, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, heroBuildId, includePerformance, minMatches, accountId, accountIds, abilityOrderPrefix, abilityUnlockOrderPrefix);
             var model = response.Ok();
             Assert.IsType<List<HeroBuildStats>>(model);
         }
@@ -454,6 +457,7 @@ namespace DeadlockApiClient.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task HeroSwapStatsAsyncTest()
         {
+            Client.Option<string?> gameMode = default!;
             Client.Option<string?> matchMode = default!;
             Client.Option<string> bucket = default!;
             Client.Option<long?> minUnixTimestamp = default!;
@@ -464,7 +468,7 @@ namespace DeadlockApiClient.Test.Api
             Client.Option<int?> maxAverageBadge = default!;
             Client.Option<long?> minMatchId = default!;
             Client.Option<long?> maxMatchId = default!;
-            var response = await _instance.HeroSwapStatsAsync(matchMode, bucket, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId);
+            var response = await _instance.HeroSwapStatsAsync(gameMode, matchMode, bucket, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId);
             var model = response.Ok();
             Assert.IsType<List<HeroSwapStats>>(model);
         }

@@ -111,7 +111,7 @@ No authorization required
 
 Demo Query Status
 
- Returns the status of a demo query job. While &#x60;queued&#x60;/&#x60;running&#x60; it includes a rough &#x60;estimated_wait_seconds&#x60;; when &#x60;done&#x60; it includes &#x60;result_url&#x60; (a public link to the Parquet artifact, or the zstd-compressed &#x60;.ndjson.zst&#x60; artifact); when &#x60;failed&#x60; it includes &#x60;error&#x60;. 
+ Returns the status of a demo query job. While &#x60;queued&#x60;/&#x60;running&#x60; it includes a rough &#x60;estimated_wait_seconds&#x60;; when &#x60;done&#x60; it includes &#x60;result_urls&#x60;, a public link to each query&#39;s Parquet artifact (or zstd-compressed &#x60;.ndjson.zst&#x60; artifact) in submission order, plus &#x60;result_url&#x60; for a single-query job; when &#x60;failed&#x60; it includes &#x60;error&#x60;. 
 
 ### Example
 ```kotlin
@@ -157,7 +157,7 @@ No authorization required
 
 Demo Query
 
- Submit a SQL query against a match&#39;s demo file. The work (download + decompress + parse + query) takes ~13s on average and up to about a minute, so this is asynchronous: the endpoint returns a &#x60;job_id&#x60; you poll via &#x60;/demo/query/{job_id}&#x60;. Once done, the status response carries a public URL to the result artifact (Parquet or NDJSON).  The query is planned against the demo&#39;s schema (see &#x60;/demo/schema&#x60;) before it is queued, so an unknown table or column is rejected right away with a &#x60;400&#x60;.  Identical &#x60;(match_id, query, format)&#x60; submissions are deduplicated and reuse a cached result.  **Joining controllers and pawns:** while a hero is dead, &#x60;CCitadelPlayerController.m_hPawn&#x60; points at a &#x60;CCitadelObserverPawn&#x60;, not the hero&#39;s &#x60;CCitadelPlayerPawn&#x60;. Join controllers to hero pawns by hero id or pawn entity index rather than through &#x60;m_hPawn&#x60;.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 200req/h | | Key | 400req/h | | Global | 1200req/h | 
+ Submit a SQL query, or several, against a match&#39;s demo file. The work (download + decompress + parse + query) takes ~13s on average and up to about a minute, so this is asynchronous: the endpoint returns a &#x60;job_id&#x60; you poll via &#x60;/demo/query/{job_id}&#x60;. Once done, the status response carries a public URL to each result artifact (Parquet or NDJSON).  **Several queries over one demo:** send &#x60;queries&#x60; (up to 16) instead of &#x60;query&#x60;. The demo is downloaded and parsed once, collecting the columns all of them need, and the queries run one after another over those tables. Each produces its own artifact, listed in &#x60;result_urls&#x60; in submission order. This is much cheaper than a job per query, and counts as one submission against the rate limit. If any query fails, the whole job fails.  Each query is planned against the demo&#39;s schema (see &#x60;/demo/schema&#x60;) before the job is queued, so an unknown table or column is rejected right away with a &#x60;400&#x60;.  Identical &#x60;(match_id, queries, format)&#x60; submissions are deduplicated and reuse a cached result.  **Joining controllers and pawns:** while a hero is dead, &#x60;CCitadelPlayerController.m_hPawn&#x60; points at a &#x60;CCitadelObserverPawn&#x60;, not the hero&#39;s &#x60;CCitadelPlayerPawn&#x60;. Join controllers to hero pawns by hero id or pawn entity index rather than through &#x60;m_hPawn&#x60;.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 200req/h | | Key | 400req/h | | Global | 1200req/h | 
 
 ### Example
 ```kotlin

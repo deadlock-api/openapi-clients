@@ -63,21 +63,30 @@ namespace DeadlockApiClient.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'Query'
-        /// </summary>
-        [Fact]
-        public void QueryTest()
-        {
-            // TODO unit test for the property 'Query'
-        }
-
-        /// <summary>
         /// Test the property 'Format'
         /// </summary>
         [Fact]
         public void FormatTest()
         {
             // TODO unit test for the property 'Format'
+        }
+
+        /// <summary>
+        /// Test the property 'Queries'
+        /// </summary>
+        [Fact]
+        public void QueriesTest()
+        {
+            // TODO unit test for the property 'Queries'
+        }
+
+        /// <summary>
+        /// Test the property 'Query'
+        /// </summary>
+        [Fact]
+        public void QueryTest()
+        {
+            // TODO unit test for the property 'Query'
         }
     }
 }

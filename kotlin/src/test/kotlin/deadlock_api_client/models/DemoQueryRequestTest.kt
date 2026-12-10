@@ -40,16 +40,22 @@ class DemoQueryRequestTest : ShouldSpec() {
             //modelInstance.matchId shouldBe ("TODO")
         }
 
-        // to test the property `query` - SQL query to run over the demo's entity/event tables (see `/demo/schema`).
-        should("test query") {
-            // uncomment below to test the property
-            //modelInstance.query shouldBe ("TODO")
-        }
-
         // to test the property `format` - Output format of the result artifact.
         should("test format") {
             // uncomment below to test the property
             //modelInstance.format shouldBe ("TODO")
+        }
+
+        // to test the property `queries` - Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`.
+        should("test queries") {
+            // uncomment below to test the property
+            //modelInstance.queries shouldBe ("TODO")
+        }
+
+        // to test the property `query` - SQL query to run over the demo's entity/event tables (see `/demo/schema`). Set either this or `queries`.
+        should("test query") {
+            // uncomment below to test the property
+            //modelInstance.query shouldBe ("TODO")
         }
 
     }

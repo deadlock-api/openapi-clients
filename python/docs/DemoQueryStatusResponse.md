@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **format** | [**OutputFormat**](OutputFormat.md) |  | 
 **job_id** | **str** |  | 
 **match_id** | **int** |  | 
-**result_url** | **str** | Public URL of the result artifact, once &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is. | [optional] 
+**result_url** | **str** | Public URL of the result artifact, once a single-query job is &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is. | [optional] 
+**result_urls** | **List[str]** | Public URL of each query&#39;s result artifact, in submission order, once &#x60;done&#x60;. Set for single-query jobs too. | [optional] 
 **status** | [**JobStatus**](JobStatus.md) |  | 
 
 ## Example

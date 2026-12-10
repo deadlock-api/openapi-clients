@@ -31,8 +31,9 @@ import java.io.Serializable
 
 /**
  * @param matchId Match whose demo to query.
- * @param query SQL query to run over the demo's entity/event tables (see `/demo/schema`).
  * @param format Output format of the result artifact.
+ * @param queries Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`.
+ * @param query SQL query to run over the demo's entity/event tables (see `/demo/schema`). Set either this or `queries`.
  */
 
 
@@ -42,13 +43,17 @@ data class DemoQueryRequest (
     @Json(name = "match_id")
     val matchId: kotlin.Long,
 
-    /* SQL query to run over the demo's entity/event tables (see `/demo/schema`). */
-    @Json(name = "query")
-    val query: kotlin.String,
-
     /* Output format of the result artifact. */
     @Json(name = "format")
-    val format: OutputFormat? = null
+    val format: OutputFormat? = null,
+
+    /* Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`. */
+    @Json(name = "queries")
+    val queries: kotlin.collections.List<kotlin.String>? = null,
+
+    /* SQL query to run over the demo's entity/event tables (see `/demo/schema`). Set either this or `queries`. */
+    @Json(name = "query")
+    val query: kotlin.String? = null
 
 ) : Serializable {
     companion object {

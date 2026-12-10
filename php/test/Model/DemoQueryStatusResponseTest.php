@@ -134,6 +134,15 @@ class DemoQueryStatusResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "result_urls"
+     */
+    public function testPropertyResultUrls()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "status"
      */
     public function testPropertyStatus()

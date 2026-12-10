@@ -24,9 +24,13 @@ export interface DemoQueryStatusResponse {
     'job_id': string;
     'match_id': number;
     /**
-     * Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
+     * Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
      */
     'result_url'?: string | null;
+    /**
+     * Public URL of each query\'s result artifact, in submission order, once `done`. Set for single-query jobs too.
+     */
+    'result_urls'?: Array<string>;
     'status': JobStatus;
 }
 //# sourceMappingURL=demo-query-status-response.d.ts.map

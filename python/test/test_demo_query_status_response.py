@@ -41,6 +41,9 @@ class TestDemoQueryStatusResponse(unittest.TestCase):
                 job_id = '',
                 match_id = 0,
                 result_url = '',
+                result_urls = [
+                    ''
+                    ],
                 status = 'queued'
             )
         else:

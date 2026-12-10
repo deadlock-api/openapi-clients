@@ -98,6 +98,15 @@ class DemoQueryRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "queries"
+     */
+    public function testPropertyQueries()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "query"
      */
     public function testPropertyQuery()

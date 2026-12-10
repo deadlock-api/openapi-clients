@@ -236,7 +236,7 @@ import (
 )
 
 func main() {
-	demoQueryRequest := *openapiclient.NewDemoQueryRequest(int64(123), "Query_example") // DemoQueryRequest | 
+	demoQueryRequest := *openapiclient.NewDemoQueryRequest(int64(123)) // DemoQueryRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

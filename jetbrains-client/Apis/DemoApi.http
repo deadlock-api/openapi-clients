@@ -24,6 +24,7 @@ Accept: application/json
 {
  "format": "<string>",
  "match_id": "<number>",
+ "queries": "<string>",
  "query": "<string>"
 }
 

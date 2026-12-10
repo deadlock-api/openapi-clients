@@ -29,6 +29,7 @@ type ApiEnemyStatsRequest struct {
 	ApiService *PlayersAPIService
 	accountId int64
 	gameMode *string
+	matchMode *string
 	minUnixTimestamp *int64
 	maxUnixTimestamp *int64
 	minDurationS *int32
@@ -39,9 +40,15 @@ type ApiEnemyStatsRequest struct {
 	maxMatchesPlayed *int64
 }
 
-// Filter matches based on their game mode. Valid values: &#x60;normal&#x60;, &#x60;street_brawl&#x60;. **Default:** &#x60;normal&#x60;.
+// Comma-separated game modes. Valid values: &#x60;normal&#x60;, &#x60;street_brawl&#x60;. **Default:** &#x60;normal&#x60;.
 func (r ApiEnemyStatsRequest) GameMode(gameMode string) ApiEnemyStatsRequest {
 	r.gameMode = &gameMode
+	return r
+}
+
+// Comma-separated match modes. Valid values: &#x60;unranked&#x60;, &#x60;private_lobby&#x60;, &#x60;coop_bot&#x60;, &#x60;ranked&#x60;, &#x60;server_test&#x60;, &#x60;tutorial&#x60;, &#x60;hero_labs&#x60;, &#x60;new_player_placement&#x60; (alias &#x60;calibration&#x60;). **Default:** &#x60;ranked,unranked&#x60;.
+func (r ApiEnemyStatsRequest) MatchMode(matchMode string) ApiEnemyStatsRequest {
+	r.matchMode = &matchMode
 	return r
 }
 
@@ -104,10 +111,12 @@ EnemyStats Enemy Stats
 This endpoint returns the enemy stats.
 
 ### Rate Limits:
+> The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
 | Type | Limit |
 | ---- | ----- |
-| IP | 100req/s |
-| Key | - |
+| IP | 26000 MB/min, 65000 MB/h |
+| Key | 104000 MB/min, 520000 MB/h |
 | Global | - |
 
 
@@ -153,6 +162,13 @@ func (a *PlayersAPIService) EnemyStatsExecute(r ApiEnemyStatsRequest) ([]EnemySt
 
 	if r.gameMode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "game_mode", r.gameMode, "form", "")
+	} else {
+		var defaultValue string = "normal"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "game_mode", defaultValue, "form", "")
+		r.gameMode = &defaultValue
+	}
+	if r.matchMode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "match_mode", r.matchMode, "form", "")
 	}
 	if r.minUnixTimestamp != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "min_unix_timestamp", r.minUnixTimestamp, "form", "")
@@ -265,11 +281,13 @@ Relevant Protobuf Messages:
 - CMsgClientToGcGetMatchHistoryResponse
 
 ### Rate Limits:
+> The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
 | Type | Limit |
 | ---- | ----- |
-| IP | Stored history: 100req/s<br>Bot friends: 10req/h<br>With `force_refetch=true`: 1req/h |
-| Key | Stored history: -<br>Bot friends: 300req/h<br>With `force_refetch=true`: 5req/h |
-| Global | Stored history: -<br>Bot friends: 1500req/h<br>With `force_refetch=true`: 10req/h |
+| IP | Steam for bot friends: 10req/h<br>Steam with `force_refetch=true`: 1req/h<br>ClickHouse reads: 26000 MB/min, 65000 MB/h |
+| Key | Steam for bot friends: 300req/h<br>Steam with `force_refetch=true`: 5req/h<br>ClickHouse reads: 104000 MB/min, 520000 MB/h |
+| Global | Steam for bot friends: 1500req/h<br>Steam with `force_refetch=true`: 10req/h<br>ClickHouse reads: - |
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -385,6 +403,7 @@ type ApiMateStatsRequest struct {
 	ApiService *PlayersAPIService
 	accountId int64
 	gameMode *string
+	matchMode *string
 	minUnixTimestamp *int64
 	maxUnixTimestamp *int64
 	minDurationS *int32
@@ -396,9 +415,15 @@ type ApiMateStatsRequest struct {
 	sameParty *bool
 }
 
-// Filter matches based on their game mode. Valid values: &#x60;normal&#x60;, &#x60;street_brawl&#x60;. **Default:** &#x60;normal&#x60;.
+// Comma-separated game modes. Valid values: &#x60;normal&#x60;, &#x60;street_brawl&#x60;. **Default:** &#x60;normal&#x60;.
 func (r ApiMateStatsRequest) GameMode(gameMode string) ApiMateStatsRequest {
 	r.gameMode = &gameMode
+	return r
+}
+
+// Comma-separated match modes. Valid values: &#x60;unranked&#x60;, &#x60;private_lobby&#x60;, &#x60;coop_bot&#x60;, &#x60;ranked&#x60;, &#x60;server_test&#x60;, &#x60;tutorial&#x60;, &#x60;hero_labs&#x60;, &#x60;new_player_placement&#x60; (alias &#x60;calibration&#x60;). **Default:** &#x60;ranked,unranked&#x60;.
+func (r ApiMateStatsRequest) MatchMode(matchMode string) ApiMateStatsRequest {
+	r.matchMode = &matchMode
 	return r
 }
 
@@ -467,10 +492,12 @@ MateStats Mate Stats
 This endpoint returns the mate stats.
 
 ### Rate Limits:
+> The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
 | Type | Limit |
 | ---- | ----- |
-| IP | 100req/s |
-| Key | - |
+| IP | 26000 MB/min, 65000 MB/h |
+| Key | 104000 MB/min, 520000 MB/h |
 | Global | - |
 
 
@@ -516,6 +543,13 @@ func (a *PlayersAPIService) MateStatsExecute(r ApiMateStatsRequest) ([]MateStats
 
 	if r.gameMode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "game_mode", r.gameMode, "form", "")
+	} else {
+		var defaultValue string = "normal"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "game_mode", defaultValue, "form", "")
+		r.gameMode = &defaultValue
+	}
+	if r.matchMode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "match_mode", r.matchMode, "form", "")
 	}
 	if r.minUnixTimestamp != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "min_unix_timestamp", r.minUnixTimestamp, "form", "")
@@ -627,7 +661,7 @@ func (r ApiPlayerHeroStatsRequest) AccountIds(accountIds []int64) ApiPlayerHeroS
 	return r
 }
 
-// Filter matches based on their game mode. Valid values: &#x60;normal&#x60;, &#x60;street_brawl&#x60;. **Default:** &#x60;normal&#x60;.
+// Comma-separated game modes. Valid values: &#x60;normal&#x60;, &#x60;street_brawl&#x60;. **Default:** &#x60;normal&#x60;.
 func (r ApiPlayerHeroStatsRequest) GameMode(gameMode string) ApiPlayerHeroStatsRequest {
 	r.gameMode = &gameMode
 	return r
@@ -716,10 +750,12 @@ PlayerHeroStats Hero Stats
 This endpoint returns statistics for each hero played by a given player account.
 
 ### Rate Limits:
+> The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
 | Type | Limit |
 | ---- | ----- |
-| IP | 100req/s |
-| Key | - |
+| IP | 26000 MB/min, 65000 MB/h |
+| Key | 104000 MB/min, 520000 MB/h |
 | Global | - |
 
 
@@ -776,6 +812,10 @@ func (a *PlayersAPIService) PlayerHeroStatsExecute(r ApiPlayerHeroStatsRequest) 
 	}
 	if r.gameMode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "game_mode", r.gameMode, "form", "")
+	} else {
+		var defaultValue string = "normal"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "game_mode", defaultValue, "form", "")
+		r.gameMode = &defaultValue
 	}
 	if r.matchMode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "match_mode", r.matchMode, "form", "")
@@ -1365,11 +1405,13 @@ placement games are not counted.
 match counts by average badge; use this endpoint when you only need the players.
 
 ### Rate Limits:
+> The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
 | Type | Limit |
 | ---- | ----- |
-| IP | 5req/min |
-| Key | 25req/min |
-| Global | 50req/min |
+| IP | 26000 MB/min, 65000 MB/h |
+| Key | 104000 MB/min, 520000 MB/h |
+| Global | - |
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -1406,7 +1448,7 @@ func (a *PlayersAPIService) RankDistributionExecute(r ApiRankDistributionRequest
 	if r.minUnixTimestamp != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "min_unix_timestamp", r.minUnixTimestamp, "form", "")
 	} else {
-		var defaultValue int64 = 1794182400
+		var defaultValue int64 = 1794268800
 		parameterAddToHeaderOrQuery(localVarQueryParams, "min_unix_timestamp", defaultValue, "form", "")
 		r.minUnixTimestamp = &defaultValue
 	}

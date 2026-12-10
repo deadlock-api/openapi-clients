@@ -31,8 +31,9 @@ class DemoQueryRequest(BaseModel):
     """ # noqa: E501
     format: Optional[OutputFormat] = Field(default=None, description="Output format of the result artifact.")
     match_id: Annotated[int, Field(strict=True, ge=0)] = Field(description="Match whose demo to query.")
-    query: StrictStr = Field(description="SQL query to run over the demo's entity/event tables (see `/demo/schema`).")
-    __properties: ClassVar[List[str]] = ["format", "match_id", "query"]
+    queries: Optional[Annotated[List[StrictStr], Field(max_length=16)]] = Field(default=None, description="Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`.")
+    query: Optional[StrictStr] = Field(default=None, description="SQL query to run over the demo's entity/event tables (see `/demo/schema`). Set either this or `queries`.")
+    __properties: ClassVar[List[str]] = ["format", "match_id", "queries", "query"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,6 +74,11 @@ class DemoQueryRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if query (nullable) is None
+        # and model_fields_set contains the field
+        if self.query is None and "query" in self.model_fields_set:
+            _dict['query'] = None
+
         return _dict
 
     @classmethod
@@ -87,6 +93,7 @@ class DemoQueryRequest(BaseModel):
         _obj = cls.model_validate({
             "format": obj.get("format"),
             "match_id": obj.get("match_id"),
+            "queries": obj.get("queries"),
             "query": obj.get("query")
         })
         return _obj

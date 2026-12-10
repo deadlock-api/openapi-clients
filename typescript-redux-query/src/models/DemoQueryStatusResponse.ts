@@ -58,11 +58,17 @@ export interface DemoQueryStatusResponse  {
      */
     matchId: number;
     /**
-     * Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
+     * Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
      * @type {string}
      * @memberof DemoQueryStatusResponse
      */
     resultUrl?: string;
+    /**
+     * Public URL of each query\'s result artifact, in submission order, once `done`. Set for single-query jobs too.
+     * @type {Array<string>}
+     * @memberof DemoQueryStatusResponse
+     */
+    resultUrls?: Array<string>;
     /**
      * 
      * @type {JobStatus}
@@ -79,6 +85,7 @@ export function DemoQueryStatusResponseFromJSON(json: any): DemoQueryStatusRespo
         'jobId': json['job_id'],
         'matchId': json['match_id'],
         'resultUrl': !exists(json, 'result_url') ? undefined : json['result_url'],
+        'resultUrls': !exists(json, 'result_urls') ? undefined : json['result_urls'],
         'status': JobStatusFromJSON(json['status']),
     };
 }
@@ -94,6 +101,7 @@ export function DemoQueryStatusResponseToJSON(value?: DemoQueryStatusResponse): 
         'job_id': value.jobId,
         'match_id': value.matchId,
         'result_url': value.resultUrl,
+        'result_urls': value.resultUrls,
         'status': JobStatusToJSON(value.status),
     };
 }

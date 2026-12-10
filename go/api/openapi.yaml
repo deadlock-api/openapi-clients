@@ -147,7 +147,7 @@ paths:
         In `street_brawl`, ability points come in blocks, and the upgrades within one block are sorted by ability id.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -167,19 +167,14 @@ paths:
           minimum: 0
           type: integer
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -201,7 +196,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -485,7 +480,7 @@ paths:
         Retrieves statistics for the ability order of a hero.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -505,19 +500,14 @@ paths:
           minimum: 0
           type: integer
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -539,7 +529,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -827,7 +817,7 @@ paths:
         In `street_brawl`, ability points come in blocks, and the upgrades within one block are sorted by ability id.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -847,19 +837,14 @@ paths:
           minimum: 0
           type: integer
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -881,7 +866,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -1172,7 +1157,7 @@ paths:
         Ranks exist only from the first ranked season on, so `min_unix_timestamp` is clamped to its start.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -1181,19 +1166,14 @@ paths:
         | Global | - |
       operationId: badge_distribution
       parameters:
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -1216,7 +1196,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -1339,7 +1319,7 @@ paths:
         Results are cached for **1 hour** based on the unique combination of query parameters provided.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -1348,19 +1328,14 @@ paths:
         | Global | - |
       operationId: buff_stats
       parameters:
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -1382,7 +1357,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -1547,7 +1522,7 @@ paths:
         Retrieves item statistics from hero builds.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -1575,7 +1550,7 @@ paths:
         name: min_last_updated_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -1614,7 +1589,7 @@ paths:
         Retrieves aggregate game-level statistics.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -1641,19 +1616,14 @@ paths:
           - hero
           type: string
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -1675,7 +1645,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -1914,7 +1884,7 @@ paths:
         Results are cached for **1 hour** based on the combination of query parameters provided.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -1923,6 +1893,17 @@ paths:
         | Global | - |
       operationId: hero_ban_stats
       parameters:
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
+        explode: true
+        in: query
+        name: game_mode
+        required: false
+        schema:
+          default: normal
+          nullable: true
+          type: string
+        style: form
       - description: "Filter matches based on the match mode. Valid values: `unranked`,\
           \ `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`.\
           \ **Default:** `ranked,unranked`."
@@ -1958,7 +1939,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -2082,7 +2063,7 @@ paths:
         Results are cached for **1 hour** based on the combination of query parameters provided.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -2098,6 +2079,17 @@ paths:
         name: hero_ids
         required: false
         schema:
+          nullable: true
+          type: string
+        style: form
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
+        explode: true
+        in: query
+        name: game_mode
+        required: false
+        schema:
+          default: normal
           nullable: true
           type: string
         style: form
@@ -2134,7 +2126,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -2355,7 +2347,7 @@ paths:
         Results are cached for **1 hour** based on the combination of query parameters provided.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -2375,6 +2367,17 @@ paths:
           minimum: 0
           type: integer
         style: simple
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
+        explode: true
+        in: query
+        name: game_mode
+        required: false
+        schema:
+          default: normal
+          nullable: true
+          type: string
+        style: form
       - description: "Filter matches based on the match mode. Valid values: `unranked`,\
           \ `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`.\
           \ **Default:** `ranked,unranked`."
@@ -2408,7 +2411,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -2621,7 +2624,7 @@ paths:
         Results are cached for **1 hour**. The cache key is determined by the specific combination of filter parameters used in the query. Subsequent requests using the exact same filters within this timeframe will receive the cached response.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -2630,19 +2633,14 @@ paths:
         | Global | - |
       operationId: hero_comb_stats
       parameters:
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -2664,7 +2662,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -2933,7 +2931,7 @@ paths:
         Results are cached for **1 hour** based on the combination of query parameters provided. Subsequent identical requests within this timeframe will receive the cached response.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -2942,19 +2940,14 @@ paths:
         | Global | - |
       operationId: hero_counters_stats
       parameters:
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -2976,7 +2969,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -3212,7 +3205,7 @@ paths:
         Retrieves performance statistics for each hero based on historical match data.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -3244,19 +3237,14 @@ paths:
           - net_worth_by_10000
           type: string
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -3278,7 +3266,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -3418,8 +3406,8 @@ paths:
           type: integer
         style: form
       - description: "Filter players based on the number of matches they have played\
-          \ with a specific hero in their entire history, counting only matches of\
-          \ the selected `game_mode`. The counts are refreshed every 30 minutes."
+          \ with a specific hero in their entire history, counting matches across\
+          \ the selected game modes. The counts are refreshed every 30 minutes."
         explode: true
         in: query
         name: min_hero_matches_total
@@ -3431,8 +3419,8 @@ paths:
           type: integer
         style: form
       - description: "Filter players based on the number of matches they have played\
-          \ with a specific hero in their entire history, counting only matches of\
-          \ the selected `game_mode`. The counts are refreshed every 30 minutes."
+          \ with a specific hero in their entire history, counting matches across\
+          \ the selected game modes. The counts are refreshed every 30 minutes."
         explode: true
         in: query
         name: max_hero_matches_total
@@ -3593,7 +3581,7 @@ paths:
         Results are cached for **1 hour** based on the combination of query parameters provided.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -3602,6 +3590,17 @@ paths:
         | Global | - |
       operationId: hero_swap_stats
       parameters:
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
+        explode: true
+        in: query
+        name: game_mode
+        required: false
+        schema:
+          default: normal
+          nullable: true
+          type: string
+        style: form
       - description: "Filter matches based on the match mode. Valid values: `unranked`,\
           \ `private_lobby`, `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`.\
           \ **Default:** `ranked,unranked`."
@@ -3637,7 +3636,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -3752,7 +3751,7 @@ paths:
         Results are cached for **1 hour** based on the combination of query parameters provided. Subsequent identical requests within this timeframe will receive the cached response.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -3761,19 +3760,14 @@ paths:
         | Global | - |
       operationId: hero_synergies_stats
       parameters:
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -3795,7 +3789,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -4018,7 +4012,7 @@ paths:
         Results are cached for **1 hour** based on the unique combination of query parameters provided.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -4043,8 +4037,8 @@ paths:
           type: integer
         style: form
       - description: |-
-          Number of columns for `street_brawl` (rounds). Ignored for `normal`, which has fixed time
-          phases. **Default:** 4.
+          Number of round columns when filtering to `street_brawl` alone. Other selections use
+          fixed time phases so purchases from different modes share the same columns. **Default:** 4.
         explode: true
         in: query
         name: phase_count
@@ -4057,19 +4051,14 @@ paths:
           nullable: true
           type: integer
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -4100,7 +4089,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -4365,7 +4354,7 @@ paths:
         Results are cached for **1 hour** based on the unique combination of query parameters provided. Subsequent identical requests within this timeframe will receive the cached response.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -4429,19 +4418,14 @@ paths:
           nullable: true
           type: integer
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -4485,7 +4469,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -4697,7 +4681,7 @@ paths:
         Results are cached for **1 hour** based on the unique combination of query parameters provided. Subsequent identical requests within this timeframe will receive the cached response.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -4736,19 +4720,14 @@ paths:
           - imbued_ability
           type: string
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -4850,7 +4829,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -5244,7 +5223,7 @@ paths:
         Results are cached for **1 hour** based on the combination of query parameters provided.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -5284,7 +5263,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -5434,7 +5413,7 @@ paths:
         This endpoint returns the kill-death statistics across a 128x128 pixel raster.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -5455,19 +5434,14 @@ paths:
           nullable: true
           type: integer
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -5489,7 +5463,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -5759,7 +5733,7 @@ paths:
         Results are cached for **1 hour**. The cache key is determined by the specific combination of filter parameters used in the query. Subsequent requests using the exact same filters within this timeframe will receive the cached response.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -5768,19 +5742,14 @@ paths:
         | Global | - |
       operationId: lane_matchup_stats
       parameters:
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -5802,7 +5771,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -6049,7 +6018,7 @@ paths:
         Results are cached for **1 hour** based on the combination of query parameters provided. Subsequent identical requests within this timeframe will receive the cached response.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -6058,19 +6027,14 @@ paths:
         | Global | - |
       operationId: lane_soul_curve
       parameters:
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -6092,7 +6056,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -6346,7 +6310,7 @@ paths:
         Results are cached for **1 hour** based on the unique combination of query parameters provided.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -6385,19 +6349,14 @@ paths:
           nullable: true
           type: integer
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -6419,7 +6378,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -6672,7 +6631,7 @@ paths:
         > Note: Quantiles are estimated from a [bfloat16](https://clickhouse.com/docs/sql-reference/aggregate-functions/reference/quantilebfloat16) histogram, which rounds each value down to 8 significant bits, so they are not exact but have a relative error below 0.01.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -6702,19 +6661,14 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -6736,7 +6690,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -6977,7 +6931,7 @@ paths:
         This endpoint returns the hero scoreboard.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -7072,19 +7026,14 @@ paths:
           - asc
           type: string
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -7118,7 +7067,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -7281,7 +7230,7 @@ paths:
         This endpoint returns the player scoreboard.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -7376,19 +7325,14 @@ paths:
           - asc
           type: string
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -10258,11 +10202,13 @@ paths:
             Resolves a command and returns the resolved command.
 
         ### Rate Limits:
+        > Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
         | Type | Limit |
         | ---- | ----- |
-        | IP | 60req/min |
-        | Key | - |
-        | Global | 300req/min |
+        | IP | Requests: 60req/min<br>ClickHouse reads: 26000 MB/min, 65000 MB/h |
+        | Key | Requests: -<br>ClickHouse reads: 104000 MB/min, 520000 MB/h |
+        | Global | Requests: 300req/min<br>ClickHouse reads: - |
       operationId: command_resolve
       parameters:
       - description: The players region
@@ -10316,6 +10262,9 @@ paths:
           description: OK
         "400":
           description: Provided parameters are invalid.
+        "429":
+          description: "Request quota or ClickHouse read budget exhausted, or too\
+            \ many requests in flight."
       summary: Resolve Command
       tags:
       - Commands
@@ -10354,11 +10303,13 @@ paths:
         Resolves variables and returns a map of variable name to resolved value.
 
         ### Rate Limits:
+        > Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
         | Type | Limit |
         | ---- | ----- |
-        | IP | 60req/min |
-        | Key | - |
-        | Global | 300req/min |
+        | IP | Requests: 60req/min<br>ClickHouse reads: 26000 MB/min, 65000 MB/h |
+        | Key | Requests: -<br>ClickHouse reads: 104000 MB/min, 520000 MB/h |
+        | Global | Requests: 300req/min<br>ClickHouse reads: - |
       operationId: variables_resolve
       parameters:
       - explode: true
@@ -10412,6 +10363,9 @@ paths:
           description: OK
         "400":
           description: Provided parameters are invalid.
+        "429":
+          description: "Request quota or ClickHouse read budget exhausted, or too\
+            \ many requests in flight."
       summary: Resolve Variables
       tags:
       - Commands
@@ -11042,7 +10996,7 @@ paths:
         Open this endpoint in a browser to access the playground. Send GraphQL queries via `POST /v1/graphql` with a JSON body of the form `{ "query": "...", "variables": {...} }`.
 
         ### Rate Limits:
-        > They apply to `POST /v1/graphql`. Each request counts once against the request limits, and against the ClickHouse read budget shared with all analytics endpoints and `GET /v1/matches/metadata`. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`. A single query above the complexity limit is rejected before it runs.
+        > Each `POST /v1/graphql` counts once against the request limits and is charged against the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`. A single query above the complexity limit is rejected before it runs.
 
         | Type | Limit |
         | ---- | ----- |
@@ -11874,15 +11828,21 @@ paths:
     post:
       description: |2
 
-        Submit a SQL query against a match's demo file. The work (download + decompress + parse +
+        Submit a SQL query, or several, against a match's demo file. The work (download + decompress + parse +
         query) takes ~13s on average and up to about a minute, so this is asynchronous: the endpoint returns a `job_id` you poll via
-        `/demo/query/{job_id}`. Once done, the status response carries a public URL to the result
+        `/demo/query/{job_id}`. Once done, the status response carries a public URL to each result
         artifact (Parquet or NDJSON).
 
-        The query is planned against the demo's schema (see `/demo/schema`) before it is queued, so an
-        unknown table or column is rejected right away with a `400`.
+        **Several queries over one demo:** send `queries` (up to 16) instead of `query`. The demo is
+        downloaded and parsed once, collecting the columns all of them need, and the queries run one after
+        another over those tables. Each produces its own artifact, listed in `result_urls` in submission
+        order. This is much cheaper than a job per query, and counts as one submission against the rate
+        limit. If any query fails, the whole job fails.
 
-        Identical `(match_id, query, format)` submissions are deduplicated and reuse a cached result.
+        Each query is planned against the demo's schema (see `/demo/schema`) before the job is queued, so
+        an unknown table or column is rejected right away with a `400`.
+
+        Identical `(match_id, queries, format)` submissions are deduplicated and reuse a cached result.
 
         **Joining controllers and pawns:** while a hero is dead, `CCitadelPlayerController.m_hPawn` points
         at a `CCitadelObserverPawn`, not the hero's `CCitadelPlayerPawn`. Join controllers to hero pawns by
@@ -11933,9 +11893,9 @@ paths:
       description: |2
 
         Returns the status of a demo query job. While `queued`/`running` it includes a rough
-        `estimated_wait_seconds`; when `done` it includes `result_url` (a public link to the
-        Parquet artifact, or the zstd-compressed `.ndjson.zst` artifact); when `failed` it
-        includes `error`.
+        `estimated_wait_seconds`; when `done` it includes `result_urls`, a public link to each
+        query's Parquet artifact (or zstd-compressed `.ndjson.zst` artifact) in submission order,
+        plus `result_url` for a single-query job; when `failed` it includes `error`.
       operationId: status
       parameters:
       - description: Job id returned by POST /demo/query
@@ -12087,7 +12047,7 @@ paths:
         > **Note:** The `pregame_hero_id` is the hero the player had locked before the pre-game swap window (`null` if unknown). A player swapped heroes when it differs from their `hero_id`.
 
         ### Rate Limits:
-        > These limits are **shared by all analytics endpoints, `GET /v1/matches/metadata` and `POST /v1/graphql`**. Requests are charged the megabytes of compressed data ClickHouse reads to answer them (see the `X-CH-Read-Compressed-Bytes` response header), once they have run. A megabyte counts once on the analytics endpoints, 2.7 times on `GET /v1/matches/metadata` and 1.5 times on `POST /v1/graphql`, as much as it costs the database there. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
         | Type | Limit |
         | ---- | ----- |
@@ -12204,19 +12164,13 @@ paths:
         schema:
           type: boolean
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. Omit or pass empty string for no filter."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ Omit or pass empty string for no filter."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
           nullable: true
           type: string
         style: form
@@ -13154,10 +13108,12 @@ paths:
         This endpoint returns statistics for each hero played by a given player account.
 
         ### Rate Limits:
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
         | Type | Limit |
         | ---- | ----- |
-        | IP | 100req/s |
-        | Key | - |
+        | IP | 26000 MB/min, 65000 MB/h |
+        | Key | 104000 MB/min, 520000 MB/h |
         | Global | - |
       operationId: player_hero_stats
       parameters:
@@ -13178,19 +13134,14 @@ paths:
           type: array
           default: null
         style: form
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
           nullable: true
           type: string
         style: form
@@ -13340,6 +13291,8 @@ paths:
           description: Hero Stats
         "400":
           description: Provided parameters are invalid.
+        "429":
+          description: ClickHouse read budget exhausted or too many requests in flight.
         "500":
           description: Failed to fetch hero stats
       summary: Hero Stats
@@ -13413,11 +13366,13 @@ paths:
         match counts by average badge; use this endpoint when you only need the players.
 
         ### Rate Limits:
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
         | Type | Limit |
         | ---- | ----- |
-        | IP | 5req/min |
-        | Key | 25req/min |
-        | Global | 50req/min |
+        | IP | 26000 MB/min, 65000 MB/h |
+        | Key | 104000 MB/min, 520000 MB/h |
+        | Global | - |
       operationId: rank_distribution
       parameters:
       - description: Filter matches based on their start time (Unix timestamp). **Default:**
@@ -13427,7 +13382,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794182400
+          default: 1794268800
           format: int64
           nullable: true
           type: integer
@@ -13528,6 +13483,8 @@ paths:
           description: OK
         "400":
           description: Provided parameters are invalid.
+        "429":
+          description: ClickHouse read budget exhausted or too many requests in flight.
         "500":
           description: Failed to fetch rank distribution
       summary: Rank Distribution
@@ -13844,10 +13801,12 @@ paths:
         This endpoint returns the enemy stats.
 
         ### Rate Limits:
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
         | Type | Limit |
         | ---- | ----- |
-        | IP | 100req/s |
-        | Key | - |
+        | IP | 26000 MB/min, 65000 MB/h |
+        | Key | 104000 MB/min, 520000 MB/h |
         | Global | - |
       operationId: enemy_stats
       parameters:
@@ -13862,19 +13821,25 @@ paths:
           minimum: 0
           type: integer
         style: simple
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
+          nullable: true
+          type: string
+        style: form
+      - description: "Comma-separated match modes. Valid values: `unranked`, `private_lobby`,\
+          \ `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`, `new_player_placement`\
+          \ (alias `calibration`). **Default:** `ranked,unranked`."
+        explode: true
+        in: query
+        name: match_mode
+        required: false
+        schema:
           nullable: true
           type: string
         style: form
@@ -13978,6 +13943,8 @@ paths:
           description: Enemy Stats
         "400":
           description: Provided parameters are invalid.
+        "429":
+          description: ClickHouse read budget exhausted or too many requests in flight.
         "500":
           description: Failed to fetch enemy stats
       summary: Enemy Stats
@@ -14041,11 +14008,13 @@ paths:
         - CMsgClientToGcGetMatchHistoryResponse
 
         ### Rate Limits:
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
         | Type | Limit |
         | ---- | ----- |
-        | IP | Stored history: 100req/s<br>Bot friends: 10req/h<br>With `force_refetch=true`: 1req/h |
-        | Key | Stored history: -<br>Bot friends: 300req/h<br>With `force_refetch=true`: 5req/h |
-        | Global | Stored history: -<br>Bot friends: 1500req/h<br>With `force_refetch=true`: 10req/h |
+        | IP | Steam for bot friends: 10req/h<br>Steam with `force_refetch=true`: 1req/h<br>ClickHouse reads: 26000 MB/min, 65000 MB/h |
+        | Key | Steam for bot friends: 300req/h<br>Steam with `force_refetch=true`: 5req/h<br>ClickHouse reads: 104000 MB/min, 520000 MB/h |
+        | Global | Steam for bot friends: 1500req/h<br>Steam with `force_refetch=true`: 10req/h<br>ClickHouse reads: - |
       operationId: match_history
       parameters:
       - description: The players `SteamID3`
@@ -14090,8 +14059,9 @@ paths:
                   $ref: "#/components/schemas/PlayerMatchHistoryEntry"
                 type: array
                 default: null
-          description: "Rate limit exceeded. Returns stored match history from ClickHouse\
-            \ as a fallback. When `force_refetch=true`, returns an error instead."
+          description: "If the Steam quota is exhausted, returns stored history as\
+            \ a fallback unless `force_refetch=true`. Forced refresh refusals and\
+            \ ClickHouse budget or concurrency refusals return an error object."
         "500":
           description: Fetching player match history failed
       summary: Match History
@@ -14104,10 +14074,12 @@ paths:
         This endpoint returns the mate stats.
 
         ### Rate Limits:
+        > The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+
         | Type | Limit |
         | ---- | ----- |
-        | IP | 100req/s |
-        | Key | - |
+        | IP | 26000 MB/min, 65000 MB/h |
+        | Key | 104000 MB/min, 520000 MB/h |
         | Global | - |
       operationId: mate_stats
       parameters:
@@ -14122,19 +14094,25 @@ paths:
           minimum: 0
           type: integer
         style: simple
-      - description: "Filter matches based on their game mode. Valid values: `normal`,\
-          \ `street_brawl`. **Default:** `normal`."
+      - description: "Comma-separated game modes. Valid values: `normal`, `street_brawl`.\
+          \ **Default:** `normal`."
         explode: true
         in: query
         name: game_mode
         required: false
         schema:
-          enum:
-          - normal
-          - street_brawl
-          - explore_n_y_c
-          - internal
-          - internal02
+          default: normal
+          nullable: true
+          type: string
+        style: form
+      - description: "Comma-separated match modes. Valid values: `unranked`, `private_lobby`,\
+          \ `coop_bot`, `ranked`, `server_test`, `tutorial`, `hero_labs`, `new_player_placement`\
+          \ (alias `calibration`). **Default:** `ranked,unranked`."
+        explode: true
+        in: query
+        name: match_mode
+        required: false
+        schema:
           nullable: true
           type: string
         style: form
@@ -14250,6 +14228,8 @@ paths:
           description: Mate Stats
         "400":
           description: Provided parameters are invalid.
+        "429":
+          description: ClickHouse read budget exhausted or too many requests in flight.
         "500":
           description: Failed to fetch mate stats
       summary: Mate Stats
@@ -17041,6 +17021,12 @@ components:
       example:
         format: ""
         match_id: 0
+        queries:
+        - queries
+        - queries
+        - queries
+        - queries
+        - queries
         query: query
       properties:
         format:
@@ -17052,12 +17038,23 @@ components:
           format: int64
           minimum: 0
           type: integer
+        queries:
+          description: |-
+            Several SQL queries to run over one parse of the demo, each producing its own result
+            artifact (`result_urls`, in this order). Set either this or `query`.
+          items:
+            type: string
+          maxItems: 16
+          type: array
+          default: null
         query:
-          description: SQL query to run over the demo's entity/event tables (see `/demo/schema`).
+          description: |-
+            SQL query to run over the demo's entity/event tables (see `/demo/schema`). Set either
+            this or `queries`.
+          nullable: true
           type: string
       required:
       - match_id
-      - query
     DemoQueryStatusResponse:
       example:
         error: error
@@ -17066,6 +17063,9 @@ components:
         job_id: job_id
         match_id: 0
         result_url: result_url
+        result_urls:
+        - result_urls
+        - result_urls
         status: queued
       properties:
         error:
@@ -17089,10 +17089,18 @@ components:
           type: integer
         result_url:
           description: |-
-            Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed
-            (`.ndjson.zst`); Parquet results are served as-is.
+            Public URL of the result artifact, once a single-query job is `done`. NDJSON results are
+            zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
           nullable: true
           type: string
+        result_urls:
+          description: |-
+            Public URL of each query's result artifact, in submission order, once `done`. Set for
+            single-query jobs too.
+          items:
+            type: string
+          type: array
+          default: null
         status:
           $ref: "#/components/schemas/JobStatus"
       required:
@@ -17379,7 +17387,6 @@ components:
       - explore_n_y_c
       - internal
       - internal02
-      nullable: true
       type: string
     GenericData:
       example:

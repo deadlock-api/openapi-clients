@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **format** | [**OutputFormat**](OutputFormat.md) |  | [default to undefined]
 **job_id** | **string** |  | [default to undefined]
 **match_id** | **number** |  | [default to undefined]
-**result_url** | **string** | Public URL of the result artifact, once &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is. | [optional] [default to undefined]
+**result_url** | **string** | Public URL of the result artifact, once a single-query job is &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is. | [optional] [default to undefined]
+**result_urls** | **Array&lt;string&gt;** | Public URL of each query\&#39;s result artifact, in submission order, once &#x60;done&#x60;. Set for single-query jobs too. | [optional] [default to undefined]
 **status** | [**JobStatus**](JobStatus.md) |  | [default to undefined]
 
 ## Example
@@ -25,6 +26,7 @@ const instance: DemoQueryStatusResponse = {
     job_id,
     match_id,
     result_url,
+    result_urls,
     status,
 };
 ```

@@ -73,7 +73,7 @@ commandResolve($account_id, $region, $template, $hero_name): string
 
 Resolve Command
 
-Resolves a command and returns the resolved command.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 60req/min | | Key | - | | Global | 300req/min |
+Resolves a command and returns the resolved command.  ### Rate Limits: > Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.  | Type | Limit | | ---- | ----- | | IP | Requests: 60req/min<br>ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -<br>ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min<br>ClickHouse reads: - |
 
 ### Example
 
@@ -135,7 +135,7 @@ variablesResolve($account_id, $region, $variables, $hero_name): array<string,str
 
 Resolve Variables
 
-Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 60req/min | | Key | - | | Global | 300req/min |
+Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: > Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.  | Type | Limit | | ---- | ----- | | IP | Requests: 60req/min<br>ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -<br>ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min<br>ClickHouse reads: - |
 
 ### Example
 

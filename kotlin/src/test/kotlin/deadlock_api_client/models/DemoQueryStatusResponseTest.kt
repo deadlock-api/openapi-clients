@@ -71,10 +71,16 @@ class DemoQueryStatusResponseTest : ShouldSpec() {
             //modelInstance.estimatedWaitSeconds shouldBe ("TODO")
         }
 
-        // to test the property `resultUrl` - Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
+        // to test the property `resultUrl` - Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
         should("test resultUrl") {
             // uncomment below to test the property
             //modelInstance.resultUrl shouldBe ("TODO")
+        }
+
+        // to test the property `resultUrls` - Public URL of each query's result artifact, in submission order, once `done`. Set for single-query jobs too.
+        should("test resultUrls") {
+            // uncomment below to test the property
+            //modelInstance.resultUrls shouldBe ("TODO")
         }
 
     }

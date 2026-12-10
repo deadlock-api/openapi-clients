@@ -20,8 +20,12 @@ export interface DemoQueryRequest {
      */
     'match_id': number;
     /**
-     * SQL query to run over the demo\'s entity/event tables (see `/demo/schema`).
+     * Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`.
      */
-    'query': string;
+    'queries'?: Array<string>;
+    /**
+     * SQL query to run over the demo\'s entity/event tables (see `/demo/schema`). Set either this or `queries`.
+     */
+    'query'?: string | null;
 }
 //# sourceMappingURL=demo-query-request.d.ts.map

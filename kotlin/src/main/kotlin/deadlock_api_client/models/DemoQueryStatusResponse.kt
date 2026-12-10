@@ -37,7 +37,8 @@ import java.io.Serializable
  * @param status
  * @param error Failure reason, once `failed`.
  * @param estimatedWaitSeconds Rough seconds until the result is ready, while `queued` or `running`.
- * @param resultUrl Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
+ * @param resultUrl Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
+ * @param resultUrls Public URL of each query's result artifact, in submission order, once `done`. Set for single-query jobs too.
  */
 
 
@@ -63,9 +64,13 @@ data class DemoQueryStatusResponse (
     @Json(name = "estimated_wait_seconds")
     val estimatedWaitSeconds: kotlin.Long? = null,
 
-    /* Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is. */
+    /* Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is. */
     @Json(name = "result_url")
-    val resultUrl: kotlin.String? = null
+    val resultUrl: kotlin.String? = null,
+
+    /* Public URL of each query's result artifact, in submission order, once `done`. Set for single-query jobs too. */
+    @Json(name = "result_urls")
+    val resultUrls: kotlin.collections.List<kotlin.String>? = null
 
 ) : Serializable {
     companion object {

@@ -11,7 +11,7 @@ outputDir: out
 
 # https://openapi-generator.tech/docs/generators/csharp
 additionalProperties:
-  packageGuid: '{785845FD-4853-4BCC-8B36-B0621F3C6B1F}'
+  packageGuid: '{191F602E-645F-46F4-B539-46B3E726FE28}'
 
 # https://openapi-generator.tech/docs/integrations/#github-integration
 # gitHost:

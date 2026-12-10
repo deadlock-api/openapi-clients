@@ -115,5 +115,14 @@ namespace DeadlockApiClient.Test.Model
         {
             // TODO unit test for the property 'ResultUrl'
         }
+
+        /// <summary>
+        /// Test the property 'ResultUrls'
+        /// </summary>
+        [Fact]
+        public void ResultUrlsTest()
+        {
+            // TODO unit test for the property 'ResultUrls'
+        }
     }
 }

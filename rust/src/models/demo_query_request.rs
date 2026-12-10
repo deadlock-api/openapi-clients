@@ -19,17 +19,21 @@ pub struct DemoQueryRequest {
     /// Match whose demo to query.
     #[serde(rename = "match_id")]
     pub match_id: u64,
-    /// SQL query to run over the demo's entity/event tables (see `/demo/schema`).
-    #[serde(rename = "query")]
-    pub query: String,
+    /// Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`.
+    #[serde(rename = "queries", skip_serializing_if = "Option::is_none")]
+    pub queries: Option<Vec<String>>,
+    /// SQL query to run over the demo's entity/event tables (see `/demo/schema`). Set either this or `queries`.
+    #[serde(rename = "query", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub query: Option<Option<String>>,
 }
 
 impl DemoQueryRequest {
-    pub fn new(match_id: u64, query: String) -> DemoQueryRequest {
+    pub fn new(match_id: u64) -> DemoQueryRequest {
         DemoQueryRequest {
             format: None,
             match_id,
-            query,
+            queries: None,
+            query: None,
         }
     }
 }

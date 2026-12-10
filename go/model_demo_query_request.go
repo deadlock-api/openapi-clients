@@ -25,8 +25,10 @@ type DemoQueryRequest struct {
 	Format *OutputFormat `json:"format,omitempty"`
 	// Match whose demo to query.
 	MatchId int64 `json:"match_id"`
-	// SQL query to run over the demo's entity/event tables (see `/demo/schema`).
-	Query string `json:"query"`
+	// Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`.
+	Queries []string `json:"queries,omitempty"`
+	// SQL query to run over the demo's entity/event tables (see `/demo/schema`). Set either this or `queries`.
+	Query NullableString `json:"query,omitempty"`
 }
 
 type _DemoQueryRequest DemoQueryRequest
@@ -35,10 +37,9 @@ type _DemoQueryRequest DemoQueryRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDemoQueryRequest(matchId int64, query string) *DemoQueryRequest {
+func NewDemoQueryRequest(matchId int64) *DemoQueryRequest {
 	this := DemoQueryRequest{}
 	this.MatchId = matchId
-	this.Query = query
 	return &this
 }
 
@@ -106,28 +107,78 @@ func (o *DemoQueryRequest) SetMatchId(v int64) {
 	o.MatchId = v
 }
 
-// GetQuery returns the Query field value
+// GetQueries returns the Queries field value if set, zero value otherwise.
+func (o *DemoQueryRequest) GetQueries() []string {
+	if o == nil || IsNil(o.Queries) {
+		var ret []string
+		return ret
+	}
+	return o.Queries
+}
+
+// GetQueriesOk returns a tuple with the Queries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DemoQueryRequest) GetQueriesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Queries) {
+		return nil, false
+	}
+	return o.Queries, true
+}
+
+// HasQueries returns a boolean if a field has been set.
+func (o *DemoQueryRequest) HasQueries() bool {
+	if o != nil && !IsNil(o.Queries) {
+		return true
+	}
+
+	return false
+}
+
+// SetQueries gets a reference to the given []string and assigns it to the Queries field.
+func (o *DemoQueryRequest) SetQueries(v []string) {
+	o.Queries = v
+}
+
+// GetQuery returns the Query field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *DemoQueryRequest) GetQuery() string {
-	if o == nil {
+	if o == nil || IsNil(o.Query.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Query
+	return *o.Query.Get()
 }
 
-// GetQueryOk returns a tuple with the Query field value
+// GetQueryOk returns a tuple with the Query field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DemoQueryRequest) GetQueryOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Query, true
+	return o.Query.Get(), o.Query.IsSet()
 }
 
-// SetQuery sets field value
+// HasQuery returns a boolean if a field has been set.
+func (o *DemoQueryRequest) HasQuery() bool {
+	if o != nil && o.Query.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetQuery gets a reference to the given NullableString and assigns it to the Query field.
 func (o *DemoQueryRequest) SetQuery(v string) {
-	o.Query = v
+	o.Query.Set(&v)
+}
+// SetQueryNil sets the value for Query to be an explicit nil
+func (o *DemoQueryRequest) SetQueryNil() {
+	o.Query.Set(nil)
+}
+
+// UnsetQuery ensures that no value is present for Query, not even an explicit nil
+func (o *DemoQueryRequest) UnsetQuery() {
+	o.Query.Unset()
 }
 
 func (o DemoQueryRequest) MarshalJSON() ([]byte, error) {
@@ -144,7 +195,12 @@ func (o DemoQueryRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["format"] = o.Format
 	}
 	toSerialize["match_id"] = o.MatchId
-	toSerialize["query"] = o.Query
+	if !IsNil(o.Queries) {
+		toSerialize["queries"] = o.Queries
+	}
+	if o.Query.IsSet() {
+		toSerialize["query"] = o.Query.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -154,7 +210,6 @@ func (o *DemoQueryRequest) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"match_id",
-		"query",
 	}
 
 	allProperties := make(map[string]interface{})

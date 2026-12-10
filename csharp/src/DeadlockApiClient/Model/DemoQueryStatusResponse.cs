@@ -39,9 +39,10 @@ namespace DeadlockApiClient.Model
         /// <param name="status">status</param>
         /// <param name="error">Failure reason, once &#x60;failed&#x60;.</param>
         /// <param name="estimatedWaitSeconds">Rough seconds until the result is ready, while &#x60;queued&#x60; or &#x60;running&#x60;.</param>
-        /// <param name="resultUrl">Public URL of the result artifact, once &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is.</param>
+        /// <param name="resultUrl">Public URL of the result artifact, once a single-query job is &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is.</param>
+        /// <param name="resultUrls">Public URL of each query&#39;s result artifact, in submission order, once &#x60;done&#x60;. Set for single-query jobs too.</param>
         [JsonConstructor]
-        public DemoQueryStatusResponse(OutputFormat format, string jobId, long matchId, JobStatus status, Option<string?> error = default, Option<long?> estimatedWaitSeconds = default, Option<string?> resultUrl = default)
+        public DemoQueryStatusResponse(OutputFormat format, string jobId, long matchId, JobStatus status, Option<string?> error = default, Option<long?> estimatedWaitSeconds = default, Option<string?> resultUrl = default, Option<List<string>?> resultUrls = default)
         {
             Format = format;
             JobId = jobId;
@@ -50,6 +51,7 @@ namespace DeadlockApiClient.Model
             ErrorOption = error;
             EstimatedWaitSecondsOption = estimatedWaitSeconds;
             ResultUrlOption = resultUrl;
+            ResultUrlsOption = resultUrls;
             OnCreated();
         }
 
@@ -115,11 +117,25 @@ namespace DeadlockApiClient.Model
         public Option<string?> ResultUrlOption { get; private set; }
 
         /// <summary>
-        /// Public URL of the result artifact, once &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is.
+        /// Public URL of the result artifact, once a single-query job is &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is.
         /// </summary>
-        /// <value>Public URL of the result artifact, once &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is.</value>
+        /// <value>Public URL of the result artifact, once a single-query job is &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is.</value>
         [JsonPropertyName("result_url")]
         public string? ResultUrl { get { return this.ResultUrlOption.Value; } set { this.ResultUrlOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of ResultUrls
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>?> ResultUrlsOption { get; private set; }
+
+        /// <summary>
+        /// Public URL of each query&#39;s result artifact, in submission order, once &#x60;done&#x60;. Set for single-query jobs too.
+        /// </summary>
+        /// <value>Public URL of each query&#39;s result artifact, in submission order, once &#x60;done&#x60;. Set for single-query jobs too.</value>
+        [JsonPropertyName("result_urls")]
+        public List<string>? ResultUrls { get { return this.ResultUrlsOption.Value; } set { this.ResultUrlsOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -136,6 +152,7 @@ namespace DeadlockApiClient.Model
             sb.Append("  Error: ").Append(Error).Append("\n");
             sb.Append("  EstimatedWaitSeconds: ").Append(EstimatedWaitSeconds).Append("\n");
             sb.Append("  ResultUrl: ").Append(ResultUrl).Append("\n");
+            sb.Append("  ResultUrls: ").Append(ResultUrls).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -202,6 +219,7 @@ namespace DeadlockApiClient.Model
             Option<string?> error = default;
             Option<long?> estimatedWaitSeconds = default;
             Option<string?> resultUrl = default;
+            Option<List<string>?> resultUrls = default;
 
             while (utf8JsonReader.Read())
             {
@@ -239,6 +257,9 @@ namespace DeadlockApiClient.Model
                         case "result_url":
                             resultUrl = new Option<string?>(utf8JsonReader.GetString());
                             break;
+                        case "result_urls":
+                            resultUrls = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             break;
                     }
@@ -269,7 +290,10 @@ namespace DeadlockApiClient.Model
             if (status.IsSet && status.Value == null)
                 throw new JsonException("Property is not nullable for class DemoQueryStatusResponse: status.");
 
-            return new DemoQueryStatusResponse(format.Value!.Value!, jobId.Value!, matchId.Value!.Value!, status.Value!.Value!, error, estimatedWaitSeconds, resultUrl);
+            if (resultUrls.IsSet && resultUrls.Value == null)
+                throw new JsonException("Property is not nullable for class DemoQueryStatusResponse: result_urls.");
+
+            return new DemoQueryStatusResponse(format.Value!.Value!, jobId.Value!, matchId.Value!.Value!, status.Value!.Value!, error, estimatedWaitSeconds, resultUrl, resultUrls);
         }
 
         /// <summary>
@@ -294,6 +318,9 @@ namespace DeadlockApiClient.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, DemoQueryStatusResponse demoQueryStatusResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (demoQueryStatusResponse.ResultUrlsOption.IsSet && demoQueryStatusResponse.ResultUrls == null)
+                throw new JsonException("Cannot write null property DemoQueryStatusResponse.ResultUrls to non-nullable JSON property 'result_urls'.");
+
             var formatRawValue = OutputFormatValueConverter.ToJsonValue(demoQueryStatusResponse.Format);
             writer.WriteString("format", formatRawValue);
 
@@ -321,6 +348,12 @@ namespace DeadlockApiClient.Model
                     writer.WriteString("result_url", demoQueryStatusResponse.ResultUrl);
                 else
                     writer.WriteNull("result_url");
+
+            if (demoQueryStatusResponse.ResultUrlsOption.IsSet)
+            {
+                writer.WritePropertyName("result_urls");
+                JsonSerializer.Serialize(writer, demoQueryStatusResponse.ResultUrls, jsonSerializerOptions);
+            }
         }
     }
 }

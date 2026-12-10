@@ -162,7 +162,7 @@ export function schema<T>(requestParameters: SchemaRequest, requestConfig?: runt
 }
 
 /**
- *  Returns the status of a demo query job. While `queued`/`running` it includes a rough `estimated_wait_seconds`; when `done` it includes `result_url` (a public link to the Parquet artifact, or the zstd-compressed `.ndjson.zst` artifact); when `failed` it includes `error`. 
+ *  Returns the status of a demo query job. While `queued`/`running` it includes a rough `estimated_wait_seconds`; when `done` it includes `result_urls`, a public link to each query\'s Parquet artifact (or zstd-compressed `.ndjson.zst` artifact) in submission order, plus `result_url` for a single-query job; when `failed` it includes `error`. 
  * Demo Query Status
  */
 function statusRaw<T>(requestParameters: StatusRequest, requestConfig: runtime.TypedQueryConfig<T, DemoQueryStatusResponse> = {}): QueryConfig<T> {
@@ -202,7 +202,7 @@ function statusRaw<T>(requestParameters: StatusRequest, requestConfig: runtime.T
 }
 
 /**
-*  Returns the status of a demo query job. While `queued`/`running` it includes a rough `estimated_wait_seconds`; when `done` it includes `result_url` (a public link to the Parquet artifact, or the zstd-compressed `.ndjson.zst` artifact); when `failed` it includes `error`. 
+*  Returns the status of a demo query job. While `queued`/`running` it includes a rough `estimated_wait_seconds`; when `done` it includes `result_urls`, a public link to each query\'s Parquet artifact (or zstd-compressed `.ndjson.zst` artifact) in submission order, plus `result_url` for a single-query job; when `failed` it includes `error`. 
 * Demo Query Status
 */
 export function status<T>(requestParameters: StatusRequest, requestConfig?: runtime.TypedQueryConfig<T, DemoQueryStatusResponse>): QueryConfig<T> {
@@ -210,7 +210,7 @@ export function status<T>(requestParameters: StatusRequest, requestConfig?: runt
 }
 
 /**
- *  Submit a SQL query against a match\'s demo file. The work (download + decompress + parse + query) takes ~13s on average and up to about a minute, so this is asynchronous: the endpoint returns a `job_id` you poll via `/demo/query/{job_id}`. Once done, the status response carries a public URL to the result artifact (Parquet or NDJSON).  The query is planned against the demo\'s schema (see `/demo/schema`) before it is queued, so an unknown table or column is rejected right away with a `400`.  Identical `(match_id, query, format)` submissions are deduplicated and reuse a cached result.  **Joining controllers and pawns:** while a hero is dead, `CCitadelPlayerController.m_hPawn` points at a `CCitadelObserverPawn`, not the hero\'s `CCitadelPlayerPawn`. Join controllers to hero pawns by hero id or pawn entity index rather than through `m_hPawn`.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 200req/h | | Key | 400req/h | | Global | 1200req/h | 
+ *  Submit a SQL query, or several, against a match\'s demo file. The work (download + decompress + parse + query) takes ~13s on average and up to about a minute, so this is asynchronous: the endpoint returns a `job_id` you poll via `/demo/query/{job_id}`. Once done, the status response carries a public URL to each result artifact (Parquet or NDJSON).  **Several queries over one demo:** send `queries` (up to 16) instead of `query`. The demo is downloaded and parsed once, collecting the columns all of them need, and the queries run one after another over those tables. Each produces its own artifact, listed in `result_urls` in submission order. This is much cheaper than a job per query, and counts as one submission against the rate limit. If any query fails, the whole job fails.  Each query is planned against the demo\'s schema (see `/demo/schema`) before the job is queued, so an unknown table or column is rejected right away with a `400`.  Identical `(match_id, queries, format)` submissions are deduplicated and reuse a cached result.  **Joining controllers and pawns:** while a hero is dead, `CCitadelPlayerController.m_hPawn` points at a `CCitadelObserverPawn`, not the hero\'s `CCitadelPlayerPawn`. Join controllers to hero pawns by hero id or pawn entity index rather than through `m_hPawn`.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 200req/h | | Key | 400req/h | | Global | 1200req/h | 
  * Demo Query
  */
 function submitRaw<T>(requestParameters: SubmitRequest, requestConfig: runtime.TypedQueryConfig<T, DemoQueryJobResponse> = {}): QueryConfig<T> {
@@ -252,7 +252,7 @@ function submitRaw<T>(requestParameters: SubmitRequest, requestConfig: runtime.T
 }
 
 /**
-*  Submit a SQL query against a match\'s demo file. The work (download + decompress + parse + query) takes ~13s on average and up to about a minute, so this is asynchronous: the endpoint returns a `job_id` you poll via `/demo/query/{job_id}`. Once done, the status response carries a public URL to the result artifact (Parquet or NDJSON).  The query is planned against the demo\'s schema (see `/demo/schema`) before it is queued, so an unknown table or column is rejected right away with a `400`.  Identical `(match_id, query, format)` submissions are deduplicated and reuse a cached result.  **Joining controllers and pawns:** while a hero is dead, `CCitadelPlayerController.m_hPawn` points at a `CCitadelObserverPawn`, not the hero\'s `CCitadelPlayerPawn`. Join controllers to hero pawns by hero id or pawn entity index rather than through `m_hPawn`.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 200req/h | | Key | 400req/h | | Global | 1200req/h | 
+*  Submit a SQL query, or several, against a match\'s demo file. The work (download + decompress + parse + query) takes ~13s on average and up to about a minute, so this is asynchronous: the endpoint returns a `job_id` you poll via `/demo/query/{job_id}`. Once done, the status response carries a public URL to each result artifact (Parquet or NDJSON).  **Several queries over one demo:** send `queries` (up to 16) instead of `query`. The demo is downloaded and parsed once, collecting the columns all of them need, and the queries run one after another over those tables. Each produces its own artifact, listed in `result_urls` in submission order. This is much cheaper than a job per query, and counts as one submission against the rate limit. If any query fails, the whole job fails.  Each query is planned against the demo\'s schema (see `/demo/schema`) before the job is queued, so an unknown table or column is rejected right away with a `400`.  Identical `(match_id, queries, format)` submissions are deduplicated and reuse a cached result.  **Joining controllers and pawns:** while a hero is dead, `CCitadelPlayerController.m_hPawn` points at a `CCitadelObserverPawn`, not the hero\'s `CCitadelPlayerPawn`. Join controllers to hero pawns by hero id or pawn entity index rather than through `m_hPawn`.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 200req/h | | Key | 400req/h | | Global | 1200req/h | 
 * Demo Query
 */
 export function submit<T>(requestParameters: SubmitRequest, requestConfig?: runtime.TypedQueryConfig<T, DemoQueryJobResponse>): QueryConfig<T> {

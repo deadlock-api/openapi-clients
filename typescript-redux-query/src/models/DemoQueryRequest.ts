@@ -37,18 +37,25 @@ export interface DemoQueryRequest  {
      */
     matchId: number;
     /**
-     * SQL query to run over the demo\'s entity/event tables (see `/demo/schema`).
+     * Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`.
+     * @type {Array<string>}
+     * @memberof DemoQueryRequest
+     */
+    queries?: Array<string>;
+    /**
+     * SQL query to run over the demo\'s entity/event tables (see `/demo/schema`). Set either this or `queries`.
      * @type {string}
      * @memberof DemoQueryRequest
      */
-    query: string;
+    query?: string;
 }
 
 export function DemoQueryRequestFromJSON(json: any): DemoQueryRequest {
     return {
         'format': !exists(json, 'format') ? undefined : OutputFormatFromJSON(json['format']),
         'matchId': json['match_id'],
-        'query': json['query'],
+        'queries': !exists(json, 'queries') ? undefined : json['queries'],
+        'query': !exists(json, 'query') ? undefined : json['query'],
     };
 }
 
@@ -59,6 +66,7 @@ export function DemoQueryRequestToJSON(value?: DemoQueryRequest): any {
     return {
         'format': OutputFormatToJSON(value.format),
         'match_id': value.matchId,
+        'queries': value.queries,
         'query': value.query,
     };
 }

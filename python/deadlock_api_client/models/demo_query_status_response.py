@@ -35,9 +35,10 @@ class DemoQueryStatusResponse(BaseModel):
     format: OutputFormat
     job_id: StrictStr
     match_id: Annotated[int, Field(strict=True, ge=0)]
-    result_url: Optional[StrictStr] = Field(default=None, description="Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.")
+    result_url: Optional[StrictStr] = Field(default=None, description="Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.")
+    result_urls: Optional[List[StrictStr]] = Field(default=None, description="Public URL of each query's result artifact, in submission order, once `done`. Set for single-query jobs too.")
     status: JobStatus
-    __properties: ClassVar[List[str]] = ["error", "estimated_wait_seconds", "format", "job_id", "match_id", "result_url", "status"]
+    __properties: ClassVar[List[str]] = ["error", "estimated_wait_seconds", "format", "job_id", "match_id", "result_url", "result_urls", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -111,6 +112,7 @@ class DemoQueryStatusResponse(BaseModel):
             "job_id": obj.get("job_id"),
             "match_id": obj.get("match_id"),
             "result_url": obj.get("result_url"),
+            "result_urls": obj.get("result_urls"),
             "status": obj.get("status")
         })
         return _obj

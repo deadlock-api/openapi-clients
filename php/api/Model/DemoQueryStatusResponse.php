@@ -63,6 +63,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'job_id' => 'string',
         'match_id' => 'int',
         'result_url' => 'string',
+        'result_urls' => 'string[]',
         'status' => '\OpenAPI\Client\Model\JobStatus'
     ];
 
@@ -80,6 +81,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'job_id' => null,
         'match_id' => 'int64',
         'result_url' => null,
+        'result_urls' => null,
         'status' => null
     ];
 
@@ -95,6 +97,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'job_id' => false,
         'match_id' => false,
         'result_url' => true,
+        'result_urls' => false,
         'status' => false
     ];
 
@@ -190,6 +193,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'job_id' => 'job_id',
         'match_id' => 'match_id',
         'result_url' => 'result_url',
+        'result_urls' => 'result_urls',
         'status' => 'status'
     ];
 
@@ -205,6 +209,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'job_id' => 'setJobId',
         'match_id' => 'setMatchId',
         'result_url' => 'setResultUrl',
+        'result_urls' => 'setResultUrls',
         'status' => 'setStatus'
     ];
 
@@ -220,6 +225,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'job_id' => 'getJobId',
         'match_id' => 'getMatchId',
         'result_url' => 'getResultUrl',
+        'result_urls' => 'getResultUrls',
         'status' => 'getStatus'
     ];
 
@@ -286,6 +292,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('job_id', $data ?? [], null);
         $this->setIfExists('match_id', $data ?? [], null);
         $this->setIfExists('result_url', $data ?? [], null);
+        $this->setIfExists('result_urls', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
     }
 
@@ -521,7 +528,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets result_url
      *
-     * @param string|null $result_url Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
+     * @param string|null $result_url Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
      *
      * @return self
      */
@@ -538,6 +545,33 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
             }
         }
         $this->container['result_url'] = $result_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets result_urls
+     *
+     * @return string[]|null
+     */
+    public function getResultUrls()
+    {
+        return $this->container['result_urls'];
+    }
+
+    /**
+     * Sets result_urls
+     *
+     * @param string[]|null $result_urls Public URL of each query's result artifact, in submission order, once `done`. Set for single-query jobs too.
+     *
+     * @return self
+     */
+    public function setResultUrls($result_urls)
+    {
+        if (is_null($result_urls)) {
+            throw new \InvalidArgumentException('non-nullable result_urls cannot be null');
+        }
+        $this->container['result_urls'] = $result_urls;
 
         return $this;
     }

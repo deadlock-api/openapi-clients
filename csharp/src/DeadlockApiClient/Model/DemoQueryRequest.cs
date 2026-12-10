@@ -34,14 +34,16 @@ namespace DeadlockApiClient.Model
         /// Initializes a new instance of the <see cref="DemoQueryRequest" /> class.
         /// </summary>
         /// <param name="matchId">Match whose demo to query.</param>
-        /// <param name="query">SQL query to run over the demo&#39;s entity/event tables (see &#x60;/demo/schema&#x60;).</param>
         /// <param name="format">Output format of the result artifact.</param>
+        /// <param name="queries">Several SQL queries to run over one parse of the demo, each producing its own result artifact (&#x60;result_urls&#x60;, in this order). Set either this or &#x60;query&#x60;.</param>
+        /// <param name="query">SQL query to run over the demo&#39;s entity/event tables (see &#x60;/demo/schema&#x60;). Set either this or &#x60;queries&#x60;.</param>
         [JsonConstructor]
-        public DemoQueryRequest(long matchId, string query, Option<OutputFormat?> format = default)
+        public DemoQueryRequest(long matchId, Option<OutputFormat?> format = default, Option<List<string>?> queries = default, Option<string?> query = default)
         {
             MatchId = matchId;
-            Query = query;
             FormatOption = format;
+            QueriesOption = queries;
+            QueryOption = query;
             OnCreated();
         }
 
@@ -69,11 +71,32 @@ namespace DeadlockApiClient.Model
         public long MatchId { get; set; }
 
         /// <summary>
-        /// SQL query to run over the demo&#39;s entity/event tables (see &#x60;/demo/schema&#x60;).
+        /// Used to track the state of Queries
         /// </summary>
-        /// <value>SQL query to run over the demo&#39;s entity/event tables (see &#x60;/demo/schema&#x60;).</value>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>?> QueriesOption { get; private set; }
+
+        /// <summary>
+        /// Several SQL queries to run over one parse of the demo, each producing its own result artifact (&#x60;result_urls&#x60;, in this order). Set either this or &#x60;query&#x60;.
+        /// </summary>
+        /// <value>Several SQL queries to run over one parse of the demo, each producing its own result artifact (&#x60;result_urls&#x60;, in this order). Set either this or &#x60;query&#x60;.</value>
+        [JsonPropertyName("queries")]
+        public List<string>? Queries { get { return this.QueriesOption.Value; } set { this.QueriesOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Query
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> QueryOption { get; private set; }
+
+        /// <summary>
+        /// SQL query to run over the demo&#39;s entity/event tables (see &#x60;/demo/schema&#x60;). Set either this or &#x60;queries&#x60;.
+        /// </summary>
+        /// <value>SQL query to run over the demo&#39;s entity/event tables (see &#x60;/demo/schema&#x60;). Set either this or &#x60;queries&#x60;.</value>
         [JsonPropertyName("query")]
-        public string Query { get; set; }
+        public string? Query { get { return this.QueryOption.Value; } set { this.QueryOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -84,8 +107,9 @@ namespace DeadlockApiClient.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class DemoQueryRequest {\n");
             sb.Append("  MatchId: ").Append(MatchId).Append("\n");
-            sb.Append("  Query: ").Append(Query).Append("\n");
             sb.Append("  Format: ").Append(Format).Append("\n");
+            sb.Append("  Queries: ").Append(Queries).Append("\n");
+            sb.Append("  Query: ").Append(Query).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -140,8 +164,9 @@ namespace DeadlockApiClient.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<long?> matchId = default;
-            Option<string?> query = default;
             Option<OutputFormat?> format = default;
+            Option<List<string>?> queries = default;
+            Option<string?> query = default;
 
             while (utf8JsonReader.Read())
             {
@@ -161,11 +186,14 @@ namespace DeadlockApiClient.Model
                         case "match_id":
                             matchId = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
-                        case "query":
-                            query = new Option<string?>(utf8JsonReader.GetString()!);
-                            break;
                         case "format":
                             format = new Option<OutputFormat?>(JsonSerializer.Deserialize<OutputFormat?>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "queries":
+                            queries = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "query":
+                            query = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         default:
                             break;
@@ -176,19 +204,16 @@ namespace DeadlockApiClient.Model
             if (!matchId.IsSet)
                 throw new JsonException("Property is required for class DemoQueryRequest: match_id.");
 
-            if (!query.IsSet)
-                throw new JsonException("Property is required for class DemoQueryRequest: query.");
-
             if (matchId.IsSet && matchId.Value == null)
                 throw new JsonException("Property is not nullable for class DemoQueryRequest: match_id.");
-
-            if (query.IsSet && query.Value == null)
-                throw new JsonException("Property is not nullable for class DemoQueryRequest: query.");
 
             if (format.IsSet && format.Value == null)
                 throw new JsonException("Property is not nullable for class DemoQueryRequest: format.");
 
-            return new DemoQueryRequest(matchId.Value!.Value!, query.Value!, format);
+            if (queries.IsSet && queries.Value == null)
+                throw new JsonException("Property is not nullable for class DemoQueryRequest: queries.");
+
+            return new DemoQueryRequest(matchId.Value!.Value!, format, queries, query);
         }
 
         /// <summary>
@@ -216,15 +241,26 @@ namespace DeadlockApiClient.Model
             if (demoQueryRequest.FormatOption.IsSet && demoQueryRequest.Format == null)
                 throw new JsonException("Cannot write null property DemoQueryRequest.Format to non-nullable JSON property 'format'.");
 
-            writer.WriteNumber("match_id", demoQueryRequest.MatchId);
+            if (demoQueryRequest.QueriesOption.IsSet && demoQueryRequest.Queries == null)
+                throw new JsonException("Cannot write null property DemoQueryRequest.Queries to non-nullable JSON property 'queries'.");
 
-            writer.WriteString("query", demoQueryRequest.Query);
+            writer.WriteNumber("match_id", demoQueryRequest.MatchId);
 
             if (demoQueryRequest.FormatOption.IsSet)
             {
                 var formatRawValue = OutputFormatValueConverter.ToJsonValue(demoQueryRequest.Format!.Value);
                 writer.WriteString("format", formatRawValue);
             }
+            if (demoQueryRequest.QueriesOption.IsSet)
+            {
+                writer.WritePropertyName("queries");
+                JsonSerializer.Serialize(writer, demoQueryRequest.Queries, jsonSerializerOptions);
+            }
+            if (demoQueryRequest.QueryOption.IsSet)
+                if (demoQueryRequest.QueryOption.Value != null)
+                    writer.WriteString("query", demoQueryRequest.Query);
+                else
+                    writer.WriteNull("query");
         }
     }
 }

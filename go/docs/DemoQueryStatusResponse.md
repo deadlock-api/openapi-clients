@@ -9,7 +9,8 @@ Name | Type | Description | Notes
 **Format** | [**OutputFormat**](OutputFormat.md) |  | 
 **JobId** | **string** |  | 
 **MatchId** | **int64** |  | 
-**ResultUrl** | Pointer to **NullableString** | Public URL of the result artifact, once &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is. | [optional] 
+**ResultUrl** | Pointer to **NullableString** | Public URL of the result artifact, once a single-query job is &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is. | [optional] 
+**ResultUrls** | Pointer to **[]string** | Public URL of each query&#39;s result artifact, in submission order, once &#x60;done&#x60;. Set for single-query jobs too. | [optional] 
 **Status** | [**JobStatus**](JobStatus.md) |  | 
 
 ## Methods
@@ -196,6 +197,31 @@ HasResultUrl returns a boolean if a field has been set.
 `func (o *DemoQueryStatusResponse) UnsetResultUrl()`
 
 UnsetResultUrl ensures that no value is present for ResultUrl, not even an explicit nil
+### GetResultUrls
+
+`func (o *DemoQueryStatusResponse) GetResultUrls() []string`
+
+GetResultUrls returns the ResultUrls field if non-nil, zero value otherwise.
+
+### GetResultUrlsOk
+
+`func (o *DemoQueryStatusResponse) GetResultUrlsOk() (*[]string, bool)`
+
+GetResultUrlsOk returns a tuple with the ResultUrls field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResultUrls
+
+`func (o *DemoQueryStatusResponse) SetResultUrls(v []string)`
+
+SetResultUrls sets ResultUrls field to given value.
+
+### HasResultUrls
+
+`func (o *DemoQueryStatusResponse) HasResultUrls() bool`
+
+HasResultUrls returns a boolean if a field has been set.
+
 ### GetStatus
 
 `func (o *DemoQueryStatusResponse) GetStatus() JobStatus`

@@ -9,7 +9,8 @@ Name | Type | Description | Notes
 **format** | [**\OpenAPI\Client\Model\OutputFormat**](OutputFormat.md) |  |
 **job_id** | **string** |  |
 **match_id** | **int** |  |
-**result_url** | **string** | Public URL of the result artifact, once &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is. | [optional]
+**result_url** | **string** | Public URL of the result artifact, once a single-query job is &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is. | [optional]
+**result_urls** | **string[]** | Public URL of each query&#39;s result artifact, in submission order, once &#x60;done&#x60;. Set for single-query jobs too. | [optional]
 **status** | [**\OpenAPI\Client\Model\JobStatus**](JobStatus.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

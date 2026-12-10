@@ -37,12 +37,14 @@ class TestDemoQueryRequest(unittest.TestCase):
             return DemoQueryRequest(
                 format = 'parquet',
                 match_id = 0,
+                queries = [
+                    ''
+                    ],
                 query = ''
             )
         else:
             return DemoQueryRequest(
                 match_id = 0,
-                query = '',
         )
         """
 

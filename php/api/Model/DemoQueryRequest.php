@@ -59,6 +59,7 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'format' => '\OpenAPI\Client\Model\OutputFormat',
         'match_id' => 'int',
+        'queries' => 'string[]',
         'query' => 'string'
     ];
 
@@ -72,6 +73,7 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'format' => null,
         'match_id' => 'int64',
+        'queries' => null,
         'query' => null
     ];
 
@@ -83,7 +85,8 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'format' => false,
         'match_id' => false,
-        'query' => false
+        'queries' => false,
+        'query' => true
     ];
 
     /**
@@ -174,6 +177,7 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'format' => 'format',
         'match_id' => 'match_id',
+        'queries' => 'queries',
         'query' => 'query'
     ];
 
@@ -185,6 +189,7 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'format' => 'setFormat',
         'match_id' => 'setMatchId',
+        'queries' => 'setQueries',
         'query' => 'setQuery'
     ];
 
@@ -196,6 +201,7 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'format' => 'getFormat',
         'match_id' => 'getMatchId',
+        'queries' => 'getQueries',
         'query' => 'getQuery'
     ];
 
@@ -258,6 +264,7 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('format', $data ?? [], null);
         $this->setIfExists('match_id', $data ?? [], null);
+        $this->setIfExists('queries', $data ?? [], null);
         $this->setIfExists('query', $data ?? [], null);
     }
 
@@ -295,9 +302,10 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'match_id', must be bigger than or equal to 0.";
         }
 
-        if ($this->container['query'] === null) {
-            $invalidProperties[] = "'query' can't be null";
+        if (!is_null($this->container['queries']) && (count($this->container['queries']) > 16)) {
+            $invalidProperties[] = "invalid value for 'queries', number of items must be less than or equal to 16.";
         }
+
         return $invalidProperties;
     }
 
@@ -372,9 +380,39 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets queries
+     *
+     * @return string[]|null
+     */
+    public function getQueries()
+    {
+        return $this->container['queries'];
+    }
+
+    /**
+     * Sets queries
+     *
+     * @param string[]|null $queries Several SQL queries to run over one parse of the demo, each producing its own result artifact (`result_urls`, in this order). Set either this or `query`.
+     *
+     * @return self
+     */
+    public function setQueries($queries)
+    {
+        if (is_null($queries)) {
+            throw new \InvalidArgumentException('non-nullable queries cannot be null');
+        }
+        if ((count($queries) > 16)) {
+            throw new \InvalidArgumentException('invalid value for $queries when calling DemoQueryRequest., number of items must be less than or equal to 16.');
+        }
+        $this->container['queries'] = $queries;
+
+        return $this;
+    }
+
+    /**
      * Gets query
      *
-     * @return string
+     * @return string|null
      */
     public function getQuery()
     {
@@ -384,14 +422,21 @@ class DemoQueryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets query
      *
-     * @param string $query SQL query to run over the demo's entity/event tables (see `/demo/schema`).
+     * @param string|null $query SQL query to run over the demo's entity/event tables (see `/demo/schema`). Set either this or `queries`.
      *
      * @return self
      */
     public function setQuery($query)
     {
         if (is_null($query)) {
-            throw new \InvalidArgumentException('non-nullable query cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'query');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('query', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['query'] = $query;
 

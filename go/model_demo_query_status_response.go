@@ -28,8 +28,10 @@ type DemoQueryStatusResponse struct {
 	Format OutputFormat `json:"format"`
 	JobId string `json:"job_id"`
 	MatchId int64 `json:"match_id"`
-	// Public URL of the result artifact, once `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
+	// Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
 	ResultUrl NullableString `json:"result_url,omitempty"`
+	// Public URL of each query's result artifact, in submission order, once `done`. Set for single-query jobs too.
+	ResultUrls []string `json:"result_urls,omitempty"`
 	Status JobStatus `json:"status"`
 }
 
@@ -254,6 +256,38 @@ func (o *DemoQueryStatusResponse) UnsetResultUrl() {
 	o.ResultUrl.Unset()
 }
 
+// GetResultUrls returns the ResultUrls field value if set, zero value otherwise.
+func (o *DemoQueryStatusResponse) GetResultUrls() []string {
+	if o == nil || IsNil(o.ResultUrls) {
+		var ret []string
+		return ret
+	}
+	return o.ResultUrls
+}
+
+// GetResultUrlsOk returns a tuple with the ResultUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DemoQueryStatusResponse) GetResultUrlsOk() ([]string, bool) {
+	if o == nil || IsNil(o.ResultUrls) {
+		return nil, false
+	}
+	return o.ResultUrls, true
+}
+
+// HasResultUrls returns a boolean if a field has been set.
+func (o *DemoQueryStatusResponse) HasResultUrls() bool {
+	if o != nil && !IsNil(o.ResultUrls) {
+		return true
+	}
+
+	return false
+}
+
+// SetResultUrls gets a reference to the given []string and assigns it to the ResultUrls field.
+func (o *DemoQueryStatusResponse) SetResultUrls(v []string) {
+	o.ResultUrls = v
+}
+
 // GetStatus returns the Status field value
 func (o *DemoQueryStatusResponse) GetStatus() JobStatus {
 	if o == nil {
@@ -299,6 +333,9 @@ func (o DemoQueryStatusResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["match_id"] = o.MatchId
 	if o.ResultUrl.IsSet() {
 		toSerialize["result_url"] = o.ResultUrl.Get()
+	}
+	if !IsNil(o.ResultUrls) {
+		toSerialize["result_urls"] = o.ResultUrls
 	}
 	toSerialize["status"] = o.Status
 	return toSerialize, nil

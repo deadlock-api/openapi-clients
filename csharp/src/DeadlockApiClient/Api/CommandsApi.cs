@@ -63,7 +63,7 @@ namespace DeadlockApiClient.Api
         /// Resolve Command
         /// </summary>
         /// <remarks>
-        ///      Resolves a command and returns the resolved command.  ### Rate Limits: | Type | Limit | | - -- - | - -- -- | | IP | 60req/min | | Key | - | | Global | 300req/min | 
+        ///      Resolves a command and returns the resolved command.  ### Rate Limits: &gt; Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;. Requests are charged for the compressed megabytes ClickHouse reads (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header). Each megabyte counts as one unit by default, 2.7 units on &#x60;GET /v1/matches/metadata&#x60; and 1.5 units on &#x60;POST /v1/graphql&#x60;. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | Requests: 60req/min&lt;br&gt;ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -&lt;br&gt;ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min&lt;br&gt;ClickHouse reads: - | 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId">The players &#x60;SteamID3&#x60;</param>
@@ -78,7 +78,7 @@ namespace DeadlockApiClient.Api
         /// Resolve Command
         /// </summary>
         /// <remarks>
-        ///      Resolves a command and returns the resolved command.  ### Rate Limits: | Type | Limit | | - -- - | - -- -- | | IP | 60req/min | | Key | - | | Global | 300req/min | 
+        ///      Resolves a command and returns the resolved command.  ### Rate Limits: &gt; Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;. Requests are charged for the compressed megabytes ClickHouse reads (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header). Each megabyte counts as one unit by default, 2.7 units on &#x60;GET /v1/matches/metadata&#x60; and 1.5 units on &#x60;POST /v1/graphql&#x60;. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | Requests: 60req/min&lt;br&gt;ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -&lt;br&gt;ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min&lt;br&gt;ClickHouse reads: - | 
         /// </remarks>
         /// <param name="accountId">The players &#x60;SteamID3&#x60;</param>
         /// <param name="region">The players region (optional)</param>
@@ -92,7 +92,7 @@ namespace DeadlockApiClient.Api
         /// Resolve Variables
         /// </summary>
         /// <remarks>
-        ///  Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: | Type | Limit | | - -- - | - -- -- | | IP | 60req/min | | Key | - | | Global | 300req/min | 
+        ///  Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: &gt; Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;. Requests are charged for the compressed megabytes ClickHouse reads (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header). Each megabyte counts as one unit by default, 2.7 units on &#x60;GET /v1/matches/metadata&#x60; and 1.5 units on &#x60;POST /v1/graphql&#x60;. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | Requests: 60req/min&lt;br&gt;ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -&lt;br&gt;ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min&lt;br&gt;ClickHouse reads: - | 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId"></param>
@@ -107,7 +107,7 @@ namespace DeadlockApiClient.Api
         /// Resolve Variables
         /// </summary>
         /// <remarks>
-        ///  Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: | Type | Limit | | - -- - | - -- -- | | IP | 60req/min | | Key | - | | Global | 300req/min | 
+        ///  Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: &gt; Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;. Requests are charged for the compressed megabytes ClickHouse reads (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header). Each megabyte counts as one unit by default, 2.7 units on &#x60;GET /v1/matches/metadata&#x60; and 1.5 units on &#x60;POST /v1/graphql&#x60;. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | Requests: 60req/min&lt;br&gt;ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -&lt;br&gt;ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min&lt;br&gt;ClickHouse reads: - | 
         /// </remarks>
         /// <param name="accountId"></param>
         /// <param name="region"> (optional)</param>
@@ -173,6 +173,12 @@ namespace DeadlockApiClient.Api
         /// </summary>
         /// <returns></returns>
         bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
     }
 
     /// <summary>
@@ -191,6 +197,12 @@ namespace DeadlockApiClient.Api
         /// </summary>
         /// <returns></returns>
         bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
     }
 
     /// <summary>
@@ -649,7 +661,7 @@ namespace DeadlockApiClient.Api
         partial void OnErrorCommandResolve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, long accountId, Option<string> region, Option<string> template, Option<string?> heroName);
 
         /// <summary>
-        /// Resolve Command      Resolves a command and returns the resolved command.  ### Rate Limits: | Type | Limit | | - -- - | - -- -- | | IP | 60req/min | | Key | - | | Global | 300req/min | 
+        /// Resolve Command      Resolves a command and returns the resolved command.  ### Rate Limits: &gt; Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;. Requests are charged for the compressed megabytes ClickHouse reads (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header). Each megabyte counts as one unit by default, 2.7 units on &#x60;GET /v1/matches/metadata&#x60; and 1.5 units on &#x60;POST /v1/graphql&#x60;. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | Requests: 60req/min&lt;br&gt;ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -&lt;br&gt;ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min&lt;br&gt;ClickHouse reads: - | 
         /// </summary>
         /// <param name="accountId">The players &#x60;SteamID3&#x60;</param>
         /// <param name="region">The players region (optional)</param>
@@ -670,7 +682,7 @@ namespace DeadlockApiClient.Api
         }
 
         /// <summary>
-        /// Resolve Command      Resolves a command and returns the resolved command.  ### Rate Limits: | Type | Limit | | - -- - | - -- -- | | IP | 60req/min | | Key | - | | Global | 300req/min | 
+        /// Resolve Command      Resolves a command and returns the resolved command.  ### Rate Limits: &gt; Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;. Requests are charged for the compressed megabytes ClickHouse reads (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header). Each megabyte counts as one unit by default, 2.7 units on &#x60;GET /v1/matches/metadata&#x60; and 1.5 units on &#x60;POST /v1/graphql&#x60;. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | Requests: 60req/min&lt;br&gt;ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -&lt;br&gt;ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min&lt;br&gt;ClickHouse reads: - | 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId">The players &#x60;SteamID3&#x60;</param>
@@ -857,6 +869,12 @@ namespace DeadlockApiClient.Api
             /// <returns></returns>
             public bool IsBadRequest => 400 == (int)StatusCode;
 
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
             private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
             {
                 bool suppressDefaultLog = false;
@@ -944,7 +962,7 @@ namespace DeadlockApiClient.Api
         partial void OnErrorVariablesResolve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, long accountId, Option<string> region, Option<string> variables, Option<string?> heroName);
 
         /// <summary>
-        /// Resolve Variables  Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: | Type | Limit | | - -- - | - -- -- | | IP | 60req/min | | Key | - | | Global | 300req/min | 
+        /// Resolve Variables  Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: &gt; Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;. Requests are charged for the compressed megabytes ClickHouse reads (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header). Each megabyte counts as one unit by default, 2.7 units on &#x60;GET /v1/matches/metadata&#x60; and 1.5 units on &#x60;POST /v1/graphql&#x60;. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | Requests: 60req/min&lt;br&gt;ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -&lt;br&gt;ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min&lt;br&gt;ClickHouse reads: - | 
         /// </summary>
         /// <param name="accountId"></param>
         /// <param name="region"> (optional)</param>
@@ -965,7 +983,7 @@ namespace DeadlockApiClient.Api
         }
 
         /// <summary>
-        /// Resolve Variables  Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: | Type | Limit | | - -- - | - -- -- | | IP | 60req/min | | Key | - | | Global | 300req/min | 
+        /// Resolve Variables  Resolves variables and returns a map of variable name to resolved value.  ### Rate Limits: &gt; Both command resolvers share the request quota and use the ClickHouse read budget. The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, &#x60;GET /v1/matches/metadata&#x60; and &#x60;POST /v1/graphql&#x60;. Requests are charged for the compressed megabytes ClickHouse reads (see the &#x60;X-CH-Read-Compressed-Bytes&#x60; response header). Each megabyte counts as one unit by default, 2.7 units on &#x60;GET /v1/matches/metadata&#x60; and 1.5 units on &#x60;POST /v1/graphql&#x60;. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with &#x60;Retry-After: 1&#x60;.  | Type | Limit | | - -- - | - -- -- | | IP | Requests: 60req/min&lt;br&gt;ClickHouse reads: 26000 MB/min, 65000 MB/h | | Key | Requests: -&lt;br&gt;ClickHouse reads: 104000 MB/min, 520000 MB/h | | Global | Requests: 300req/min&lt;br&gt;ClickHouse reads: - | 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId"></param>
@@ -1151,6 +1169,12 @@ namespace DeadlockApiClient.Api
             /// </summary>
             /// <returns></returns>
             public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
 
             private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
             {
