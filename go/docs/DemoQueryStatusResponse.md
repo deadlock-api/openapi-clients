@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CostUnits** | Pointer to **NullableInt64** | Rate limit units the job was charged, once &#x60;done&#x60; or &#x60;failed&#x60; (see &#x60;POST /demo/query&#x60;). | [optional] 
 **Error** | Pointer to **NullableString** | Failure reason, once &#x60;failed&#x60;. | [optional] 
 **EstimatedWaitSeconds** | Pointer to **NullableInt64** | Rough seconds until the result is ready, while &#x60;queued&#x60; or &#x60;running&#x60;. | [optional] 
 **Format** | [**OutputFormat**](OutputFormat.md) |  | 
@@ -32,6 +33,41 @@ NewDemoQueryStatusResponseWithDefaults instantiates a new DemoQueryStatusRespons
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetCostUnits
+
+`func (o *DemoQueryStatusResponse) GetCostUnits() int64`
+
+GetCostUnits returns the CostUnits field if non-nil, zero value otherwise.
+
+### GetCostUnitsOk
+
+`func (o *DemoQueryStatusResponse) GetCostUnitsOk() (*int64, bool)`
+
+GetCostUnitsOk returns a tuple with the CostUnits field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCostUnits
+
+`func (o *DemoQueryStatusResponse) SetCostUnits(v int64)`
+
+SetCostUnits sets CostUnits field to given value.
+
+### HasCostUnits
+
+`func (o *DemoQueryStatusResponse) HasCostUnits() bool`
+
+HasCostUnits returns a boolean if a field has been set.
+
+### SetCostUnitsNil
+
+`func (o *DemoQueryStatusResponse) SetCostUnitsNil(b bool)`
+
+ SetCostUnitsNil sets the value for CostUnits to be an explicit nil
+
+### UnsetCostUnits
+`func (o *DemoQueryStatusResponse) UnsetCostUnits()`
+
+UnsetCostUnits ensures that no value is present for CostUnits, not even an explicit nil
 ### GetError
 
 `func (o *DemoQueryStatusResponse) GetError() string`

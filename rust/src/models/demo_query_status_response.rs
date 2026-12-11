@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DemoQueryStatusResponse {
+    /// Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`).
+    #[serde(rename = "cost_units", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub cost_units: Option<Option<u64>>,
     /// Failure reason, once `failed`.
     #[serde(rename = "error", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub error: Option<Option<String>>,
@@ -38,6 +41,7 @@ pub struct DemoQueryStatusResponse {
 impl DemoQueryStatusResponse {
     pub fn new(format: models::OutputFormat, job_id: String, match_id: u64, status: models::JobStatus) -> DemoQueryStatusResponse {
         DemoQueryStatusResponse {
+            cost_units: None,
             error: None,
             estimated_wait_seconds: None,
             format,

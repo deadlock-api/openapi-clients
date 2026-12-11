@@ -30,6 +30,7 @@ class DemoQueryStatusResponse(BaseModel):
     """
     DemoQueryStatusResponse
     """ # noqa: E501
+    cost_units: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`).")
     error: Optional[StrictStr] = Field(default=None, description="Failure reason, once `failed`.")
     estimated_wait_seconds: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Rough seconds until the result is ready, while `queued` or `running`.")
     format: OutputFormat
@@ -38,7 +39,7 @@ class DemoQueryStatusResponse(BaseModel):
     result_url: Optional[StrictStr] = Field(default=None, description="Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.")
     result_urls: Optional[List[StrictStr]] = Field(default=None, description="Public URL of each query's result artifact, in submission order, once `done`. Set for single-query jobs too.")
     status: JobStatus
-    __properties: ClassVar[List[str]] = ["error", "estimated_wait_seconds", "format", "job_id", "match_id", "result_url", "result_urls", "status"]
+    __properties: ClassVar[List[str]] = ["cost_units", "error", "estimated_wait_seconds", "format", "job_id", "match_id", "result_url", "result_urls", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +80,11 @@ class DemoQueryStatusResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if cost_units (nullable) is None
+        # and model_fields_set contains the field
+        if self.cost_units is None and "cost_units" in self.model_fields_set:
+            _dict['cost_units'] = None
+
         # set to None if error (nullable) is None
         # and model_fields_set contains the field
         if self.error is None and "error" in self.model_fields_set:
@@ -106,6 +112,7 @@ class DemoQueryStatusResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "cost_units": obj.get("cost_units"),
             "error": obj.get("error"),
             "estimated_wait_seconds": obj.get("estimated_wait_seconds"),
             "format": obj.get("format"),

@@ -306,7 +306,8 @@ Status Demo Query Status
 Returns the status of a demo query job. While `queued`/`running` it includes a rough
 `estimated_wait_seconds`; when `done` it includes `result_urls`, a public link to each
 query's Parquet artifact (or zstd-compressed `.ndjson.zst` artifact) in submission order,
-plus `result_url` for a single-query job; when `failed` it includes `error`.
+plus `result_url` for a single-query job; when `failed` it includes `error`. A finished job
+includes `cost_units`, what it was charged against the demo query rate limit.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -424,8 +425,8 @@ artifact (Parquet or NDJSON).
 **Several queries over one demo:** send `queries` (up to 16) instead of `query`. The demo is
 downloaded and parsed once, collecting the columns all of them need, and the queries run one after
 another over those tables. Each produces its own artifact, listed in `result_urls` in submission
-order. This is much cheaper than a job per query, and counts as one submission against the rate
-limit. If any query fails, the whole job fails.
+order. This is much cheaper than a job per query: the download and parse, most of a job's cost,
+are paid once. If any query fails, the whole job fails.
 
 Each query is planned against the demo's schema (see `/demo/schema`) before the job is queued, so
 an unknown table or column is rejected right away with a `400`.
@@ -437,11 +438,13 @@ at a `CCitadelObserverPawn`, not the hero's `CCitadelPlayerPawn`. Join controlle
 hero id or pawn entity index rather than through `m_hPawn`.
 
 ### Rate Limits:
+> Jobs are charged for the resources they use, in units: the demo download and the result upload over the server's network link, parse and query CPU time, and the memory the parsed tables hold while the queries run. A typical job costs about 10 units; a query over every tick of many entity tables (pawns, controllers, NPCs, ...) costs up to about 100. Each submission costs 1 unit up front, deduplicated and rejected ones too, and the rest of a job's cost is charged once it finishes (`cost_units` in the status response), which can take you past the limit until it leaves the window. Select only the tables and columns you need, and run several queries over one demo as one job (`queries`), to pay for the download and parse once. At most 8 of your jobs can be queued or running at once.
+
 | Type | Limit |
 | ---- | ----- |
-| IP | 200req/h |
-| Key | 400req/h |
-| Global | 1200req/h |
+| IP | 2500 units/h |
+| Key | 5000 units/h |
+| Global | 10000 units/h |
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().

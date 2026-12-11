@@ -90,6 +90,15 @@ namespace DeadlockApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'CostUnits'
+        /// </summary>
+        [Fact]
+        public void CostUnitsTest()
+        {
+            // TODO unit test for the property 'CostUnits'
+        }
+
+        /// <summary>
         /// Test the property 'Error'
         /// </summary>
         [Fact]

@@ -21,6 +21,8 @@ var _ MappedNullable = &DemoQueryStatusResponse{}
 
 // DemoQueryStatusResponse struct for DemoQueryStatusResponse
 type DemoQueryStatusResponse struct {
+	// Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`).
+	CostUnits NullableInt64 `json:"cost_units,omitempty"`
 	// Failure reason, once `failed`.
 	Error NullableString `json:"error,omitempty"`
 	// Rough seconds until the result is ready, while `queued` or `running`.
@@ -56,6 +58,48 @@ func NewDemoQueryStatusResponse(format OutputFormat, jobId string, matchId int64
 func NewDemoQueryStatusResponseWithDefaults() *DemoQueryStatusResponse {
 	this := DemoQueryStatusResponse{}
 	return &this
+}
+
+// GetCostUnits returns the CostUnits field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DemoQueryStatusResponse) GetCostUnits() int64 {
+	if o == nil || IsNil(o.CostUnits.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.CostUnits.Get()
+}
+
+// GetCostUnitsOk returns a tuple with the CostUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DemoQueryStatusResponse) GetCostUnitsOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CostUnits.Get(), o.CostUnits.IsSet()
+}
+
+// HasCostUnits returns a boolean if a field has been set.
+func (o *DemoQueryStatusResponse) HasCostUnits() bool {
+	if o != nil && o.CostUnits.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCostUnits gets a reference to the given NullableInt64 and assigns it to the CostUnits field.
+func (o *DemoQueryStatusResponse) SetCostUnits(v int64) {
+	o.CostUnits.Set(&v)
+}
+// SetCostUnitsNil sets the value for CostUnits to be an explicit nil
+func (o *DemoQueryStatusResponse) SetCostUnitsNil() {
+	o.CostUnits.Set(nil)
+}
+
+// UnsetCostUnits ensures that no value is present for CostUnits, not even an explicit nil
+func (o *DemoQueryStatusResponse) UnsetCostUnits() {
+	o.CostUnits.Unset()
 }
 
 // GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -322,6 +366,9 @@ func (o DemoQueryStatusResponse) MarshalJSON() ([]byte, error) {
 
 func (o DemoQueryStatusResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.CostUnits.IsSet() {
+		toSerialize["cost_units"] = o.CostUnits.Get()
+	}
 	if o.Error.IsSet() {
 		toSerialize["error"] = o.Error.Get()
 	}

@@ -35,6 +35,7 @@ import java.io.Serializable
  * @param jobId
  * @param matchId
  * @param status
+ * @param costUnits Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`).
  * @param error Failure reason, once `failed`.
  * @param estimatedWaitSeconds Rough seconds until the result is ready, while `queued` or `running`.
  * @param resultUrl Public URL of the result artifact, once a single-query job is `done`. NDJSON results are zstd-compressed (`.ndjson.zst`); Parquet results are served as-is.
@@ -55,6 +56,10 @@ data class DemoQueryStatusResponse (
 
     @Json(name = "status")
     val status: JobStatus,
+
+    /* Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`). */
+    @Json(name = "cost_units")
+    val costUnits: kotlin.Long? = null,
 
     /* Failure reason, once `failed`. */
     @Json(name = "error")

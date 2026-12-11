@@ -57,6 +57,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $openAPITypes = [
+        'cost_units' => 'int',
         'error' => 'string',
         'estimated_wait_seconds' => 'int',
         'format' => '\OpenAPI\Client\Model\OutputFormat',
@@ -75,6 +76,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'cost_units' => 'int64',
         'error' => null,
         'estimated_wait_seconds' => 'int64',
         'format' => null,
@@ -91,6 +93,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'cost_units' => true,
         'error' => true,
         'estimated_wait_seconds' => true,
         'format' => false,
@@ -187,6 +190,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $attributeMap = [
+        'cost_units' => 'cost_units',
         'error' => 'error',
         'estimated_wait_seconds' => 'estimated_wait_seconds',
         'format' => 'format',
@@ -203,6 +207,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $setters = [
+        'cost_units' => 'setCostUnits',
         'error' => 'setError',
         'estimated_wait_seconds' => 'setEstimatedWaitSeconds',
         'format' => 'setFormat',
@@ -219,6 +224,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $getters = [
+        'cost_units' => 'getCostUnits',
         'error' => 'getError',
         'estimated_wait_seconds' => 'getEstimatedWaitSeconds',
         'format' => 'getFormat',
@@ -286,6 +292,7 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cost_units', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('estimated_wait_seconds', $data ?? [], null);
         $this->setIfExists('format', $data ?? [], null);
@@ -323,6 +330,10 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['cost_units']) && ($this->container['cost_units'] < 0)) {
+            $invalidProperties[] = "invalid value for 'cost_units', must be bigger than or equal to 0.";
+        }
+
         if (!is_null($this->container['estimated_wait_seconds']) && ($this->container['estimated_wait_seconds'] < 0)) {
             $invalidProperties[] = "invalid value for 'estimated_wait_seconds', must be bigger than or equal to 0.";
         }
@@ -357,6 +368,44 @@ class DemoQueryStatusResponse implements ModelInterface, ArrayAccess, \JsonSeria
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cost_units
+     *
+     * @return int|null
+     */
+    public function getCostUnits()
+    {
+        return $this->container['cost_units'];
+    }
+
+    /**
+     * Sets cost_units
+     *
+     * @param int|null $cost_units Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`).
+     *
+     * @return self
+     */
+    public function setCostUnits($cost_units)
+    {
+        if (is_null($cost_units)) {
+            array_push($this->openAPINullablesSetToNull, 'cost_units');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cost_units', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($cost_units) && ($cost_units < 0)) {
+            throw new \InvalidArgumentException('invalid value for $cost_units when calling DemoQueryStatusResponse., must be bigger than or equal to 0.');
+        }
+
+        $this->container['cost_units'] = $cost_units;
+
+        return $this;
+    }
 
     /**
      * Gets error

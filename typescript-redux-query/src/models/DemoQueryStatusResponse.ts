@@ -28,6 +28,12 @@ import {
  */
 export interface DemoQueryStatusResponse  {
     /**
+     * Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`).
+     * @type {number}
+     * @memberof DemoQueryStatusResponse
+     */
+    costUnits?: number;
+    /**
      * Failure reason, once `failed`.
      * @type {string}
      * @memberof DemoQueryStatusResponse
@@ -79,6 +85,7 @@ export interface DemoQueryStatusResponse  {
 
 export function DemoQueryStatusResponseFromJSON(json: any): DemoQueryStatusResponse {
     return {
+        'costUnits': !exists(json, 'cost_units') ? undefined : json['cost_units'],
         'error': !exists(json, 'error') ? undefined : json['error'],
         'estimatedWaitSeconds': !exists(json, 'estimated_wait_seconds') ? undefined : json['estimated_wait_seconds'],
         'format': OutputFormatFromJSON(json['format']),
@@ -95,6 +102,7 @@ export function DemoQueryStatusResponseToJSON(value?: DemoQueryStatusResponse): 
         return undefined;
     }
     return {
+        'cost_units': value.costUnits,
         'error': value.error,
         'estimated_wait_seconds': value.estimatedWaitSeconds,
         'format': OutputFormatToJSON(value.format),

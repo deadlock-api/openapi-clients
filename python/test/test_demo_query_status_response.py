@@ -35,6 +35,7 @@ class TestDemoQueryStatusResponse(unittest.TestCase):
         model = DemoQueryStatusResponse()
         if include_optional:
             return DemoQueryStatusResponse(
+                cost_units = 0,
                 error = '',
                 estimated_wait_seconds = 0,
                 format = 'parquet',

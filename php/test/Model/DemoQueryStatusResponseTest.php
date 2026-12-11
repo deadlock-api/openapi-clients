@@ -80,6 +80,15 @@ class DemoQueryStatusResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "cost_units"
+     */
+    public function testPropertyCostUnits()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "error"
      */
     public function testPropertyError()

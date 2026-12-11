@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**cost_units** | Option<**u64**> | Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`). | [optional]
 **error** | Option<**String**> | Failure reason, once `failed`. | [optional]
 **estimated_wait_seconds** | Option<**u64**> | Rough seconds until the result is ready, while `queued` or `running`. | [optional]
 **format** | [**models::OutputFormat**](OutputFormat.md) |  | 

@@ -196,7 +196,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -529,7 +529,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -866,7 +866,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -1196,7 +1196,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -1357,7 +1357,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -1550,7 +1550,7 @@ paths:
         name: min_last_updated_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -1645,7 +1645,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -1939,7 +1939,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -2126,7 +2126,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -2411,7 +2411,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -2662,7 +2662,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -2969,7 +2969,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -3266,7 +3266,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -3636,7 +3636,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -3789,7 +3789,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -4089,7 +4089,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -4469,7 +4469,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -4829,7 +4829,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -5263,7 +5263,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -5402,10 +5402,10 @@ paths:
       summary: Item WPA Stats
       tags:
       - Analytics
+      x-scalar-stability: experimental
       x-badges:
       - name: Experimental
         color: orange
-      x-scalar-stability: experimental
   /v1/analytics/kill-death-stats:
     get:
       description: |2
@@ -5463,7 +5463,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -5771,7 +5771,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -6056,7 +6056,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -6378,7 +6378,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -6690,7 +6690,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -7067,7 +7067,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -11836,8 +11836,8 @@ paths:
         **Several queries over one demo:** send `queries` (up to 16) instead of `query`. The demo is
         downloaded and parsed once, collecting the columns all of them need, and the queries run one after
         another over those tables. Each produces its own artifact, listed in `result_urls` in submission
-        order. This is much cheaper than a job per query, and counts as one submission against the rate
-        limit. If any query fails, the whole job fails.
+        order. This is much cheaper than a job per query: the download and parse, most of a job's cost,
+        are paid once. If any query fails, the whole job fails.
 
         Each query is planned against the demo's schema (see `/demo/schema`) before the job is queued, so
         an unknown table or column is rejected right away with a `400`.
@@ -11849,11 +11849,13 @@ paths:
         hero id or pawn entity index rather than through `m_hPawn`.
 
         ### Rate Limits:
+        > Jobs are charged for the resources they use, in units: the demo download and the result upload over the server's network link, parse and query CPU time, and the memory the parsed tables hold while the queries run. A typical job costs about 10 units; a query over every tick of many entity tables (pawns, controllers, NPCs, ...) costs up to about 100. Each submission costs 1 unit up front, deduplicated and rejected ones too, and the rest of a job's cost is charged once it finishes (`cost_units` in the status response), which can take you past the limit until it leaves the window. Select only the tables and columns you need, and run several queries over one demo as one job (`queries`), to pay for the download and parse once. At most 8 of your jobs can be queued or running at once.
+
         | Type | Limit |
         | ---- | ----- |
-        | IP | 200req/h |
-        | Key | 400req/h |
-        | Global | 1200req/h |
+        | IP | 2500 units/h |
+        | Key | 5000 units/h |
+        | Global | 10000 units/h |
       operationId: submit
       requestBody:
         content:
@@ -11880,7 +11882,8 @@ paths:
         "404":
           description: No demo / salts available for the match
         "429":
-          description: Rate limit exceeded or queue full
+          description: "Rate limit exceeded, too many of your jobs queued or running,\
+            \ or the queue is full"
         "500":
           description: Failed to queue the job
         "502":
@@ -11895,7 +11898,8 @@ paths:
         Returns the status of a demo query job. While `queued`/`running` it includes a rough
         `estimated_wait_seconds`; when `done` it includes `result_urls`, a public link to each
         query's Parquet artifact (or zstd-compressed `.ndjson.zst` artifact) in submission order,
-        plus `result_url` for a single-query job; when `failed` it includes `error`.
+        plus `result_url` for a single-query job; when `failed` it includes `error`. A finished job
+        includes `cost_units`, what it was charged against the demo query rate limit.
       operationId: status
       parameters:
       - description: Job id returned by POST /demo/query
@@ -13382,7 +13386,7 @@ paths:
         name: min_unix_timestamp
         required: false
         schema:
-          default: 1794268800
+          default: 1794355200
           format: int64
           nullable: true
           type: integer
@@ -17057,6 +17061,7 @@ components:
       - match_id
     DemoQueryStatusResponse:
       example:
+        cost_units: 0
         error: error
         estimated_wait_seconds: 0
         format: parquet
@@ -17068,6 +17073,13 @@ components:
         - result_urls
         status: queued
       properties:
+        cost_units:
+          description: "Rate limit units the job was charged, once `done` or `failed`\
+            \ (see `POST /demo/query`)."
+          format: int64
+          minimum: 0
+          nullable: true
+          type: integer
         error:
           description: "Failure reason, once `failed`."
           nullable: true

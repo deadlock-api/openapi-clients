@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**cost_units** | **int** | Rate limit units the job was charged, once &#x60;done&#x60; or &#x60;failed&#x60; (see &#x60;POST /demo/query&#x60;). | [optional]
 **error** | **string** | Failure reason, once &#x60;failed&#x60;. | [optional]
 **estimated_wait_seconds** | **int** | Rough seconds until the result is ready, while &#x60;queued&#x60; or &#x60;running&#x60;. | [optional]
 **format** | [**\OpenAPI\Client\Model\OutputFormat**](OutputFormat.md) |  |

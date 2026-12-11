@@ -59,6 +59,12 @@ class DemoQueryStatusResponseTest : ShouldSpec() {
             //modelInstance.status shouldBe ("TODO")
         }
 
+        // to test the property `costUnits` - Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`).
+        should("test costUnits") {
+            // uncomment below to test the property
+            //modelInstance.costUnits shouldBe ("TODO")
+        }
+
         // to test the property `error` - Failure reason, once `failed`.
         should("test error") {
             // uncomment below to test the property

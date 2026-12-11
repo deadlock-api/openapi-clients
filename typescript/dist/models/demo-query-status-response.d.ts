@@ -13,6 +13,10 @@ import type { JobStatus } from './job-status.js';
 import type { OutputFormat } from './output-format.js';
 export interface DemoQueryStatusResponse {
     /**
+     * Rate limit units the job was charged, once `done` or `failed` (see `POST /demo/query`).
+     */
+    'cost_units'?: number | null;
+    /**
      * Failure reason, once `failed`.
      */
     'error'?: string | null;

@@ -37,17 +37,19 @@ namespace DeadlockApiClient.Model
         /// <param name="jobId">jobId</param>
         /// <param name="matchId">matchId</param>
         /// <param name="status">status</param>
+        /// <param name="costUnits">Rate limit units the job was charged, once &#x60;done&#x60; or &#x60;failed&#x60; (see &#x60;POST /demo/query&#x60;).</param>
         /// <param name="error">Failure reason, once &#x60;failed&#x60;.</param>
         /// <param name="estimatedWaitSeconds">Rough seconds until the result is ready, while &#x60;queued&#x60; or &#x60;running&#x60;.</param>
         /// <param name="resultUrl">Public URL of the result artifact, once a single-query job is &#x60;done&#x60;. NDJSON results are zstd-compressed (&#x60;.ndjson.zst&#x60;); Parquet results are served as-is.</param>
         /// <param name="resultUrls">Public URL of each query&#39;s result artifact, in submission order, once &#x60;done&#x60;. Set for single-query jobs too.</param>
         [JsonConstructor]
-        public DemoQueryStatusResponse(OutputFormat format, string jobId, long matchId, JobStatus status, Option<string?> error = default, Option<long?> estimatedWaitSeconds = default, Option<string?> resultUrl = default, Option<List<string>?> resultUrls = default)
+        public DemoQueryStatusResponse(OutputFormat format, string jobId, long matchId, JobStatus status, Option<long?> costUnits = default, Option<string?> error = default, Option<long?> estimatedWaitSeconds = default, Option<string?> resultUrl = default, Option<List<string>?> resultUrls = default)
         {
             Format = format;
             JobId = jobId;
             MatchId = matchId;
             Status = status;
+            CostUnitsOption = costUnits;
             ErrorOption = error;
             EstimatedWaitSecondsOption = estimatedWaitSeconds;
             ResultUrlOption = resultUrl;
@@ -80,6 +82,20 @@ namespace DeadlockApiClient.Model
         /// </summary>
         [JsonPropertyName("match_id")]
         public long MatchId { get; set; }
+
+        /// <summary>
+        /// Used to track the state of CostUnits
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<long?> CostUnitsOption { get; private set; }
+
+        /// <summary>
+        /// Rate limit units the job was charged, once &#x60;done&#x60; or &#x60;failed&#x60; (see &#x60;POST /demo/query&#x60;).
+        /// </summary>
+        /// <value>Rate limit units the job was charged, once &#x60;done&#x60; or &#x60;failed&#x60; (see &#x60;POST /demo/query&#x60;).</value>
+        [JsonPropertyName("cost_units")]
+        public long? CostUnits { get { return this.CostUnitsOption.Value; } set { this.CostUnitsOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Error
@@ -149,6 +165,7 @@ namespace DeadlockApiClient.Model
             sb.Append("  JobId: ").Append(JobId).Append("\n");
             sb.Append("  MatchId: ").Append(MatchId).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  CostUnits: ").Append(CostUnits).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
             sb.Append("  EstimatedWaitSeconds: ").Append(EstimatedWaitSeconds).Append("\n");
             sb.Append("  ResultUrl: ").Append(ResultUrl).Append("\n");
@@ -168,6 +185,12 @@ namespace DeadlockApiClient.Model
             if (this.MatchId < (long)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MatchId, must be a value greater than or equal to 0.", new [] { "MatchId" });
+            }
+
+            // CostUnits (long) minimum
+            if (this.CostUnitsOption.IsSet && this.CostUnitsOption.Value < (long)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CostUnits, must be a value greater than or equal to 0.", new [] { "CostUnits" });
             }
 
             // EstimatedWaitSeconds (long) minimum
@@ -216,6 +239,7 @@ namespace DeadlockApiClient.Model
             Option<string?> jobId = default;
             Option<long?> matchId = default;
             Option<JobStatus?> status = default;
+            Option<long?> costUnits = default;
             Option<string?> error = default;
             Option<long?> estimatedWaitSeconds = default;
             Option<string?> resultUrl = default;
@@ -247,6 +271,9 @@ namespace DeadlockApiClient.Model
                             break;
                         case "status":
                             status = new Option<JobStatus?>(JsonSerializer.Deserialize<JobStatus?>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "cost_units":
+                            costUnits = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
                         case "error":
                             error = new Option<string?>(utf8JsonReader.GetString());
@@ -293,7 +320,7 @@ namespace DeadlockApiClient.Model
             if (resultUrls.IsSet && resultUrls.Value == null)
                 throw new JsonException("Property is not nullable for class DemoQueryStatusResponse: result_urls.");
 
-            return new DemoQueryStatusResponse(format.Value!.Value!, jobId.Value!, matchId.Value!.Value!, status.Value!.Value!, error, estimatedWaitSeconds, resultUrl, resultUrls);
+            return new DemoQueryStatusResponse(format.Value!.Value!, jobId.Value!, matchId.Value!.Value!, status.Value!.Value!, costUnits, error, estimatedWaitSeconds, resultUrl, resultUrls);
         }
 
         /// <summary>
@@ -330,6 +357,12 @@ namespace DeadlockApiClient.Model
 
             var statusRawValue = JobStatusValueConverter.ToJsonValue(demoQueryStatusResponse.Status);
             writer.WriteString("status", statusRawValue);
+
+            if (demoQueryStatusResponse.CostUnitsOption.IsSet)
+                if (demoQueryStatusResponse.CostUnitsOption.Value != null)
+                    writer.WriteNumber("cost_units", demoQueryStatusResponse.CostUnitsOption.Value!.Value);
+                else
+                    writer.WriteNull("cost_units");
 
             if (demoQueryStatusResponse.ErrorOption.IsSet)
                 if (demoQueryStatusResponse.ErrorOption.Value != null)

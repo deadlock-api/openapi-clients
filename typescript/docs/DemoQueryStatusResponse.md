@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**cost_units** | **number** | Rate limit units the job was charged, once &#x60;done&#x60; or &#x60;failed&#x60; (see &#x60;POST /demo/query&#x60;). | [optional] [default to undefined]
 **error** | **string** | Failure reason, once &#x60;failed&#x60;. | [optional] [default to undefined]
 **estimated_wait_seconds** | **number** | Rough seconds until the result is ready, while &#x60;queued&#x60; or &#x60;running&#x60;. | [optional] [default to undefined]
 **format** | [**OutputFormat**](OutputFormat.md) |  | [default to undefined]
@@ -20,6 +21,7 @@ Name | Type | Description | Notes
 import { DemoQueryStatusResponse } from 'deadlock_api_client';
 
 const instance: DemoQueryStatusResponse = {
+    cost_units,
     error,
     estimated_wait_seconds,
     format,
