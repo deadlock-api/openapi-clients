@@ -558,9 +558,9 @@ pub struct HeroStatsParams {
     pub min_hero_matches: Option<u64>,
     /// Filter players based on the number of matches they have played with a specific hero within the filtered time range (all durations, even with a duration filter).
     pub max_hero_matches: Option<u64>,
-    /// Filter players based on the number of matches they have played with a specific hero in their entire history, counting matches across the selected game modes. The counts are refreshed every 30 minutes.
+    /// Filter players based on the number of matches they have played with a specific hero in their entire history, counting matches across the selected game modes. The counts are refreshed every hour.
     pub min_hero_matches_total: Option<u64>,
-    /// Filter players based on the number of matches they have played with a specific hero in their entire history, counting matches across the selected game modes. The counts are refreshed every 30 minutes.
+    /// Filter players based on the number of matches they have played with a specific hero in their entire history, counting matches across the selected game modes. The counts are refreshed every hour.
     pub max_hero_matches_total: Option<u64>,
     /// Comma separated list of entire-history hero match counts, each the lower bound of a bucket that ends where the next one starts (the last one is open-ended), e.g. `1,25,100` for 1-24, 25-99 and 100+ matches. Groups each player's matches by their entire-history match count on the hero (counted like `min_hero_matches_total`), and the `bucket` of each row is the lower bound of its bucket. Players below the first bound are left out. Only with `bucket=no_bucket`, at most 10 bounds.
     pub hero_matches_total_buckets: Option<Vec<u32>>,
