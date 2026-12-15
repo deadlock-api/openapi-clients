@@ -460,9 +460,9 @@ Relevant Protobuf Messages:
 ### Rate Limits:
 | Type | Limit |
 | ---- | ----- |
-| IP | From cache: 100req/s<br>From S3: 100req/10s<br>From Steam: 3req/h |
-| Key | From cache: -<br>From S3: 100req/s<br>From Steam: 300req/h |
-| Global | From cache: -<br>From S3: 700req/s<br>From Steam: 1500req/h |
+| IP | From cache: 100req/s<br>From S3: 100req/10s<br>From Steam: 2req/h |
+| Key | From cache: -<br>From S3: 100req/s<br>From Steam: 20req/h |
+| Global | From cache: -<br>From S3: 700req/s<br>From Steam: 300req/h |
 
 
 ### Example
@@ -553,9 +553,9 @@ Relevant Protobuf Messages:
 ### Rate Limits:
 | Type | Limit |
 | ---- | ----- |
-| IP | From cache: 100req/s<br>From S3: 100req/10s<br>From Steam: 3req/h |
-| Key | From cache: -<br>From S3: 100req/s<br>From Steam: 300req/h |
-| Global | From cache: -<br>From S3: 700req/s<br>From Steam: 1500req/h |
+| IP | From cache: 100req/s<br>From S3: 100req/10s<br>From Steam: 2req/h |
+| Key | From cache: -<br>From S3: 100req/s<br>From Steam: 20req/h |
+| Global | From cache: -<br>From S3: 700req/s<br>From Steam: 300req/h |
 
 
 ### Example
@@ -713,9 +713,9 @@ This endpoints returns salts that can be used to fetch metadata and demofile for
 ### Rate Limits:
 | Type | Limit |
 | ---- | ----- |
-| IP | From DB: 100req/s<br>From Steam: 3req/h |
-| Key | From DB: -<br>From Steam: 300req/h |
-| Global | From DB: -<br>From Steam: 1500req/h |
+| IP | From DB: 100req/s<br>From Steam: 2req/h |
+| Key | From DB: -<br>From Steam: 20req/h |
+| Global | From DB: -<br>From Steam: 300req/h |
 
 
 ### Example
