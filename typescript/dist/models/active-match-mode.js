@@ -21,5 +21,6 @@ export const ActiveMatchMode = {
     Tutorial: 'Tutorial',
     HeroLabs: 'HeroLabs',
     NewPlayerPlacement: 'NewPlayerPlacement',
+    DevMm1: 'DevMM1',
 };
 //# sourceMappingURL=active-match-mode.js.map

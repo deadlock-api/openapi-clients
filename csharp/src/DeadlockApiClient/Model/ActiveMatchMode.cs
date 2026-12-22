@@ -73,7 +73,12 @@ namespace DeadlockApiClient.Model
         /// <summary>
         /// Enum NewPlayerPlacement for value: NewPlayerPlacement
         /// </summary>
-        NewPlayerPlacement = 9
+        NewPlayerPlacement = 9,
+
+        /// <summary>
+        /// Enum DevMM1 for value: DevMM1
+        /// </summary>
+        DevMM1 = 10
     }
 
     /// <summary>
@@ -115,6 +120,9 @@ namespace DeadlockApiClient.Model
             if (value.Equals("NewPlayerPlacement"))
                 return ActiveMatchMode.NewPlayerPlacement;
 
+            if (value.Equals("DevMM1"))
+                return ActiveMatchMode.DevMM1;
+
             throw new NotImplementedException($"Could not convert value to type ActiveMatchMode: '{value}'");
         }
 
@@ -151,6 +159,9 @@ namespace DeadlockApiClient.Model
 
             if (value.Equals("NewPlayerPlacement"))
                 return ActiveMatchMode.NewPlayerPlacement;
+
+            if (value.Equals("DevMM1"))
+                return ActiveMatchMode.DevMM1;
 
             return null;
         }
@@ -189,6 +200,9 @@ namespace DeadlockApiClient.Model
 
             if (value == ActiveMatchMode.NewPlayerPlacement)
                 return "NewPlayerPlacement";
+
+            if (value == ActiveMatchMode.DevMM1)
+                return "DevMM1";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

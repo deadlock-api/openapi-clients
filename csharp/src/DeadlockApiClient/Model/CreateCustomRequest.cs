@@ -35,6 +35,7 @@ namespace DeadlockApiClient.Model
         /// </summary>
         /// <param name="callbackUrl">If a callback url is provided, we will send a POST request to this url when the match starts.</param>
         /// <param name="cheatsEnabled">cheatsEnabled</param>
+        /// <param name="christmasBrokerDisabled">Disables the Christmas Broker.</param>
         /// <param name="corruptedItemShopSpawnMinutes">Minute of the match at which the Broker&#39;s corrupted item shop first spawns.</param>
         /// <param name="disableAutoReady">If auto-ready is disabled, the bot will not automatically ready up. You need to call the &#x60;ready&#x60; endpoint to ready up.</param>
         /// <param name="duplicateHeroesEnabled">duplicateHeroesEnabled</param>
@@ -44,10 +45,11 @@ namespace DeadlockApiClient.Model
         /// <param name="randomizeLanes">randomizeLanes</param>
         /// <param name="serverRegion">serverRegion</param>
         [JsonConstructor]
-        public CreateCustomRequest(Option<string?> callbackUrl = default, Option<bool?> cheatsEnabled = default, Option<long?> corruptedItemShopSpawnMinutes = default, Option<bool?> disableAutoReady = default, Option<bool?> duplicateHeroesEnabled = default, Option<GameMode?> gameMode = default, Option<bool?> isPubliclyVisible = default, Option<int?> minRosterSize = default, Option<bool?> randomizeLanes = default, Option<ServerRegion?> serverRegion = default)
+        public CreateCustomRequest(Option<string?> callbackUrl = default, Option<bool?> cheatsEnabled = default, Option<bool?> christmasBrokerDisabled = default, Option<long?> corruptedItemShopSpawnMinutes = default, Option<bool?> disableAutoReady = default, Option<bool?> duplicateHeroesEnabled = default, Option<GameMode?> gameMode = default, Option<bool?> isPubliclyVisible = default, Option<int?> minRosterSize = default, Option<bool?> randomizeLanes = default, Option<ServerRegion?> serverRegion = default)
         {
             CallbackUrlOption = callbackUrl;
             CheatsEnabledOption = cheatsEnabled;
+            ChristmasBrokerDisabledOption = christmasBrokerDisabled;
             CorruptedItemShopSpawnMinutesOption = corruptedItemShopSpawnMinutes;
             DisableAutoReadyOption = disableAutoReady;
             DuplicateHeroesEnabledOption = duplicateHeroesEnabled;
@@ -113,6 +115,20 @@ namespace DeadlockApiClient.Model
         /// </summary>
         [JsonPropertyName("cheats_enabled")]
         public bool? CheatsEnabled { get { return this.CheatsEnabledOption.Value; } set { this.CheatsEnabledOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of ChristmasBrokerDisabled
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> ChristmasBrokerDisabledOption { get; private set; }
+
+        /// <summary>
+        /// Disables the Christmas Broker.
+        /// </summary>
+        /// <value>Disables the Christmas Broker.</value>
+        [JsonPropertyName("christmas_broker_disabled")]
+        public bool? ChristmasBrokerDisabled { get { return this.ChristmasBrokerDisabledOption.Value; } set { this.ChristmasBrokerDisabledOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of CorruptedItemShopSpawnMinutes
@@ -204,6 +220,7 @@ namespace DeadlockApiClient.Model
             sb.Append("class CreateCustomRequest {\n");
             sb.Append("  CallbackUrl: ").Append(CallbackUrl).Append("\n");
             sb.Append("  CheatsEnabled: ").Append(CheatsEnabled).Append("\n");
+            sb.Append("  ChristmasBrokerDisabled: ").Append(ChristmasBrokerDisabled).Append("\n");
             sb.Append("  CorruptedItemShopSpawnMinutes: ").Append(CorruptedItemShopSpawnMinutes).Append("\n");
             sb.Append("  DisableAutoReady: ").Append(DisableAutoReady).Append("\n");
             sb.Append("  DuplicateHeroesEnabled: ").Append(DuplicateHeroesEnabled).Append("\n");
@@ -285,6 +302,7 @@ namespace DeadlockApiClient.Model
 
             Option<string?> callbackUrl = default;
             Option<bool?> cheatsEnabled = default;
+            Option<bool?> christmasBrokerDisabled = default;
             Option<long?> corruptedItemShopSpawnMinutes = default;
             Option<bool?> disableAutoReady = default;
             Option<bool?> duplicateHeroesEnabled = default;
@@ -314,6 +332,9 @@ namespace DeadlockApiClient.Model
                             break;
                         case "cheats_enabled":
                             cheatsEnabled = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "christmas_broker_disabled":
+                            christmasBrokerDisabled = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "corrupted_item_shop_spawn_minutes":
                             corruptedItemShopSpawnMinutes = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
@@ -345,7 +366,7 @@ namespace DeadlockApiClient.Model
                 }
             }
 
-            return new CreateCustomRequest(callbackUrl, cheatsEnabled, corruptedItemShopSpawnMinutes, disableAutoReady, duplicateHeroesEnabled, gameMode, isPubliclyVisible, minRosterSize, randomizeLanes, serverRegion);
+            return new CreateCustomRequest(callbackUrl, cheatsEnabled, christmasBrokerDisabled, corruptedItemShopSpawnMinutes, disableAutoReady, duplicateHeroesEnabled, gameMode, isPubliclyVisible, minRosterSize, randomizeLanes, serverRegion);
         }
 
         /// <summary>
@@ -381,6 +402,12 @@ namespace DeadlockApiClient.Model
                     writer.WriteBoolean("cheats_enabled", createCustomRequest.CheatsEnabledOption.Value!.Value);
                 else
                     writer.WriteNull("cheats_enabled");
+
+            if (createCustomRequest.ChristmasBrokerDisabledOption.IsSet)
+                if (createCustomRequest.ChristmasBrokerDisabledOption.Value != null)
+                    writer.WriteBoolean("christmas_broker_disabled", createCustomRequest.ChristmasBrokerDisabledOption.Value!.Value);
+                else
+                    writer.WriteNull("christmas_broker_disabled");
 
             if (createCustomRequest.CorruptedItemShopSpawnMinutesOption.IsSet)
                 if (createCustomRequest.CorruptedItemShopSpawnMinutesOption.Value != null)

@@ -34,10 +34,18 @@
 | **goldDeathLossStd** | **kotlin.Double** | Standard deviation of &#x60;gold_death_loss_avg&#x60; at this time point |  |
 | **goldDeniedAvg** | **kotlin.Double** | Average souls denied to enemies at this time point |  |
 | **goldDeniedStd** | **kotlin.Double** | Standard deviation of &#x60;gold_denied_avg&#x60; at this time point |  |
+| **goldItemCharityKettleAvg** | **kotlin.Double** | Average souls earned from the Charity Kettle item at this time point |  |
+| **goldItemCharityKettleStd** | **kotlin.Double** | Standard deviation of &#x60;gold_item_charity_kettle_avg&#x60; at this time point |  |
 | **goldItemCultistSacrificeAvg** | **kotlin.Double** | Average souls earned from the Cultist Sacrifice item at this time point |  |
 | **goldItemCultistSacrificeStd** | **kotlin.Double** | Standard deviation of &#x60;gold_item_cultist_sacrifice_avg&#x60; at this time point |  |
 | **goldItemGooseEggAvg** | **kotlin.Double** | Average souls earned from the Golden Goose Egg item at this time point |  |
 | **goldItemGooseEggStd** | **kotlin.Double** | Standard deviation of &#x60;gold_item_goose_egg_avg&#x60; at this time point |  |
+| **goldItemNaughtyListAvg** | **kotlin.Double** | Average souls earned from the Naughty List item at this time point |  |
+| **goldItemNaughtyListStd** | **kotlin.Double** | Standard deviation of &#x60;gold_item_naughty_list_avg&#x60; at this time point |  |
+| **goldItemScroogesLedgerAvg** | **kotlin.Double** | Average souls earned from the Scrooge&#39;s Ledger item at this time point |  |
+| **goldItemScroogesLedgerStd** | **kotlin.Double** | Standard deviation of &#x60;gold_item_scrooges_ledger_avg&#x60; at this time point |  |
+| **goldItemSixGeeseALayingAvg** | **kotlin.Double** | Average souls earned from the Six Geese A Laying item at this time point |  |
+| **goldItemSixGeeseALayingStd** | **kotlin.Double** | Standard deviation of &#x60;gold_item_six_geese_a_laying_avg&#x60; at this time point |  |
 | **goldItemTrophyCollectorAvg** | **kotlin.Double** | Average souls earned from the Trophy Collector item at this time point |  |
 | **goldItemTrophyCollectorStd** | **kotlin.Double** | Standard deviation of &#x60;gold_item_trophy_collector_avg&#x60; at this time point |  |
 | **goldLaneCreepAvg** | **kotlin.Double** | Average souls earned from lane creeps at this time point |  |

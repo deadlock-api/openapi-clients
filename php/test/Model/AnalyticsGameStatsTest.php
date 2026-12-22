@@ -287,6 +287,15 @@ class AnalyticsGameStatsTest extends TestCase
     }
 
     /**
+     * Test attribute "avg_gold_item_charity_kettle"
+     */
+    public function testPropertyAvgGoldItemCharityKettle()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "avg_gold_item_cultist_sacrifice"
      */
     public function testPropertyAvgGoldItemCultistSacrifice()
@@ -299,6 +308,33 @@ class AnalyticsGameStatsTest extends TestCase
      * Test attribute "avg_gold_item_goose_egg"
      */
     public function testPropertyAvgGoldItemGooseEgg()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "avg_gold_item_naughty_list"
+     */
+    public function testPropertyAvgGoldItemNaughtyList()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "avg_gold_item_scrooges_ledger"
+     */
+    public function testPropertyAvgGoldItemScroogesLedger()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "avg_gold_item_six_geese_a_laying"
+     */
+    public function testPropertyAvgGoldItemSixGeeseALaying()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

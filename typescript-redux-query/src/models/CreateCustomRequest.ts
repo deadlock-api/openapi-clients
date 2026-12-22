@@ -40,6 +40,12 @@ export interface CreateCustomRequest  {
      */
     cheatsEnabled?: boolean;
     /**
+     * Disables the Christmas Broker.
+     * @type {boolean}
+     * @memberof CreateCustomRequest
+     */
+    christmasBrokerDisabled?: boolean;
+    /**
      * Minute of the match at which the Broker\'s corrupted item shop first spawns.
      * @type {number}
      * @memberof CreateCustomRequest
@@ -93,6 +99,7 @@ export function CreateCustomRequestFromJSON(json: any): CreateCustomRequest {
     return {
         'callbackUrl': !exists(json, 'callback_url') ? undefined : json['callback_url'],
         'cheatsEnabled': !exists(json, 'cheats_enabled') ? undefined : json['cheats_enabled'],
+        'christmasBrokerDisabled': !exists(json, 'christmas_broker_disabled') ? undefined : json['christmas_broker_disabled'],
         'corruptedItemShopSpawnMinutes': !exists(json, 'corrupted_item_shop_spawn_minutes') ? undefined : json['corrupted_item_shop_spawn_minutes'],
         'disableAutoReady': !exists(json, 'disable_auto_ready') ? undefined : json['disable_auto_ready'],
         'duplicateHeroesEnabled': !exists(json, 'duplicate_heroes_enabled') ? undefined : json['duplicate_heroes_enabled'],
@@ -111,6 +118,7 @@ export function CreateCustomRequestToJSON(value?: CreateCustomRequest): any {
     return {
         'callback_url': value.callbackUrl,
         'cheats_enabled': value.cheatsEnabled,
+        'christmas_broker_disabled': value.christmasBrokerDisabled,
         'corrupted_item_shop_spawn_minutes': value.corruptedItemShopSpawnMinutes,
         'disable_auto_ready': value.disableAutoReady,
         'duplicate_heroes_enabled': value.duplicateHeroesEnabled,

@@ -22,5 +22,7 @@
 
     * `NewPlayerPlacement` (value: `"NewPlayerPlacement"`)
 
+    * `DevMM1` (value: `"DevMM1"`)
+
 
 

@@ -83,6 +83,10 @@ type PlayerPerformanceCurvePoint struct {
 	GoldDeniedAvg float64 `json:"gold_denied_avg"`
 	// Standard deviation of `gold_denied_avg` at this time point
 	GoldDeniedStd float64 `json:"gold_denied_std"`
+	// Average souls earned from the Charity Kettle item at this time point
+	GoldItemCharityKettleAvg float64 `json:"gold_item_charity_kettle_avg"`
+	// Standard deviation of `gold_item_charity_kettle_avg` at this time point
+	GoldItemCharityKettleStd float64 `json:"gold_item_charity_kettle_std"`
 	// Average souls earned from the Cultist Sacrifice item at this time point
 	GoldItemCultistSacrificeAvg float64 `json:"gold_item_cultist_sacrifice_avg"`
 	// Standard deviation of `gold_item_cultist_sacrifice_avg` at this time point
@@ -91,6 +95,18 @@ type PlayerPerformanceCurvePoint struct {
 	GoldItemGooseEggAvg float64 `json:"gold_item_goose_egg_avg"`
 	// Standard deviation of `gold_item_goose_egg_avg` at this time point
 	GoldItemGooseEggStd float64 `json:"gold_item_goose_egg_std"`
+	// Average souls earned from the Naughty List item at this time point
+	GoldItemNaughtyListAvg float64 `json:"gold_item_naughty_list_avg"`
+	// Standard deviation of `gold_item_naughty_list_avg` at this time point
+	GoldItemNaughtyListStd float64 `json:"gold_item_naughty_list_std"`
+	// Average souls earned from the Scrooge's Ledger item at this time point
+	GoldItemScroogesLedgerAvg float64 `json:"gold_item_scrooges_ledger_avg"`
+	// Standard deviation of `gold_item_scrooges_ledger_avg` at this time point
+	GoldItemScroogesLedgerStd float64 `json:"gold_item_scrooges_ledger_std"`
+	// Average souls earned from the Six Geese A Laying item at this time point
+	GoldItemSixGeeseALayingAvg float64 `json:"gold_item_six_geese_a_laying_avg"`
+	// Standard deviation of `gold_item_six_geese_a_laying_avg` at this time point
+	GoldItemSixGeeseALayingStd float64 `json:"gold_item_six_geese_a_laying_std"`
 	// Average souls earned from the Trophy Collector item at this time point
 	GoldItemTrophyCollectorAvg float64 `json:"gold_item_trophy_collector_avg"`
 	// Standard deviation of `gold_item_trophy_collector_avg` at this time point
@@ -173,7 +189,7 @@ type _PlayerPerformanceCurvePoint PlayerPerformanceCurvePoint
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPlayerPerformanceCurvePoint(assistsAvg float64, assistsStd float64, bossDamageAvg float64, bossDamageStd float64, bossKillsAvg float64, bossKillsStd float64, creepDamageAvg float64, creepDamageStd float64, creepKillsAvg float64, creepKillsStd float64, deathsAvg float64, deathsStd float64, deniesAvg float64, deniesStd float64, gameTime int64, gameTimeAvg float64, goldAbilityAssassinateAvg float64, goldAbilityAssassinateStd float64, goldAssistsAvg float64, goldAssistsStd float64, goldBossAvg float64, goldBossOrbAvg float64, goldBossOrbStd float64, goldBossStd float64, goldBreakableAvg float64, goldBreakableStd float64, goldDeathLossAvg float64, goldDeathLossStd float64, goldDeniedAvg float64, goldDeniedStd float64, goldItemCultistSacrificeAvg float64, goldItemCultistSacrificeStd float64, goldItemGooseEggAvg float64, goldItemGooseEggStd float64, goldItemTrophyCollectorAvg float64, goldItemTrophyCollectorStd float64, goldLaneCreepAvg float64, goldLaneCreepOrbsAvg float64, goldLaneCreepOrbsStd float64, goldLaneCreepStd float64, goldNeutralCreepAvg float64, goldNeutralCreepOrbsAvg float64, goldNeutralCreepOrbsStd float64, goldNeutralCreepStd float64, goldPlayerAvg float64, goldPlayerOrbsAvg float64, goldPlayerOrbsStd float64, goldPlayerStd float64, goldTeamBonusAvg float64, goldTeamBonusStd float64, goldTreasureAvg float64, goldTreasureStd float64, killsAvg float64, killsStd float64, netWorthAvg float64, netWorthStd float64, neutralDamageAvg float64, neutralDamageStd float64, neutralKillsAvg float64, neutralKillsStd float64, playerBarrieringAvg float64, playerBarrieringStd float64, playerDamageAvg float64, playerDamageStd float64, playerHealingAvg float64, playerHealingStd float64, samples int64, selfDamageAvg float64, selfDamageStd float64) *PlayerPerformanceCurvePoint {
+func NewPlayerPerformanceCurvePoint(assistsAvg float64, assistsStd float64, bossDamageAvg float64, bossDamageStd float64, bossKillsAvg float64, bossKillsStd float64, creepDamageAvg float64, creepDamageStd float64, creepKillsAvg float64, creepKillsStd float64, deathsAvg float64, deathsStd float64, deniesAvg float64, deniesStd float64, gameTime int64, gameTimeAvg float64, goldAbilityAssassinateAvg float64, goldAbilityAssassinateStd float64, goldAssistsAvg float64, goldAssistsStd float64, goldBossAvg float64, goldBossOrbAvg float64, goldBossOrbStd float64, goldBossStd float64, goldBreakableAvg float64, goldBreakableStd float64, goldDeathLossAvg float64, goldDeathLossStd float64, goldDeniedAvg float64, goldDeniedStd float64, goldItemCharityKettleAvg float64, goldItemCharityKettleStd float64, goldItemCultistSacrificeAvg float64, goldItemCultistSacrificeStd float64, goldItemGooseEggAvg float64, goldItemGooseEggStd float64, goldItemNaughtyListAvg float64, goldItemNaughtyListStd float64, goldItemScroogesLedgerAvg float64, goldItemScroogesLedgerStd float64, goldItemSixGeeseALayingAvg float64, goldItemSixGeeseALayingStd float64, goldItemTrophyCollectorAvg float64, goldItemTrophyCollectorStd float64, goldLaneCreepAvg float64, goldLaneCreepOrbsAvg float64, goldLaneCreepOrbsStd float64, goldLaneCreepStd float64, goldNeutralCreepAvg float64, goldNeutralCreepOrbsAvg float64, goldNeutralCreepOrbsStd float64, goldNeutralCreepStd float64, goldPlayerAvg float64, goldPlayerOrbsAvg float64, goldPlayerOrbsStd float64, goldPlayerStd float64, goldTeamBonusAvg float64, goldTeamBonusStd float64, goldTreasureAvg float64, goldTreasureStd float64, killsAvg float64, killsStd float64, netWorthAvg float64, netWorthStd float64, neutralDamageAvg float64, neutralDamageStd float64, neutralKillsAvg float64, neutralKillsStd float64, playerBarrieringAvg float64, playerBarrieringStd float64, playerDamageAvg float64, playerDamageStd float64, playerHealingAvg float64, playerHealingStd float64, samples int64, selfDamageAvg float64, selfDamageStd float64) *PlayerPerformanceCurvePoint {
 	this := PlayerPerformanceCurvePoint{}
 	this.AssistsAvg = assistsAvg
 	this.AssistsStd = assistsStd
@@ -205,10 +221,18 @@ func NewPlayerPerformanceCurvePoint(assistsAvg float64, assistsStd float64, boss
 	this.GoldDeathLossStd = goldDeathLossStd
 	this.GoldDeniedAvg = goldDeniedAvg
 	this.GoldDeniedStd = goldDeniedStd
+	this.GoldItemCharityKettleAvg = goldItemCharityKettleAvg
+	this.GoldItemCharityKettleStd = goldItemCharityKettleStd
 	this.GoldItemCultistSacrificeAvg = goldItemCultistSacrificeAvg
 	this.GoldItemCultistSacrificeStd = goldItemCultistSacrificeStd
 	this.GoldItemGooseEggAvg = goldItemGooseEggAvg
 	this.GoldItemGooseEggStd = goldItemGooseEggStd
+	this.GoldItemNaughtyListAvg = goldItemNaughtyListAvg
+	this.GoldItemNaughtyListStd = goldItemNaughtyListStd
+	this.GoldItemScroogesLedgerAvg = goldItemScroogesLedgerAvg
+	this.GoldItemScroogesLedgerStd = goldItemScroogesLedgerStd
+	this.GoldItemSixGeeseALayingAvg = goldItemSixGeeseALayingAvg
+	this.GoldItemSixGeeseALayingStd = goldItemSixGeeseALayingStd
 	this.GoldItemTrophyCollectorAvg = goldItemTrophyCollectorAvg
 	this.GoldItemTrophyCollectorStd = goldItemTrophyCollectorStd
 	this.GoldLaneCreepAvg = goldLaneCreepAvg
@@ -1017,6 +1041,54 @@ func (o *PlayerPerformanceCurvePoint) SetGoldDeniedStd(v float64) {
 	o.GoldDeniedStd = v
 }
 
+// GetGoldItemCharityKettleAvg returns the GoldItemCharityKettleAvg field value
+func (o *PlayerPerformanceCurvePoint) GetGoldItemCharityKettleAvg() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.GoldItemCharityKettleAvg
+}
+
+// GetGoldItemCharityKettleAvgOk returns a tuple with the GoldItemCharityKettleAvg field value
+// and a boolean to check if the value has been set.
+func (o *PlayerPerformanceCurvePoint) GetGoldItemCharityKettleAvgOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.GoldItemCharityKettleAvg, true
+}
+
+// SetGoldItemCharityKettleAvg sets field value
+func (o *PlayerPerformanceCurvePoint) SetGoldItemCharityKettleAvg(v float64) {
+	o.GoldItemCharityKettleAvg = v
+}
+
+// GetGoldItemCharityKettleStd returns the GoldItemCharityKettleStd field value
+func (o *PlayerPerformanceCurvePoint) GetGoldItemCharityKettleStd() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.GoldItemCharityKettleStd
+}
+
+// GetGoldItemCharityKettleStdOk returns a tuple with the GoldItemCharityKettleStd field value
+// and a boolean to check if the value has been set.
+func (o *PlayerPerformanceCurvePoint) GetGoldItemCharityKettleStdOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.GoldItemCharityKettleStd, true
+}
+
+// SetGoldItemCharityKettleStd sets field value
+func (o *PlayerPerformanceCurvePoint) SetGoldItemCharityKettleStd(v float64) {
+	o.GoldItemCharityKettleStd = v
+}
+
 // GetGoldItemCultistSacrificeAvg returns the GoldItemCultistSacrificeAvg field value
 func (o *PlayerPerformanceCurvePoint) GetGoldItemCultistSacrificeAvg() float64 {
 	if o == nil {
@@ -1111,6 +1183,150 @@ func (o *PlayerPerformanceCurvePoint) GetGoldItemGooseEggStdOk() (*float64, bool
 // SetGoldItemGooseEggStd sets field value
 func (o *PlayerPerformanceCurvePoint) SetGoldItemGooseEggStd(v float64) {
 	o.GoldItemGooseEggStd = v
+}
+
+// GetGoldItemNaughtyListAvg returns the GoldItemNaughtyListAvg field value
+func (o *PlayerPerformanceCurvePoint) GetGoldItemNaughtyListAvg() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.GoldItemNaughtyListAvg
+}
+
+// GetGoldItemNaughtyListAvgOk returns a tuple with the GoldItemNaughtyListAvg field value
+// and a boolean to check if the value has been set.
+func (o *PlayerPerformanceCurvePoint) GetGoldItemNaughtyListAvgOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.GoldItemNaughtyListAvg, true
+}
+
+// SetGoldItemNaughtyListAvg sets field value
+func (o *PlayerPerformanceCurvePoint) SetGoldItemNaughtyListAvg(v float64) {
+	o.GoldItemNaughtyListAvg = v
+}
+
+// GetGoldItemNaughtyListStd returns the GoldItemNaughtyListStd field value
+func (o *PlayerPerformanceCurvePoint) GetGoldItemNaughtyListStd() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.GoldItemNaughtyListStd
+}
+
+// GetGoldItemNaughtyListStdOk returns a tuple with the GoldItemNaughtyListStd field value
+// and a boolean to check if the value has been set.
+func (o *PlayerPerformanceCurvePoint) GetGoldItemNaughtyListStdOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.GoldItemNaughtyListStd, true
+}
+
+// SetGoldItemNaughtyListStd sets field value
+func (o *PlayerPerformanceCurvePoint) SetGoldItemNaughtyListStd(v float64) {
+	o.GoldItemNaughtyListStd = v
+}
+
+// GetGoldItemScroogesLedgerAvg returns the GoldItemScroogesLedgerAvg field value
+func (o *PlayerPerformanceCurvePoint) GetGoldItemScroogesLedgerAvg() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.GoldItemScroogesLedgerAvg
+}
+
+// GetGoldItemScroogesLedgerAvgOk returns a tuple with the GoldItemScroogesLedgerAvg field value
+// and a boolean to check if the value has been set.
+func (o *PlayerPerformanceCurvePoint) GetGoldItemScroogesLedgerAvgOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.GoldItemScroogesLedgerAvg, true
+}
+
+// SetGoldItemScroogesLedgerAvg sets field value
+func (o *PlayerPerformanceCurvePoint) SetGoldItemScroogesLedgerAvg(v float64) {
+	o.GoldItemScroogesLedgerAvg = v
+}
+
+// GetGoldItemScroogesLedgerStd returns the GoldItemScroogesLedgerStd field value
+func (o *PlayerPerformanceCurvePoint) GetGoldItemScroogesLedgerStd() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.GoldItemScroogesLedgerStd
+}
+
+// GetGoldItemScroogesLedgerStdOk returns a tuple with the GoldItemScroogesLedgerStd field value
+// and a boolean to check if the value has been set.
+func (o *PlayerPerformanceCurvePoint) GetGoldItemScroogesLedgerStdOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.GoldItemScroogesLedgerStd, true
+}
+
+// SetGoldItemScroogesLedgerStd sets field value
+func (o *PlayerPerformanceCurvePoint) SetGoldItemScroogesLedgerStd(v float64) {
+	o.GoldItemScroogesLedgerStd = v
+}
+
+// GetGoldItemSixGeeseALayingAvg returns the GoldItemSixGeeseALayingAvg field value
+func (o *PlayerPerformanceCurvePoint) GetGoldItemSixGeeseALayingAvg() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.GoldItemSixGeeseALayingAvg
+}
+
+// GetGoldItemSixGeeseALayingAvgOk returns a tuple with the GoldItemSixGeeseALayingAvg field value
+// and a boolean to check if the value has been set.
+func (o *PlayerPerformanceCurvePoint) GetGoldItemSixGeeseALayingAvgOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.GoldItemSixGeeseALayingAvg, true
+}
+
+// SetGoldItemSixGeeseALayingAvg sets field value
+func (o *PlayerPerformanceCurvePoint) SetGoldItemSixGeeseALayingAvg(v float64) {
+	o.GoldItemSixGeeseALayingAvg = v
+}
+
+// GetGoldItemSixGeeseALayingStd returns the GoldItemSixGeeseALayingStd field value
+func (o *PlayerPerformanceCurvePoint) GetGoldItemSixGeeseALayingStd() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.GoldItemSixGeeseALayingStd
+}
+
+// GetGoldItemSixGeeseALayingStdOk returns a tuple with the GoldItemSixGeeseALayingStd field value
+// and a boolean to check if the value has been set.
+func (o *PlayerPerformanceCurvePoint) GetGoldItemSixGeeseALayingStdOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.GoldItemSixGeeseALayingStd, true
+}
+
+// SetGoldItemSixGeeseALayingStd sets field value
+func (o *PlayerPerformanceCurvePoint) SetGoldItemSixGeeseALayingStd(v float64) {
+	o.GoldItemSixGeeseALayingStd = v
 }
 
 // GetGoldItemTrophyCollectorAvg returns the GoldItemTrophyCollectorAvg field value
@@ -2080,10 +2296,18 @@ func (o PlayerPerformanceCurvePoint) ToMap() (map[string]interface{}, error) {
 	toSerialize["gold_death_loss_std"] = o.GoldDeathLossStd
 	toSerialize["gold_denied_avg"] = o.GoldDeniedAvg
 	toSerialize["gold_denied_std"] = o.GoldDeniedStd
+	toSerialize["gold_item_charity_kettle_avg"] = o.GoldItemCharityKettleAvg
+	toSerialize["gold_item_charity_kettle_std"] = o.GoldItemCharityKettleStd
 	toSerialize["gold_item_cultist_sacrifice_avg"] = o.GoldItemCultistSacrificeAvg
 	toSerialize["gold_item_cultist_sacrifice_std"] = o.GoldItemCultistSacrificeStd
 	toSerialize["gold_item_goose_egg_avg"] = o.GoldItemGooseEggAvg
 	toSerialize["gold_item_goose_egg_std"] = o.GoldItemGooseEggStd
+	toSerialize["gold_item_naughty_list_avg"] = o.GoldItemNaughtyListAvg
+	toSerialize["gold_item_naughty_list_std"] = o.GoldItemNaughtyListStd
+	toSerialize["gold_item_scrooges_ledger_avg"] = o.GoldItemScroogesLedgerAvg
+	toSerialize["gold_item_scrooges_ledger_std"] = o.GoldItemScroogesLedgerStd
+	toSerialize["gold_item_six_geese_a_laying_avg"] = o.GoldItemSixGeeseALayingAvg
+	toSerialize["gold_item_six_geese_a_laying_std"] = o.GoldItemSixGeeseALayingStd
 	toSerialize["gold_item_trophy_collector_avg"] = o.GoldItemTrophyCollectorAvg
 	toSerialize["gold_item_trophy_collector_std"] = o.GoldItemTrophyCollectorStd
 	toSerialize["gold_lane_creep_avg"] = o.GoldLaneCreepAvg
@@ -2163,10 +2387,18 @@ func (o *PlayerPerformanceCurvePoint) UnmarshalJSON(data []byte) (err error) {
 		"gold_death_loss_std",
 		"gold_denied_avg",
 		"gold_denied_std",
+		"gold_item_charity_kettle_avg",
+		"gold_item_charity_kettle_std",
 		"gold_item_cultist_sacrifice_avg",
 		"gold_item_cultist_sacrifice_std",
 		"gold_item_goose_egg_avg",
 		"gold_item_goose_egg_std",
+		"gold_item_naughty_list_avg",
+		"gold_item_naughty_list_std",
+		"gold_item_scrooges_ledger_avg",
+		"gold_item_scrooges_ledger_std",
+		"gold_item_six_geese_a_laying_avg",
+		"gold_item_six_geese_a_laying_std",
 		"gold_item_trophy_collector_avg",
 		"gold_item_trophy_collector_std",
 		"gold_lane_creep_avg",

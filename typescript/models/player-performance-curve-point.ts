@@ -140,6 +140,14 @@ export interface PlayerPerformanceCurvePoint {
      */
     'gold_denied_std': number;
     /**
+     * Average souls earned from the Charity Kettle item at this time point
+     */
+    'gold_item_charity_kettle_avg': number;
+    /**
+     * Standard deviation of `gold_item_charity_kettle_avg` at this time point
+     */
+    'gold_item_charity_kettle_std': number;
+    /**
      * Average souls earned from the Cultist Sacrifice item at this time point
      */
     'gold_item_cultist_sacrifice_avg': number;
@@ -155,6 +163,30 @@ export interface PlayerPerformanceCurvePoint {
      * Standard deviation of `gold_item_goose_egg_avg` at this time point
      */
     'gold_item_goose_egg_std': number;
+    /**
+     * Average souls earned from the Naughty List item at this time point
+     */
+    'gold_item_naughty_list_avg': number;
+    /**
+     * Standard deviation of `gold_item_naughty_list_avg` at this time point
+     */
+    'gold_item_naughty_list_std': number;
+    /**
+     * Average souls earned from the Scrooge\'s Ledger item at this time point
+     */
+    'gold_item_scrooges_ledger_avg': number;
+    /**
+     * Standard deviation of `gold_item_scrooges_ledger_avg` at this time point
+     */
+    'gold_item_scrooges_ledger_std': number;
+    /**
+     * Average souls earned from the Six Geese A Laying item at this time point
+     */
+    'gold_item_six_geese_a_laying_avg': number;
+    /**
+     * Standard deviation of `gold_item_six_geese_a_laying_avg` at this time point
+     */
+    'gold_item_six_geese_a_laying_std': number;
     /**
      * Average souls earned from the Trophy Collector item at this time point
      */

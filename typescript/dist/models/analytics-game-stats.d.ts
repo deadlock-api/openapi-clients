@@ -46,6 +46,10 @@ export interface AnalyticsGameStats {
     'avg_gold_death_loss': number;
     'avg_gold_denied': number;
     /**
+     * Average souls per player per match from the Charity Kettle item
+     */
+    'avg_gold_item_charity_kettle': number;
+    /**
      * Average souls per player per match from the Cultist Sacrifice item
      */
     'avg_gold_item_cultist_sacrifice': number;
@@ -53,6 +57,18 @@ export interface AnalyticsGameStats {
      * Average souls per player per match from the Golden Goose Egg item
      */
     'avg_gold_item_goose_egg': number;
+    /**
+     * Average souls per player per match from the Naughty List item
+     */
+    'avg_gold_item_naughty_list': number;
+    /**
+     * Average souls per player per match from the Scrooge\'s Ledger item
+     */
+    'avg_gold_item_scrooges_ledger': number;
+    /**
+     * Average souls per player per match from the Six Geese A Laying item
+     */
+    'avg_gold_item_six_geese_a_laying': number;
     /**
      * Average souls per player per match from the Trophy Collector item
      */

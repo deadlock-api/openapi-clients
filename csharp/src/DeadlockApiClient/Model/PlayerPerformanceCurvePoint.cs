@@ -63,10 +63,18 @@ namespace DeadlockApiClient.Model
         /// <param name="goldDeathLossStd">Standard deviation of &#x60;gold_death_loss_avg&#x60; at this time point</param>
         /// <param name="goldDeniedAvg">Average souls denied to enemies at this time point</param>
         /// <param name="goldDeniedStd">Standard deviation of &#x60;gold_denied_avg&#x60; at this time point</param>
+        /// <param name="goldItemCharityKettleAvg">Average souls earned from the Charity Kettle item at this time point</param>
+        /// <param name="goldItemCharityKettleStd">Standard deviation of &#x60;gold_item_charity_kettle_avg&#x60; at this time point</param>
         /// <param name="goldItemCultistSacrificeAvg">Average souls earned from the Cultist Sacrifice item at this time point</param>
         /// <param name="goldItemCultistSacrificeStd">Standard deviation of &#x60;gold_item_cultist_sacrifice_avg&#x60; at this time point</param>
         /// <param name="goldItemGooseEggAvg">Average souls earned from the Golden Goose Egg item at this time point</param>
         /// <param name="goldItemGooseEggStd">Standard deviation of &#x60;gold_item_goose_egg_avg&#x60; at this time point</param>
+        /// <param name="goldItemNaughtyListAvg">Average souls earned from the Naughty List item at this time point</param>
+        /// <param name="goldItemNaughtyListStd">Standard deviation of &#x60;gold_item_naughty_list_avg&#x60; at this time point</param>
+        /// <param name="goldItemScroogesLedgerAvg">Average souls earned from the Scrooge&#39;s Ledger item at this time point</param>
+        /// <param name="goldItemScroogesLedgerStd">Standard deviation of &#x60;gold_item_scrooges_ledger_avg&#x60; at this time point</param>
+        /// <param name="goldItemSixGeeseALayingAvg">Average souls earned from the Six Geese A Laying item at this time point</param>
+        /// <param name="goldItemSixGeeseALayingStd">Standard deviation of &#x60;gold_item_six_geese_a_laying_avg&#x60; at this time point</param>
         /// <param name="goldItemTrophyCollectorAvg">Average souls earned from the Trophy Collector item at this time point</param>
         /// <param name="goldItemTrophyCollectorStd">Standard deviation of &#x60;gold_item_trophy_collector_avg&#x60; at this time point</param>
         /// <param name="goldLaneCreepAvg">Average souls earned from lane creeps at this time point</param>
@@ -106,7 +114,7 @@ namespace DeadlockApiClient.Model
         /// <param name="permanentBuffsAvg">Average permanent buff (power-up) pickups collected up to this time point. Only matches since build 6712 (2026-09-29) record pickup times, so only players with at least one timed permanent pickup count; &#x60;null&#x60; when there are none.</param>
         /// <param name="permanentBuffsStd">Standard deviation of &#x60;permanent_buffs_avg&#x60; at this time point; &#x60;null&#x60; when there are no players with timed permanent pickups.</param>
         [JsonConstructor]
-        public PlayerPerformanceCurvePoint(double assistsAvg, double assistsStd, double bossDamageAvg, double bossDamageStd, double bossKillsAvg, double bossKillsStd, double creepDamageAvg, double creepDamageStd, double creepKillsAvg, double creepKillsStd, double deathsAvg, double deathsStd, double deniesAvg, double deniesStd, long gameTime, double gameTimeAvg, double goldAbilityAssassinateAvg, double goldAbilityAssassinateStd, double goldAssistsAvg, double goldAssistsStd, double goldBossAvg, double goldBossOrbAvg, double goldBossOrbStd, double goldBossStd, double goldBreakableAvg, double goldBreakableStd, double goldDeathLossAvg, double goldDeathLossStd, double goldDeniedAvg, double goldDeniedStd, double goldItemCultistSacrificeAvg, double goldItemCultistSacrificeStd, double goldItemGooseEggAvg, double goldItemGooseEggStd, double goldItemTrophyCollectorAvg, double goldItemTrophyCollectorStd, double goldLaneCreepAvg, double goldLaneCreepOrbsAvg, double goldLaneCreepOrbsStd, double goldLaneCreepStd, double goldNeutralCreepAvg, double goldNeutralCreepOrbsAvg, double goldNeutralCreepOrbsStd, double goldNeutralCreepStd, double goldPlayerAvg, double goldPlayerOrbsAvg, double goldPlayerOrbsStd, double goldPlayerStd, double goldTeamBonusAvg, double goldTeamBonusStd, double goldTreasureAvg, double goldTreasureStd, double killsAvg, double killsStd, double netWorthAvg, double netWorthStd, double neutralDamageAvg, double neutralDamageStd, double neutralKillsAvg, double neutralKillsStd, double playerBarrieringAvg, double playerBarrieringStd, double playerDamageAvg, double playerDamageStd, double playerHealingAvg, double playerHealingStd, long samples, double selfDamageAvg, double selfDamageStd, Option<long?> bucket = default, Option<double?> permanentBuffsAvg = default, Option<double?> permanentBuffsStd = default)
+        public PlayerPerformanceCurvePoint(double assistsAvg, double assistsStd, double bossDamageAvg, double bossDamageStd, double bossKillsAvg, double bossKillsStd, double creepDamageAvg, double creepDamageStd, double creepKillsAvg, double creepKillsStd, double deathsAvg, double deathsStd, double deniesAvg, double deniesStd, long gameTime, double gameTimeAvg, double goldAbilityAssassinateAvg, double goldAbilityAssassinateStd, double goldAssistsAvg, double goldAssistsStd, double goldBossAvg, double goldBossOrbAvg, double goldBossOrbStd, double goldBossStd, double goldBreakableAvg, double goldBreakableStd, double goldDeathLossAvg, double goldDeathLossStd, double goldDeniedAvg, double goldDeniedStd, double goldItemCharityKettleAvg, double goldItemCharityKettleStd, double goldItemCultistSacrificeAvg, double goldItemCultistSacrificeStd, double goldItemGooseEggAvg, double goldItemGooseEggStd, double goldItemNaughtyListAvg, double goldItemNaughtyListStd, double goldItemScroogesLedgerAvg, double goldItemScroogesLedgerStd, double goldItemSixGeeseALayingAvg, double goldItemSixGeeseALayingStd, double goldItemTrophyCollectorAvg, double goldItemTrophyCollectorStd, double goldLaneCreepAvg, double goldLaneCreepOrbsAvg, double goldLaneCreepOrbsStd, double goldLaneCreepStd, double goldNeutralCreepAvg, double goldNeutralCreepOrbsAvg, double goldNeutralCreepOrbsStd, double goldNeutralCreepStd, double goldPlayerAvg, double goldPlayerOrbsAvg, double goldPlayerOrbsStd, double goldPlayerStd, double goldTeamBonusAvg, double goldTeamBonusStd, double goldTreasureAvg, double goldTreasureStd, double killsAvg, double killsStd, double netWorthAvg, double netWorthStd, double neutralDamageAvg, double neutralDamageStd, double neutralKillsAvg, double neutralKillsStd, double playerBarrieringAvg, double playerBarrieringStd, double playerDamageAvg, double playerDamageStd, double playerHealingAvg, double playerHealingStd, long samples, double selfDamageAvg, double selfDamageStd, Option<long?> bucket = default, Option<double?> permanentBuffsAvg = default, Option<double?> permanentBuffsStd = default)
         {
             AssistsAvg = assistsAvg;
             AssistsStd = assistsStd;
@@ -138,10 +146,18 @@ namespace DeadlockApiClient.Model
             GoldDeathLossStd = goldDeathLossStd;
             GoldDeniedAvg = goldDeniedAvg;
             GoldDeniedStd = goldDeniedStd;
+            GoldItemCharityKettleAvg = goldItemCharityKettleAvg;
+            GoldItemCharityKettleStd = goldItemCharityKettleStd;
             GoldItemCultistSacrificeAvg = goldItemCultistSacrificeAvg;
             GoldItemCultistSacrificeStd = goldItemCultistSacrificeStd;
             GoldItemGooseEggAvg = goldItemGooseEggAvg;
             GoldItemGooseEggStd = goldItemGooseEggStd;
+            GoldItemNaughtyListAvg = goldItemNaughtyListAvg;
+            GoldItemNaughtyListStd = goldItemNaughtyListStd;
+            GoldItemScroogesLedgerAvg = goldItemScroogesLedgerAvg;
+            GoldItemScroogesLedgerStd = goldItemScroogesLedgerStd;
+            GoldItemSixGeeseALayingAvg = goldItemSixGeeseALayingAvg;
+            GoldItemSixGeeseALayingStd = goldItemSixGeeseALayingStd;
             GoldItemTrophyCollectorAvg = goldItemTrophyCollectorAvg;
             GoldItemTrophyCollectorStd = goldItemTrophyCollectorStd;
             GoldLaneCreepAvg = goldLaneCreepAvg;
@@ -396,6 +412,20 @@ namespace DeadlockApiClient.Model
         public double GoldDeniedStd { get; set; }
 
         /// <summary>
+        /// Average souls earned from the Charity Kettle item at this time point
+        /// </summary>
+        /// <value>Average souls earned from the Charity Kettle item at this time point</value>
+        [JsonPropertyName("gold_item_charity_kettle_avg")]
+        public double GoldItemCharityKettleAvg { get; set; }
+
+        /// <summary>
+        /// Standard deviation of &#x60;gold_item_charity_kettle_avg&#x60; at this time point
+        /// </summary>
+        /// <value>Standard deviation of &#x60;gold_item_charity_kettle_avg&#x60; at this time point</value>
+        [JsonPropertyName("gold_item_charity_kettle_std")]
+        public double GoldItemCharityKettleStd { get; set; }
+
+        /// <summary>
         /// Average souls earned from the Cultist Sacrifice item at this time point
         /// </summary>
         /// <value>Average souls earned from the Cultist Sacrifice item at this time point</value>
@@ -422,6 +452,48 @@ namespace DeadlockApiClient.Model
         /// <value>Standard deviation of &#x60;gold_item_goose_egg_avg&#x60; at this time point</value>
         [JsonPropertyName("gold_item_goose_egg_std")]
         public double GoldItemGooseEggStd { get; set; }
+
+        /// <summary>
+        /// Average souls earned from the Naughty List item at this time point
+        /// </summary>
+        /// <value>Average souls earned from the Naughty List item at this time point</value>
+        [JsonPropertyName("gold_item_naughty_list_avg")]
+        public double GoldItemNaughtyListAvg { get; set; }
+
+        /// <summary>
+        /// Standard deviation of &#x60;gold_item_naughty_list_avg&#x60; at this time point
+        /// </summary>
+        /// <value>Standard deviation of &#x60;gold_item_naughty_list_avg&#x60; at this time point</value>
+        [JsonPropertyName("gold_item_naughty_list_std")]
+        public double GoldItemNaughtyListStd { get; set; }
+
+        /// <summary>
+        /// Average souls earned from the Scrooge&#39;s Ledger item at this time point
+        /// </summary>
+        /// <value>Average souls earned from the Scrooge&#39;s Ledger item at this time point</value>
+        [JsonPropertyName("gold_item_scrooges_ledger_avg")]
+        public double GoldItemScroogesLedgerAvg { get; set; }
+
+        /// <summary>
+        /// Standard deviation of &#x60;gold_item_scrooges_ledger_avg&#x60; at this time point
+        /// </summary>
+        /// <value>Standard deviation of &#x60;gold_item_scrooges_ledger_avg&#x60; at this time point</value>
+        [JsonPropertyName("gold_item_scrooges_ledger_std")]
+        public double GoldItemScroogesLedgerStd { get; set; }
+
+        /// <summary>
+        /// Average souls earned from the Six Geese A Laying item at this time point
+        /// </summary>
+        /// <value>Average souls earned from the Six Geese A Laying item at this time point</value>
+        [JsonPropertyName("gold_item_six_geese_a_laying_avg")]
+        public double GoldItemSixGeeseALayingAvg { get; set; }
+
+        /// <summary>
+        /// Standard deviation of &#x60;gold_item_six_geese_a_laying_avg&#x60; at this time point
+        /// </summary>
+        /// <value>Standard deviation of &#x60;gold_item_six_geese_a_laying_avg&#x60; at this time point</value>
+        [JsonPropertyName("gold_item_six_geese_a_laying_std")]
+        public double GoldItemSixGeeseALayingStd { get; set; }
 
         /// <summary>
         /// Average souls earned from the Trophy Collector item at this time point
@@ -748,10 +820,18 @@ namespace DeadlockApiClient.Model
             sb.Append("  GoldDeathLossStd: ").Append(GoldDeathLossStd).Append("\n");
             sb.Append("  GoldDeniedAvg: ").Append(GoldDeniedAvg).Append("\n");
             sb.Append("  GoldDeniedStd: ").Append(GoldDeniedStd).Append("\n");
+            sb.Append("  GoldItemCharityKettleAvg: ").Append(GoldItemCharityKettleAvg).Append("\n");
+            sb.Append("  GoldItemCharityKettleStd: ").Append(GoldItemCharityKettleStd).Append("\n");
             sb.Append("  GoldItemCultistSacrificeAvg: ").Append(GoldItemCultistSacrificeAvg).Append("\n");
             sb.Append("  GoldItemCultistSacrificeStd: ").Append(GoldItemCultistSacrificeStd).Append("\n");
             sb.Append("  GoldItemGooseEggAvg: ").Append(GoldItemGooseEggAvg).Append("\n");
             sb.Append("  GoldItemGooseEggStd: ").Append(GoldItemGooseEggStd).Append("\n");
+            sb.Append("  GoldItemNaughtyListAvg: ").Append(GoldItemNaughtyListAvg).Append("\n");
+            sb.Append("  GoldItemNaughtyListStd: ").Append(GoldItemNaughtyListStd).Append("\n");
+            sb.Append("  GoldItemScroogesLedgerAvg: ").Append(GoldItemScroogesLedgerAvg).Append("\n");
+            sb.Append("  GoldItemScroogesLedgerStd: ").Append(GoldItemScroogesLedgerStd).Append("\n");
+            sb.Append("  GoldItemSixGeeseALayingAvg: ").Append(GoldItemSixGeeseALayingAvg).Append("\n");
+            sb.Append("  GoldItemSixGeeseALayingStd: ").Append(GoldItemSixGeeseALayingStd).Append("\n");
             sb.Append("  GoldItemTrophyCollectorAvg: ").Append(GoldItemTrophyCollectorAvg).Append("\n");
             sb.Append("  GoldItemTrophyCollectorStd: ").Append(GoldItemTrophyCollectorStd).Append("\n");
             sb.Append("  GoldLaneCreepAvg: ").Append(GoldLaneCreepAvg).Append("\n");
@@ -897,10 +977,18 @@ namespace DeadlockApiClient.Model
             Option<double?> goldDeathLossStd = default;
             Option<double?> goldDeniedAvg = default;
             Option<double?> goldDeniedStd = default;
+            Option<double?> goldItemCharityKettleAvg = default;
+            Option<double?> goldItemCharityKettleStd = default;
             Option<double?> goldItemCultistSacrificeAvg = default;
             Option<double?> goldItemCultistSacrificeStd = default;
             Option<double?> goldItemGooseEggAvg = default;
             Option<double?> goldItemGooseEggStd = default;
+            Option<double?> goldItemNaughtyListAvg = default;
+            Option<double?> goldItemNaughtyListStd = default;
+            Option<double?> goldItemScroogesLedgerAvg = default;
+            Option<double?> goldItemScroogesLedgerStd = default;
+            Option<double?> goldItemSixGeeseALayingAvg = default;
+            Option<double?> goldItemSixGeeseALayingStd = default;
             Option<double?> goldItemTrophyCollectorAvg = default;
             Option<double?> goldItemTrophyCollectorStd = default;
             Option<double?> goldLaneCreepAvg = default;
@@ -1045,6 +1133,12 @@ namespace DeadlockApiClient.Model
                         case "gold_denied_std":
                             goldDeniedStd = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
+                        case "gold_item_charity_kettle_avg":
+                            goldItemCharityKettleAvg = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "gold_item_charity_kettle_std":
+                            goldItemCharityKettleStd = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
                         case "gold_item_cultist_sacrifice_avg":
                             goldItemCultistSacrificeAvg = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
@@ -1056,6 +1150,24 @@ namespace DeadlockApiClient.Model
                             break;
                         case "gold_item_goose_egg_std":
                             goldItemGooseEggStd = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "gold_item_naughty_list_avg":
+                            goldItemNaughtyListAvg = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "gold_item_naughty_list_std":
+                            goldItemNaughtyListStd = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "gold_item_scrooges_ledger_avg":
+                            goldItemScroogesLedgerAvg = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "gold_item_scrooges_ledger_std":
+                            goldItemScroogesLedgerStd = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "gold_item_six_geese_a_laying_avg":
+                            goldItemSixGeeseALayingAvg = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "gold_item_six_geese_a_laying_std":
+                            goldItemSixGeeseALayingStd = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
                         case "gold_item_trophy_collector_avg":
                             goldItemTrophyCollectorAvg = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
@@ -1267,6 +1379,12 @@ namespace DeadlockApiClient.Model
             if (!goldDeniedStd.IsSet)
                 throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_denied_std.");
 
+            if (!goldItemCharityKettleAvg.IsSet)
+                throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_charity_kettle_avg.");
+
+            if (!goldItemCharityKettleStd.IsSet)
+                throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_charity_kettle_std.");
+
             if (!goldItemCultistSacrificeAvg.IsSet)
                 throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_cultist_sacrifice_avg.");
 
@@ -1278,6 +1396,24 @@ namespace DeadlockApiClient.Model
 
             if (!goldItemGooseEggStd.IsSet)
                 throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_goose_egg_std.");
+
+            if (!goldItemNaughtyListAvg.IsSet)
+                throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_naughty_list_avg.");
+
+            if (!goldItemNaughtyListStd.IsSet)
+                throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_naughty_list_std.");
+
+            if (!goldItemScroogesLedgerAvg.IsSet)
+                throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_scrooges_ledger_avg.");
+
+            if (!goldItemScroogesLedgerStd.IsSet)
+                throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_scrooges_ledger_std.");
+
+            if (!goldItemSixGeeseALayingAvg.IsSet)
+                throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_six_geese_a_laying_avg.");
+
+            if (!goldItemSixGeeseALayingStd.IsSet)
+                throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_six_geese_a_laying_std.");
 
             if (!goldItemTrophyCollectorAvg.IsSet)
                 throw new JsonException("Property is required for class PlayerPerformanceCurvePoint: gold_item_trophy_collector_avg.");
@@ -1474,6 +1610,12 @@ namespace DeadlockApiClient.Model
             if (goldDeniedStd.IsSet && goldDeniedStd.Value == null)
                 throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_denied_std.");
 
+            if (goldItemCharityKettleAvg.IsSet && goldItemCharityKettleAvg.Value == null)
+                throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_charity_kettle_avg.");
+
+            if (goldItemCharityKettleStd.IsSet && goldItemCharityKettleStd.Value == null)
+                throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_charity_kettle_std.");
+
             if (goldItemCultistSacrificeAvg.IsSet && goldItemCultistSacrificeAvg.Value == null)
                 throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_cultist_sacrifice_avg.");
 
@@ -1485,6 +1627,24 @@ namespace DeadlockApiClient.Model
 
             if (goldItemGooseEggStd.IsSet && goldItemGooseEggStd.Value == null)
                 throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_goose_egg_std.");
+
+            if (goldItemNaughtyListAvg.IsSet && goldItemNaughtyListAvg.Value == null)
+                throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_naughty_list_avg.");
+
+            if (goldItemNaughtyListStd.IsSet && goldItemNaughtyListStd.Value == null)
+                throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_naughty_list_std.");
+
+            if (goldItemScroogesLedgerAvg.IsSet && goldItemScroogesLedgerAvg.Value == null)
+                throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_scrooges_ledger_avg.");
+
+            if (goldItemScroogesLedgerStd.IsSet && goldItemScroogesLedgerStd.Value == null)
+                throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_scrooges_ledger_std.");
+
+            if (goldItemSixGeeseALayingAvg.IsSet && goldItemSixGeeseALayingAvg.Value == null)
+                throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_six_geese_a_laying_avg.");
+
+            if (goldItemSixGeeseALayingStd.IsSet && goldItemSixGeeseALayingStd.Value == null)
+                throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_six_geese_a_laying_std.");
 
             if (goldItemTrophyCollectorAvg.IsSet && goldItemTrophyCollectorAvg.Value == null)
                 throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: gold_item_trophy_collector_avg.");
@@ -1591,7 +1751,7 @@ namespace DeadlockApiClient.Model
             if (selfDamageStd.IsSet && selfDamageStd.Value == null)
                 throw new JsonException("Property is not nullable for class PlayerPerformanceCurvePoint: self_damage_std.");
 
-            return new PlayerPerformanceCurvePoint(assistsAvg.Value!.Value!, assistsStd.Value!.Value!, bossDamageAvg.Value!.Value!, bossDamageStd.Value!.Value!, bossKillsAvg.Value!.Value!, bossKillsStd.Value!.Value!, creepDamageAvg.Value!.Value!, creepDamageStd.Value!.Value!, creepKillsAvg.Value!.Value!, creepKillsStd.Value!.Value!, deathsAvg.Value!.Value!, deathsStd.Value!.Value!, deniesAvg.Value!.Value!, deniesStd.Value!.Value!, gameTime.Value!.Value!, gameTimeAvg.Value!.Value!, goldAbilityAssassinateAvg.Value!.Value!, goldAbilityAssassinateStd.Value!.Value!, goldAssistsAvg.Value!.Value!, goldAssistsStd.Value!.Value!, goldBossAvg.Value!.Value!, goldBossOrbAvg.Value!.Value!, goldBossOrbStd.Value!.Value!, goldBossStd.Value!.Value!, goldBreakableAvg.Value!.Value!, goldBreakableStd.Value!.Value!, goldDeathLossAvg.Value!.Value!, goldDeathLossStd.Value!.Value!, goldDeniedAvg.Value!.Value!, goldDeniedStd.Value!.Value!, goldItemCultistSacrificeAvg.Value!.Value!, goldItemCultistSacrificeStd.Value!.Value!, goldItemGooseEggAvg.Value!.Value!, goldItemGooseEggStd.Value!.Value!, goldItemTrophyCollectorAvg.Value!.Value!, goldItemTrophyCollectorStd.Value!.Value!, goldLaneCreepAvg.Value!.Value!, goldLaneCreepOrbsAvg.Value!.Value!, goldLaneCreepOrbsStd.Value!.Value!, goldLaneCreepStd.Value!.Value!, goldNeutralCreepAvg.Value!.Value!, goldNeutralCreepOrbsAvg.Value!.Value!, goldNeutralCreepOrbsStd.Value!.Value!, goldNeutralCreepStd.Value!.Value!, goldPlayerAvg.Value!.Value!, goldPlayerOrbsAvg.Value!.Value!, goldPlayerOrbsStd.Value!.Value!, goldPlayerStd.Value!.Value!, goldTeamBonusAvg.Value!.Value!, goldTeamBonusStd.Value!.Value!, goldTreasureAvg.Value!.Value!, goldTreasureStd.Value!.Value!, killsAvg.Value!.Value!, killsStd.Value!.Value!, netWorthAvg.Value!.Value!, netWorthStd.Value!.Value!, neutralDamageAvg.Value!.Value!, neutralDamageStd.Value!.Value!, neutralKillsAvg.Value!.Value!, neutralKillsStd.Value!.Value!, playerBarrieringAvg.Value!.Value!, playerBarrieringStd.Value!.Value!, playerDamageAvg.Value!.Value!, playerDamageStd.Value!.Value!, playerHealingAvg.Value!.Value!, playerHealingStd.Value!.Value!, samples.Value!.Value!, selfDamageAvg.Value!.Value!, selfDamageStd.Value!.Value!, bucket, permanentBuffsAvg, permanentBuffsStd);
+            return new PlayerPerformanceCurvePoint(assistsAvg.Value!.Value!, assistsStd.Value!.Value!, bossDamageAvg.Value!.Value!, bossDamageStd.Value!.Value!, bossKillsAvg.Value!.Value!, bossKillsStd.Value!.Value!, creepDamageAvg.Value!.Value!, creepDamageStd.Value!.Value!, creepKillsAvg.Value!.Value!, creepKillsStd.Value!.Value!, deathsAvg.Value!.Value!, deathsStd.Value!.Value!, deniesAvg.Value!.Value!, deniesStd.Value!.Value!, gameTime.Value!.Value!, gameTimeAvg.Value!.Value!, goldAbilityAssassinateAvg.Value!.Value!, goldAbilityAssassinateStd.Value!.Value!, goldAssistsAvg.Value!.Value!, goldAssistsStd.Value!.Value!, goldBossAvg.Value!.Value!, goldBossOrbAvg.Value!.Value!, goldBossOrbStd.Value!.Value!, goldBossStd.Value!.Value!, goldBreakableAvg.Value!.Value!, goldBreakableStd.Value!.Value!, goldDeathLossAvg.Value!.Value!, goldDeathLossStd.Value!.Value!, goldDeniedAvg.Value!.Value!, goldDeniedStd.Value!.Value!, goldItemCharityKettleAvg.Value!.Value!, goldItemCharityKettleStd.Value!.Value!, goldItemCultistSacrificeAvg.Value!.Value!, goldItemCultistSacrificeStd.Value!.Value!, goldItemGooseEggAvg.Value!.Value!, goldItemGooseEggStd.Value!.Value!, goldItemNaughtyListAvg.Value!.Value!, goldItemNaughtyListStd.Value!.Value!, goldItemScroogesLedgerAvg.Value!.Value!, goldItemScroogesLedgerStd.Value!.Value!, goldItemSixGeeseALayingAvg.Value!.Value!, goldItemSixGeeseALayingStd.Value!.Value!, goldItemTrophyCollectorAvg.Value!.Value!, goldItemTrophyCollectorStd.Value!.Value!, goldLaneCreepAvg.Value!.Value!, goldLaneCreepOrbsAvg.Value!.Value!, goldLaneCreepOrbsStd.Value!.Value!, goldLaneCreepStd.Value!.Value!, goldNeutralCreepAvg.Value!.Value!, goldNeutralCreepOrbsAvg.Value!.Value!, goldNeutralCreepOrbsStd.Value!.Value!, goldNeutralCreepStd.Value!.Value!, goldPlayerAvg.Value!.Value!, goldPlayerOrbsAvg.Value!.Value!, goldPlayerOrbsStd.Value!.Value!, goldPlayerStd.Value!.Value!, goldTeamBonusAvg.Value!.Value!, goldTeamBonusStd.Value!.Value!, goldTreasureAvg.Value!.Value!, goldTreasureStd.Value!.Value!, killsAvg.Value!.Value!, killsStd.Value!.Value!, netWorthAvg.Value!.Value!, netWorthStd.Value!.Value!, neutralDamageAvg.Value!.Value!, neutralDamageStd.Value!.Value!, neutralKillsAvg.Value!.Value!, neutralKillsStd.Value!.Value!, playerBarrieringAvg.Value!.Value!, playerBarrieringStd.Value!.Value!, playerDamageAvg.Value!.Value!, playerDamageStd.Value!.Value!, playerHealingAvg.Value!.Value!, playerHealingStd.Value!.Value!, samples.Value!.Value!, selfDamageAvg.Value!.Value!, selfDamageStd.Value!.Value!, bucket, permanentBuffsAvg, permanentBuffsStd);
         }
 
         /// <summary>
@@ -1676,6 +1836,10 @@ namespace DeadlockApiClient.Model
 
             writer.WriteNumber("gold_denied_std", playerPerformanceCurvePoint.GoldDeniedStd);
 
+            writer.WriteNumber("gold_item_charity_kettle_avg", playerPerformanceCurvePoint.GoldItemCharityKettleAvg);
+
+            writer.WriteNumber("gold_item_charity_kettle_std", playerPerformanceCurvePoint.GoldItemCharityKettleStd);
+
             writer.WriteNumber("gold_item_cultist_sacrifice_avg", playerPerformanceCurvePoint.GoldItemCultistSacrificeAvg);
 
             writer.WriteNumber("gold_item_cultist_sacrifice_std", playerPerformanceCurvePoint.GoldItemCultistSacrificeStd);
@@ -1683,6 +1847,18 @@ namespace DeadlockApiClient.Model
             writer.WriteNumber("gold_item_goose_egg_avg", playerPerformanceCurvePoint.GoldItemGooseEggAvg);
 
             writer.WriteNumber("gold_item_goose_egg_std", playerPerformanceCurvePoint.GoldItemGooseEggStd);
+
+            writer.WriteNumber("gold_item_naughty_list_avg", playerPerformanceCurvePoint.GoldItemNaughtyListAvg);
+
+            writer.WriteNumber("gold_item_naughty_list_std", playerPerformanceCurvePoint.GoldItemNaughtyListStd);
+
+            writer.WriteNumber("gold_item_scrooges_ledger_avg", playerPerformanceCurvePoint.GoldItemScroogesLedgerAvg);
+
+            writer.WriteNumber("gold_item_scrooges_ledger_std", playerPerformanceCurvePoint.GoldItemScroogesLedgerStd);
+
+            writer.WriteNumber("gold_item_six_geese_a_laying_avg", playerPerformanceCurvePoint.GoldItemSixGeeseALayingAvg);
+
+            writer.WriteNumber("gold_item_six_geese_a_laying_std", playerPerformanceCurvePoint.GoldItemSixGeeseALayingStd);
 
             writer.WriteNumber("gold_item_trophy_collector_avg", playerPerformanceCurvePoint.GoldItemTrophyCollectorAvg);
 

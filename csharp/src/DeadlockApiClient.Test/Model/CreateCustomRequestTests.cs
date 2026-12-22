@@ -72,6 +72,15 @@ namespace DeadlockApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ChristmasBrokerDisabled'
+        /// </summary>
+        [Fact]
+        public void ChristmasBrokerDisabledTest()
+        {
+            // TODO unit test for the property 'ChristmasBrokerDisabled'
+        }
+
+        /// <summary>
         /// Test the property 'CorruptedItemShopSpawnMinutes'
         /// </summary>
         [Fact]

@@ -19,6 +19,7 @@ export declare const ActiveMatchMode: {
     readonly Tutorial: "Tutorial";
     readonly HeroLabs: "HeroLabs";
     readonly NewPlayerPlacement: "NewPlayerPlacement";
+    readonly DevMm1: "DevMM1";
 };
 export type ActiveMatchMode = typeof ActiveMatchMode[keyof typeof ActiveMatchMode];
 //# sourceMappingURL=active-match-mode.d.ts.map

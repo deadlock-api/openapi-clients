@@ -80,8 +80,12 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
         'avg_gold_breakable' => 'float',
         'avg_gold_death_loss' => 'float',
         'avg_gold_denied' => 'float',
+        'avg_gold_item_charity_kettle' => 'float',
         'avg_gold_item_cultist_sacrifice' => 'float',
         'avg_gold_item_goose_egg' => 'float',
+        'avg_gold_item_naughty_list' => 'float',
+        'avg_gold_item_scrooges_ledger' => 'float',
+        'avg_gold_item_six_geese_a_laying' => 'float',
         'avg_gold_item_trophy_collector' => 'float',
         'avg_gold_lane_creep' => 'float',
         'avg_gold_lane_creep_orbs' => 'float',
@@ -147,8 +151,12 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
         'avg_gold_breakable' => 'double',
         'avg_gold_death_loss' => 'double',
         'avg_gold_denied' => 'double',
+        'avg_gold_item_charity_kettle' => 'double',
         'avg_gold_item_cultist_sacrifice' => 'double',
         'avg_gold_item_goose_egg' => 'double',
+        'avg_gold_item_naughty_list' => 'double',
+        'avg_gold_item_scrooges_ledger' => 'double',
+        'avg_gold_item_six_geese_a_laying' => 'double',
         'avg_gold_item_trophy_collector' => 'double',
         'avg_gold_lane_creep' => 'double',
         'avg_gold_lane_creep_orbs' => 'double',
@@ -212,8 +220,12 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
         'avg_gold_breakable' => false,
         'avg_gold_death_loss' => false,
         'avg_gold_denied' => false,
+        'avg_gold_item_charity_kettle' => false,
         'avg_gold_item_cultist_sacrifice' => false,
         'avg_gold_item_goose_egg' => false,
+        'avg_gold_item_naughty_list' => false,
+        'avg_gold_item_scrooges_ledger' => false,
+        'avg_gold_item_six_geese_a_laying' => false,
         'avg_gold_item_trophy_collector' => false,
         'avg_gold_lane_creep' => false,
         'avg_gold_lane_creep_orbs' => false,
@@ -357,8 +369,12 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
         'avg_gold_breakable' => 'avg_gold_breakable',
         'avg_gold_death_loss' => 'avg_gold_death_loss',
         'avg_gold_denied' => 'avg_gold_denied',
+        'avg_gold_item_charity_kettle' => 'avg_gold_item_charity_kettle',
         'avg_gold_item_cultist_sacrifice' => 'avg_gold_item_cultist_sacrifice',
         'avg_gold_item_goose_egg' => 'avg_gold_item_goose_egg',
+        'avg_gold_item_naughty_list' => 'avg_gold_item_naughty_list',
+        'avg_gold_item_scrooges_ledger' => 'avg_gold_item_scrooges_ledger',
+        'avg_gold_item_six_geese_a_laying' => 'avg_gold_item_six_geese_a_laying',
         'avg_gold_item_trophy_collector' => 'avg_gold_item_trophy_collector',
         'avg_gold_lane_creep' => 'avg_gold_lane_creep',
         'avg_gold_lane_creep_orbs' => 'avg_gold_lane_creep_orbs',
@@ -422,8 +438,12 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
         'avg_gold_breakable' => 'setAvgGoldBreakable',
         'avg_gold_death_loss' => 'setAvgGoldDeathLoss',
         'avg_gold_denied' => 'setAvgGoldDenied',
+        'avg_gold_item_charity_kettle' => 'setAvgGoldItemCharityKettle',
         'avg_gold_item_cultist_sacrifice' => 'setAvgGoldItemCultistSacrifice',
         'avg_gold_item_goose_egg' => 'setAvgGoldItemGooseEgg',
+        'avg_gold_item_naughty_list' => 'setAvgGoldItemNaughtyList',
+        'avg_gold_item_scrooges_ledger' => 'setAvgGoldItemScroogesLedger',
+        'avg_gold_item_six_geese_a_laying' => 'setAvgGoldItemSixGeeseALaying',
         'avg_gold_item_trophy_collector' => 'setAvgGoldItemTrophyCollector',
         'avg_gold_lane_creep' => 'setAvgGoldLaneCreep',
         'avg_gold_lane_creep_orbs' => 'setAvgGoldLaneCreepOrbs',
@@ -487,8 +507,12 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
         'avg_gold_breakable' => 'getAvgGoldBreakable',
         'avg_gold_death_loss' => 'getAvgGoldDeathLoss',
         'avg_gold_denied' => 'getAvgGoldDenied',
+        'avg_gold_item_charity_kettle' => 'getAvgGoldItemCharityKettle',
         'avg_gold_item_cultist_sacrifice' => 'getAvgGoldItemCultistSacrifice',
         'avg_gold_item_goose_egg' => 'getAvgGoldItemGooseEgg',
+        'avg_gold_item_naughty_list' => 'getAvgGoldItemNaughtyList',
+        'avg_gold_item_scrooges_ledger' => 'getAvgGoldItemScroogesLedger',
+        'avg_gold_item_six_geese_a_laying' => 'getAvgGoldItemSixGeeseALaying',
         'avg_gold_item_trophy_collector' => 'getAvgGoldItemTrophyCollector',
         'avg_gold_lane_creep' => 'getAvgGoldLaneCreep',
         'avg_gold_lane_creep_orbs' => 'getAvgGoldLaneCreepOrbs',
@@ -603,8 +627,12 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('avg_gold_breakable', $data ?? [], null);
         $this->setIfExists('avg_gold_death_loss', $data ?? [], null);
         $this->setIfExists('avg_gold_denied', $data ?? [], null);
+        $this->setIfExists('avg_gold_item_charity_kettle', $data ?? [], null);
         $this->setIfExists('avg_gold_item_cultist_sacrifice', $data ?? [], null);
         $this->setIfExists('avg_gold_item_goose_egg', $data ?? [], null);
+        $this->setIfExists('avg_gold_item_naughty_list', $data ?? [], null);
+        $this->setIfExists('avg_gold_item_scrooges_ledger', $data ?? [], null);
+        $this->setIfExists('avg_gold_item_six_geese_a_laying', $data ?? [], null);
         $this->setIfExists('avg_gold_item_trophy_collector', $data ?? [], null);
         $this->setIfExists('avg_gold_lane_creep', $data ?? [], null);
         $this->setIfExists('avg_gold_lane_creep_orbs', $data ?? [], null);
@@ -732,11 +760,23 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
         if ($this->container['avg_gold_denied'] === null) {
             $invalidProperties[] = "'avg_gold_denied' can't be null";
         }
+        if ($this->container['avg_gold_item_charity_kettle'] === null) {
+            $invalidProperties[] = "'avg_gold_item_charity_kettle' can't be null";
+        }
         if ($this->container['avg_gold_item_cultist_sacrifice'] === null) {
             $invalidProperties[] = "'avg_gold_item_cultist_sacrifice' can't be null";
         }
         if ($this->container['avg_gold_item_goose_egg'] === null) {
             $invalidProperties[] = "'avg_gold_item_goose_egg' can't be null";
+        }
+        if ($this->container['avg_gold_item_naughty_list'] === null) {
+            $invalidProperties[] = "'avg_gold_item_naughty_list' can't be null";
+        }
+        if ($this->container['avg_gold_item_scrooges_ledger'] === null) {
+            $invalidProperties[] = "'avg_gold_item_scrooges_ledger' can't be null";
+        }
+        if ($this->container['avg_gold_item_six_geese_a_laying'] === null) {
+            $invalidProperties[] = "'avg_gold_item_six_geese_a_laying' can't be null";
         }
         if ($this->container['avg_gold_item_trophy_collector'] === null) {
             $invalidProperties[] = "'avg_gold_item_trophy_collector' can't be null";
@@ -1502,6 +1542,33 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets avg_gold_item_charity_kettle
+     *
+     * @return float
+     */
+    public function getAvgGoldItemCharityKettle()
+    {
+        return $this->container['avg_gold_item_charity_kettle'];
+    }
+
+    /**
+     * Sets avg_gold_item_charity_kettle
+     *
+     * @param float $avg_gold_item_charity_kettle Average souls per player per match from the Charity Kettle item
+     *
+     * @return self
+     */
+    public function setAvgGoldItemCharityKettle($avg_gold_item_charity_kettle)
+    {
+        if (is_null($avg_gold_item_charity_kettle)) {
+            throw new \InvalidArgumentException('non-nullable avg_gold_item_charity_kettle cannot be null');
+        }
+        $this->container['avg_gold_item_charity_kettle'] = $avg_gold_item_charity_kettle;
+
+        return $this;
+    }
+
+    /**
      * Gets avg_gold_item_cultist_sacrifice
      *
      * @return float
@@ -1551,6 +1618,87 @@ class AnalyticsGameStats implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable avg_gold_item_goose_egg cannot be null');
         }
         $this->container['avg_gold_item_goose_egg'] = $avg_gold_item_goose_egg;
+
+        return $this;
+    }
+
+    /**
+     * Gets avg_gold_item_naughty_list
+     *
+     * @return float
+     */
+    public function getAvgGoldItemNaughtyList()
+    {
+        return $this->container['avg_gold_item_naughty_list'];
+    }
+
+    /**
+     * Sets avg_gold_item_naughty_list
+     *
+     * @param float $avg_gold_item_naughty_list Average souls per player per match from the Naughty List item
+     *
+     * @return self
+     */
+    public function setAvgGoldItemNaughtyList($avg_gold_item_naughty_list)
+    {
+        if (is_null($avg_gold_item_naughty_list)) {
+            throw new \InvalidArgumentException('non-nullable avg_gold_item_naughty_list cannot be null');
+        }
+        $this->container['avg_gold_item_naughty_list'] = $avg_gold_item_naughty_list;
+
+        return $this;
+    }
+
+    /**
+     * Gets avg_gold_item_scrooges_ledger
+     *
+     * @return float
+     */
+    public function getAvgGoldItemScroogesLedger()
+    {
+        return $this->container['avg_gold_item_scrooges_ledger'];
+    }
+
+    /**
+     * Sets avg_gold_item_scrooges_ledger
+     *
+     * @param float $avg_gold_item_scrooges_ledger Average souls per player per match from the Scrooge's Ledger item
+     *
+     * @return self
+     */
+    public function setAvgGoldItemScroogesLedger($avg_gold_item_scrooges_ledger)
+    {
+        if (is_null($avg_gold_item_scrooges_ledger)) {
+            throw new \InvalidArgumentException('non-nullable avg_gold_item_scrooges_ledger cannot be null');
+        }
+        $this->container['avg_gold_item_scrooges_ledger'] = $avg_gold_item_scrooges_ledger;
+
+        return $this;
+    }
+
+    /**
+     * Gets avg_gold_item_six_geese_a_laying
+     *
+     * @return float
+     */
+    public function getAvgGoldItemSixGeeseALaying()
+    {
+        return $this->container['avg_gold_item_six_geese_a_laying'];
+    }
+
+    /**
+     * Sets avg_gold_item_six_geese_a_laying
+     *
+     * @param float $avg_gold_item_six_geese_a_laying Average souls per player per match from the Six Geese A Laying item
+     *
+     * @return self
+     */
+    public function setAvgGoldItemSixGeeseALaying($avg_gold_item_six_geese_a_laying)
+    {
+        if (is_null($avg_gold_item_six_geese_a_laying)) {
+            throw new \InvalidArgumentException('non-nullable avg_gold_item_six_geese_a_laying cannot be null');
+        }
+        $this->container['avg_gold_item_six_geese_a_laying'] = $avg_gold_item_six_geese_a_laying;
 
         return $this;
     }

@@ -444,6 +444,10 @@ declare const _default: {
             max_gold_item_trophy_collector: number[];
             max_gold_item_cultist_sacrifice: number[];
             max_gold_item_goose_egg: number[];
+            max_gold_item_scrooges_ledger: number[];
+            max_gold_item_charity_kettle: number[];
+            max_gold_item_six_geese_a_laying: number[];
+            max_gold_item_naughty_list: number[];
             max_damage_mitigated: number[];
             max_absorption_provided: number[];
             max_heal_prevented: number[];
@@ -722,6 +726,22 @@ declare const _default: {
             gold_source_item_goose_egg_damage: number[];
             gold_source_item_goose_egg_gold: number[];
             gold_source_item_goose_egg_gold_orbs: number[];
+            gold_source_item_scrooges_ledger_kills: number[];
+            gold_source_item_scrooges_ledger_damage: number[];
+            gold_source_item_scrooges_ledger_gold: number[];
+            gold_source_item_scrooges_ledger_gold_orbs: number[];
+            gold_source_item_charity_kettle_kills: number[];
+            gold_source_item_charity_kettle_damage: number[];
+            gold_source_item_charity_kettle_gold: number[];
+            gold_source_item_charity_kettle_gold_orbs: number[];
+            gold_source_item_six_geese_a_laying_kills: number[];
+            gold_source_item_six_geese_a_laying_damage: number[];
+            gold_source_item_six_geese_a_laying_gold: number[];
+            gold_source_item_six_geese_a_laying_gold_orbs: number[];
+            gold_source_item_naughty_list_kills: number[];
+            gold_source_item_naughty_list_damage: number[];
+            gold_source_item_naughty_list_gold: number[];
+            gold_source_item_naughty_list_gold_orbs: number[];
             __typename: number[];
         };
         StatsDisplay: {

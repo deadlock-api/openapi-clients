@@ -35,6 +35,7 @@ class ActiveMatchMode(str, Enum):
     TUTORIAL = 'Tutorial'
     HEROLABS = 'HeroLabs'
     NEWPLAYERPLACEMENT = 'NewPlayerPlacement'
+    DEVMM1 = 'DevMM1'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

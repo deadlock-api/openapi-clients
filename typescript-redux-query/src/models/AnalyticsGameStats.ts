@@ -157,6 +157,12 @@ export interface AnalyticsGameStats  {
      */
     avgGoldDenied: number;
     /**
+     * Average souls per player per match from the Charity Kettle item
+     * @type {number}
+     * @memberof AnalyticsGameStats
+     */
+    avgGoldItemCharityKettle: number;
+    /**
      * Average souls per player per match from the Cultist Sacrifice item
      * @type {number}
      * @memberof AnalyticsGameStats
@@ -168,6 +174,24 @@ export interface AnalyticsGameStats  {
      * @memberof AnalyticsGameStats
      */
     avgGoldItemGooseEgg: number;
+    /**
+     * Average souls per player per match from the Naughty List item
+     * @type {number}
+     * @memberof AnalyticsGameStats
+     */
+    avgGoldItemNaughtyList: number;
+    /**
+     * Average souls per player per match from the Scrooge\'s Ledger item
+     * @type {number}
+     * @memberof AnalyticsGameStats
+     */
+    avgGoldItemScroogesLedger: number;
+    /**
+     * Average souls per player per match from the Six Geese A Laying item
+     * @type {number}
+     * @memberof AnalyticsGameStats
+     */
+    avgGoldItemSixGeeseALaying: number;
     /**
      * Average souls per player per match from the Trophy Collector item
      * @type {number}
@@ -387,8 +411,12 @@ export function AnalyticsGameStatsFromJSON(json: any): AnalyticsGameStats {
         'avgGoldBreakable': json['avg_gold_breakable'],
         'avgGoldDeathLoss': json['avg_gold_death_loss'],
         'avgGoldDenied': json['avg_gold_denied'],
+        'avgGoldItemCharityKettle': json['avg_gold_item_charity_kettle'],
         'avgGoldItemCultistSacrifice': json['avg_gold_item_cultist_sacrifice'],
         'avgGoldItemGooseEgg': json['avg_gold_item_goose_egg'],
+        'avgGoldItemNaughtyList': json['avg_gold_item_naughty_list'],
+        'avgGoldItemScroogesLedger': json['avg_gold_item_scrooges_ledger'],
+        'avgGoldItemSixGeeseALaying': json['avg_gold_item_six_geese_a_laying'],
         'avgGoldItemTrophyCollector': json['avg_gold_item_trophy_collector'],
         'avgGoldLaneCreep': json['avg_gold_lane_creep'],
         'avgGoldLaneCreepOrbs': json['avg_gold_lane_creep_orbs'],
@@ -452,8 +480,12 @@ export function AnalyticsGameStatsToJSON(value?: AnalyticsGameStats): any {
         'avg_gold_breakable': value.avgGoldBreakable,
         'avg_gold_death_loss': value.avgGoldDeathLoss,
         'avg_gold_denied': value.avgGoldDenied,
+        'avg_gold_item_charity_kettle': value.avgGoldItemCharityKettle,
         'avg_gold_item_cultist_sacrifice': value.avgGoldItemCultistSacrifice,
         'avg_gold_item_goose_egg': value.avgGoldItemGooseEgg,
+        'avg_gold_item_naughty_list': value.avgGoldItemNaughtyList,
+        'avg_gold_item_scrooges_ledger': value.avgGoldItemScroogesLedger,
+        'avg_gold_item_six_geese_a_laying': value.avgGoldItemSixGeeseALaying,
         'avg_gold_item_trophy_collector': value.avgGoldItemTrophyCollector,
         'avg_gold_lane_creep': value.avgGoldLaneCreep,
         'avg_gold_lane_creep_orbs': value.avgGoldLaneCreepOrbs,

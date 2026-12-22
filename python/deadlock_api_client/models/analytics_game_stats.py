@@ -51,8 +51,12 @@ class AnalyticsGameStats(BaseModel):
     avg_gold_breakable: Union[StrictFloat, StrictInt] = Field(description="Average souls per player per match from breakables (crates, statues)")
     avg_gold_death_loss: Union[StrictFloat, StrictInt]
     avg_gold_denied: Union[StrictFloat, StrictInt]
+    avg_gold_item_charity_kettle: Union[StrictFloat, StrictInt] = Field(description="Average souls per player per match from the Charity Kettle item")
     avg_gold_item_cultist_sacrifice: Union[StrictFloat, StrictInt] = Field(description="Average souls per player per match from the Cultist Sacrifice item")
     avg_gold_item_goose_egg: Union[StrictFloat, StrictInt] = Field(description="Average souls per player per match from the Golden Goose Egg item")
+    avg_gold_item_naughty_list: Union[StrictFloat, StrictInt] = Field(description="Average souls per player per match from the Naughty List item")
+    avg_gold_item_scrooges_ledger: Union[StrictFloat, StrictInt] = Field(description="Average souls per player per match from the Scrooge's Ledger item")
+    avg_gold_item_six_geese_a_laying: Union[StrictFloat, StrictInt] = Field(description="Average souls per player per match from the Six Geese A Laying item")
     avg_gold_item_trophy_collector: Union[StrictFloat, StrictInt] = Field(description="Average souls per player per match from the Trophy Collector item")
     avg_gold_lane_creep: Union[StrictFloat, StrictInt]
     avg_gold_lane_creep_orbs: Union[StrictFloat, StrictInt]
@@ -85,7 +89,7 @@ class AnalyticsGameStats(BaseModel):
     team1_wins: Annotated[int, Field(strict=True, ge=0)]
     total_matches: Annotated[int, Field(strict=True, ge=0)]
     total_players: Annotated[int, Field(strict=True, ge=0)]
-    __properties: ClassVar[List[str]] = ["abandon_rate", "avg_accuracy", "avg_assists", "avg_boss_damage", "avg_creep_damage", "avg_creep_kills", "avg_crit_rate", "avg_damage_absorbed", "avg_damage_mitigated", "avg_deaths", "avg_denies", "avg_duration_s", "avg_ending_level", "avg_first_mid_boss_time_s", "avg_first_objective_destroyed_time_s", "avg_first_permanent_buff_time_s", "avg_gold_ability_assassinate", "avg_gold_assists", "avg_gold_boss", "avg_gold_boss_orb", "avg_gold_breakable", "avg_gold_death_loss", "avg_gold_denied", "avg_gold_item_cultist_sacrifice", "avg_gold_item_goose_egg", "avg_gold_item_trophy_collector", "avg_gold_lane_creep", "avg_gold_lane_creep_orbs", "avg_gold_neutral_creep", "avg_gold_neutral_creep_orbs", "avg_gold_player", "avg_gold_player_orbs", "avg_gold_team_bonus", "avg_gold_treasure", "avg_heal_prevented", "avg_kd_ratio", "avg_kills", "avg_last_hits", "avg_max_health", "avg_net_worth", "avg_neutral_damage", "avg_neutral_kills", "avg_permanent_buffs", "avg_permanent_buffs_per_min", "avg_player_damage", "avg_player_damage_taken", "avg_player_healing", "avg_possible_creeps", "avg_self_healing", "avg_tech_power", "avg_weapon_power", "bucket", "mid_boss_kill_rate", "team0_wins", "team1_wins", "total_matches", "total_players"]
+    __properties: ClassVar[List[str]] = ["abandon_rate", "avg_accuracy", "avg_assists", "avg_boss_damage", "avg_creep_damage", "avg_creep_kills", "avg_crit_rate", "avg_damage_absorbed", "avg_damage_mitigated", "avg_deaths", "avg_denies", "avg_duration_s", "avg_ending_level", "avg_first_mid_boss_time_s", "avg_first_objective_destroyed_time_s", "avg_first_permanent_buff_time_s", "avg_gold_ability_assassinate", "avg_gold_assists", "avg_gold_boss", "avg_gold_boss_orb", "avg_gold_breakable", "avg_gold_death_loss", "avg_gold_denied", "avg_gold_item_charity_kettle", "avg_gold_item_cultist_sacrifice", "avg_gold_item_goose_egg", "avg_gold_item_naughty_list", "avg_gold_item_scrooges_ledger", "avg_gold_item_six_geese_a_laying", "avg_gold_item_trophy_collector", "avg_gold_lane_creep", "avg_gold_lane_creep_orbs", "avg_gold_neutral_creep", "avg_gold_neutral_creep_orbs", "avg_gold_player", "avg_gold_player_orbs", "avg_gold_team_bonus", "avg_gold_treasure", "avg_heal_prevented", "avg_kd_ratio", "avg_kills", "avg_last_hits", "avg_max_health", "avg_net_worth", "avg_neutral_damage", "avg_neutral_kills", "avg_permanent_buffs", "avg_permanent_buffs_per_min", "avg_player_damage", "avg_player_damage_taken", "avg_player_healing", "avg_possible_creeps", "avg_self_healing", "avg_tech_power", "avg_weapon_power", "bucket", "mid_boss_kill_rate", "team0_wins", "team1_wins", "total_matches", "total_players"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -166,8 +170,12 @@ class AnalyticsGameStats(BaseModel):
             "avg_gold_breakable": obj.get("avg_gold_breakable"),
             "avg_gold_death_loss": obj.get("avg_gold_death_loss"),
             "avg_gold_denied": obj.get("avg_gold_denied"),
+            "avg_gold_item_charity_kettle": obj.get("avg_gold_item_charity_kettle"),
             "avg_gold_item_cultist_sacrifice": obj.get("avg_gold_item_cultist_sacrifice"),
             "avg_gold_item_goose_egg": obj.get("avg_gold_item_goose_egg"),
+            "avg_gold_item_naughty_list": obj.get("avg_gold_item_naughty_list"),
+            "avg_gold_item_scrooges_ledger": obj.get("avg_gold_item_scrooges_ledger"),
+            "avg_gold_item_six_geese_a_laying": obj.get("avg_gold_item_six_geese_a_laying"),
             "avg_gold_item_trophy_collector": obj.get("avg_gold_item_trophy_collector"),
             "avg_gold_lane_creep": obj.get("avg_gold_lane_creep"),
             "avg_gold_lane_creep_orbs": obj.get("avg_gold_lane_creep_orbs"),

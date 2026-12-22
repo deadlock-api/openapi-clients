@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CallbackUrl** | Pointer to **NullableString** | If a callback url is provided, we will send a POST request to this url when the match starts. | [optional] 
 **CheatsEnabled** | Pointer to **NullableBool** |  | [optional] 
+**ChristmasBrokerDisabled** | Pointer to **NullableBool** | Disables the Christmas Broker. | [optional] 
 **CorruptedItemShopSpawnMinutes** | Pointer to **NullableInt64** | Minute of the match at which the Broker&#39;s corrupted item shop first spawns. | [optional] 
 **DisableAutoReady** | Pointer to **NullableBool** | If auto-ready is disabled, the bot will not automatically ready up. You need to call the &#x60;ready&#x60; endpoint to ready up. | [optional] 
 **DuplicateHeroesEnabled** | Pointer to **NullableBool** |  | [optional] 
@@ -104,6 +105,41 @@ HasCheatsEnabled returns a boolean if a field has been set.
 `func (o *CreateCustomRequest) UnsetCheatsEnabled()`
 
 UnsetCheatsEnabled ensures that no value is present for CheatsEnabled, not even an explicit nil
+### GetChristmasBrokerDisabled
+
+`func (o *CreateCustomRequest) GetChristmasBrokerDisabled() bool`
+
+GetChristmasBrokerDisabled returns the ChristmasBrokerDisabled field if non-nil, zero value otherwise.
+
+### GetChristmasBrokerDisabledOk
+
+`func (o *CreateCustomRequest) GetChristmasBrokerDisabledOk() (*bool, bool)`
+
+GetChristmasBrokerDisabledOk returns a tuple with the ChristmasBrokerDisabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChristmasBrokerDisabled
+
+`func (o *CreateCustomRequest) SetChristmasBrokerDisabled(v bool)`
+
+SetChristmasBrokerDisabled sets ChristmasBrokerDisabled field to given value.
+
+### HasChristmasBrokerDisabled
+
+`func (o *CreateCustomRequest) HasChristmasBrokerDisabled() bool`
+
+HasChristmasBrokerDisabled returns a boolean if a field has been set.
+
+### SetChristmasBrokerDisabledNil
+
+`func (o *CreateCustomRequest) SetChristmasBrokerDisabledNil(b bool)`
+
+ SetChristmasBrokerDisabledNil sets the value for ChristmasBrokerDisabled to be an explicit nil
+
+### UnsetChristmasBrokerDisabled
+`func (o *CreateCustomRequest) UnsetChristmasBrokerDisabled()`
+
+UnsetChristmasBrokerDisabled ensures that no value is present for ChristmasBrokerDisabled, not even an explicit nil
 ### GetCorruptedItemShopSpawnMinutes
 
 `func (o *CreateCustomRequest) GetCorruptedItemShopSpawnMinutes() int64`

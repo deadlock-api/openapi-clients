@@ -213,6 +213,18 @@ class PlayerPerformanceCurvePointTest : ShouldSpec() {
             //modelInstance.goldDeniedStd shouldBe ("TODO")
         }
 
+        // to test the property `goldItemCharityKettleAvg` - Average souls earned from the Charity Kettle item at this time point
+        should("test goldItemCharityKettleAvg") {
+            // uncomment below to test the property
+            //modelInstance.goldItemCharityKettleAvg shouldBe ("TODO")
+        }
+
+        // to test the property `goldItemCharityKettleStd` - Standard deviation of `gold_item_charity_kettle_avg` at this time point
+        should("test goldItemCharityKettleStd") {
+            // uncomment below to test the property
+            //modelInstance.goldItemCharityKettleStd shouldBe ("TODO")
+        }
+
         // to test the property `goldItemCultistSacrificeAvg` - Average souls earned from the Cultist Sacrifice item at this time point
         should("test goldItemCultistSacrificeAvg") {
             // uncomment below to test the property
@@ -235,6 +247,42 @@ class PlayerPerformanceCurvePointTest : ShouldSpec() {
         should("test goldItemGooseEggStd") {
             // uncomment below to test the property
             //modelInstance.goldItemGooseEggStd shouldBe ("TODO")
+        }
+
+        // to test the property `goldItemNaughtyListAvg` - Average souls earned from the Naughty List item at this time point
+        should("test goldItemNaughtyListAvg") {
+            // uncomment below to test the property
+            //modelInstance.goldItemNaughtyListAvg shouldBe ("TODO")
+        }
+
+        // to test the property `goldItemNaughtyListStd` - Standard deviation of `gold_item_naughty_list_avg` at this time point
+        should("test goldItemNaughtyListStd") {
+            // uncomment below to test the property
+            //modelInstance.goldItemNaughtyListStd shouldBe ("TODO")
+        }
+
+        // to test the property `goldItemScroogesLedgerAvg` - Average souls earned from the Scrooge's Ledger item at this time point
+        should("test goldItemScroogesLedgerAvg") {
+            // uncomment below to test the property
+            //modelInstance.goldItemScroogesLedgerAvg shouldBe ("TODO")
+        }
+
+        // to test the property `goldItemScroogesLedgerStd` - Standard deviation of `gold_item_scrooges_ledger_avg` at this time point
+        should("test goldItemScroogesLedgerStd") {
+            // uncomment below to test the property
+            //modelInstance.goldItemScroogesLedgerStd shouldBe ("TODO")
+        }
+
+        // to test the property `goldItemSixGeeseALayingAvg` - Average souls earned from the Six Geese A Laying item at this time point
+        should("test goldItemSixGeeseALayingAvg") {
+            // uncomment below to test the property
+            //modelInstance.goldItemSixGeeseALayingAvg shouldBe ("TODO")
+        }
+
+        // to test the property `goldItemSixGeeseALayingStd` - Standard deviation of `gold_item_six_geese_a_laying_avg` at this time point
+        should("test goldItemSixGeeseALayingStd") {
+            // uncomment below to test the property
+            //modelInstance.goldItemSixGeeseALayingStd shouldBe ("TODO")
         }
 
         // to test the property `goldItemTrophyCollectorAvg` - Average souls earned from the Trophy Collector item at this time point

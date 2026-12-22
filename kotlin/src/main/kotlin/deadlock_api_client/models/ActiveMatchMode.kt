@@ -28,7 +28,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Values: Invalid,Unranked,PrivateLobby,CoopBot,Ranked,ServerTest,Tutorial,HeroLabs,NewPlayerPlacement
+ * Values: Invalid,Unranked,PrivateLobby,CoopBot,Ranked,ServerTest,Tutorial,HeroLabs,NewPlayerPlacement,DevMM1
  */
 
 @JsonClass(generateAdapter = false)
@@ -59,7 +59,10 @@ enum class ActiveMatchMode(val value: kotlin.String) {
     HeroLabs("HeroLabs"),
 
     @Json(name = "NewPlayerPlacement")
-    NewPlayerPlacement("NewPlayerPlacement");
+    NewPlayerPlacement("NewPlayerPlacement"),
+
+    @Json(name = "DevMM1")
+    DevMM1("DevMM1");
 
     /**
      * Override [toString()] to avoid using the enum variable name as the value, and instead use

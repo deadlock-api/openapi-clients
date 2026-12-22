@@ -106,6 +106,12 @@ pub struct PlayerPerformanceCurvePoint {
     /// Standard deviation of `gold_denied_avg` at this time point
     #[serde(rename = "gold_denied_std")]
     pub gold_denied_std: f64,
+    /// Average souls earned from the Charity Kettle item at this time point
+    #[serde(rename = "gold_item_charity_kettle_avg")]
+    pub gold_item_charity_kettle_avg: f64,
+    /// Standard deviation of `gold_item_charity_kettle_avg` at this time point
+    #[serde(rename = "gold_item_charity_kettle_std")]
+    pub gold_item_charity_kettle_std: f64,
     /// Average souls earned from the Cultist Sacrifice item at this time point
     #[serde(rename = "gold_item_cultist_sacrifice_avg")]
     pub gold_item_cultist_sacrifice_avg: f64,
@@ -118,6 +124,24 @@ pub struct PlayerPerformanceCurvePoint {
     /// Standard deviation of `gold_item_goose_egg_avg` at this time point
     #[serde(rename = "gold_item_goose_egg_std")]
     pub gold_item_goose_egg_std: f64,
+    /// Average souls earned from the Naughty List item at this time point
+    #[serde(rename = "gold_item_naughty_list_avg")]
+    pub gold_item_naughty_list_avg: f64,
+    /// Standard deviation of `gold_item_naughty_list_avg` at this time point
+    #[serde(rename = "gold_item_naughty_list_std")]
+    pub gold_item_naughty_list_std: f64,
+    /// Average souls earned from the Scrooge's Ledger item at this time point
+    #[serde(rename = "gold_item_scrooges_ledger_avg")]
+    pub gold_item_scrooges_ledger_avg: f64,
+    /// Standard deviation of `gold_item_scrooges_ledger_avg` at this time point
+    #[serde(rename = "gold_item_scrooges_ledger_std")]
+    pub gold_item_scrooges_ledger_std: f64,
+    /// Average souls earned from the Six Geese A Laying item at this time point
+    #[serde(rename = "gold_item_six_geese_a_laying_avg")]
+    pub gold_item_six_geese_a_laying_avg: f64,
+    /// Standard deviation of `gold_item_six_geese_a_laying_avg` at this time point
+    #[serde(rename = "gold_item_six_geese_a_laying_std")]
+    pub gold_item_six_geese_a_laying_std: f64,
     /// Average souls earned from the Trophy Collector item at this time point
     #[serde(rename = "gold_item_trophy_collector_avg")]
     pub gold_item_trophy_collector_avg: f64,
@@ -232,7 +256,7 @@ pub struct PlayerPerformanceCurvePoint {
 }
 
 impl PlayerPerformanceCurvePoint {
-    pub fn new(assists_avg: f64, assists_std: f64, boss_damage_avg: f64, boss_damage_std: f64, boss_kills_avg: f64, boss_kills_std: f64, creep_damage_avg: f64, creep_damage_std: f64, creep_kills_avg: f64, creep_kills_std: f64, deaths_avg: f64, deaths_std: f64, denies_avg: f64, denies_std: f64, game_time: u32, game_time_avg: f64, gold_ability_assassinate_avg: f64, gold_ability_assassinate_std: f64, gold_assists_avg: f64, gold_assists_std: f64, gold_boss_avg: f64, gold_boss_orb_avg: f64, gold_boss_orb_std: f64, gold_boss_std: f64, gold_breakable_avg: f64, gold_breakable_std: f64, gold_death_loss_avg: f64, gold_death_loss_std: f64, gold_denied_avg: f64, gold_denied_std: f64, gold_item_cultist_sacrifice_avg: f64, gold_item_cultist_sacrifice_std: f64, gold_item_goose_egg_avg: f64, gold_item_goose_egg_std: f64, gold_item_trophy_collector_avg: f64, gold_item_trophy_collector_std: f64, gold_lane_creep_avg: f64, gold_lane_creep_orbs_avg: f64, gold_lane_creep_orbs_std: f64, gold_lane_creep_std: f64, gold_neutral_creep_avg: f64, gold_neutral_creep_orbs_avg: f64, gold_neutral_creep_orbs_std: f64, gold_neutral_creep_std: f64, gold_player_avg: f64, gold_player_orbs_avg: f64, gold_player_orbs_std: f64, gold_player_std: f64, gold_team_bonus_avg: f64, gold_team_bonus_std: f64, gold_treasure_avg: f64, gold_treasure_std: f64, kills_avg: f64, kills_std: f64, net_worth_avg: f64, net_worth_std: f64, neutral_damage_avg: f64, neutral_damage_std: f64, neutral_kills_avg: f64, neutral_kills_std: f64, player_barriering_avg: f64, player_barriering_std: f64, player_damage_avg: f64, player_damage_std: f64, player_healing_avg: f64, player_healing_std: f64, samples: u64, self_damage_avg: f64, self_damage_std: f64) -> PlayerPerformanceCurvePoint {
+    pub fn new(assists_avg: f64, assists_std: f64, boss_damage_avg: f64, boss_damage_std: f64, boss_kills_avg: f64, boss_kills_std: f64, creep_damage_avg: f64, creep_damage_std: f64, creep_kills_avg: f64, creep_kills_std: f64, deaths_avg: f64, deaths_std: f64, denies_avg: f64, denies_std: f64, game_time: u32, game_time_avg: f64, gold_ability_assassinate_avg: f64, gold_ability_assassinate_std: f64, gold_assists_avg: f64, gold_assists_std: f64, gold_boss_avg: f64, gold_boss_orb_avg: f64, gold_boss_orb_std: f64, gold_boss_std: f64, gold_breakable_avg: f64, gold_breakable_std: f64, gold_death_loss_avg: f64, gold_death_loss_std: f64, gold_denied_avg: f64, gold_denied_std: f64, gold_item_charity_kettle_avg: f64, gold_item_charity_kettle_std: f64, gold_item_cultist_sacrifice_avg: f64, gold_item_cultist_sacrifice_std: f64, gold_item_goose_egg_avg: f64, gold_item_goose_egg_std: f64, gold_item_naughty_list_avg: f64, gold_item_naughty_list_std: f64, gold_item_scrooges_ledger_avg: f64, gold_item_scrooges_ledger_std: f64, gold_item_six_geese_a_laying_avg: f64, gold_item_six_geese_a_laying_std: f64, gold_item_trophy_collector_avg: f64, gold_item_trophy_collector_std: f64, gold_lane_creep_avg: f64, gold_lane_creep_orbs_avg: f64, gold_lane_creep_orbs_std: f64, gold_lane_creep_std: f64, gold_neutral_creep_avg: f64, gold_neutral_creep_orbs_avg: f64, gold_neutral_creep_orbs_std: f64, gold_neutral_creep_std: f64, gold_player_avg: f64, gold_player_orbs_avg: f64, gold_player_orbs_std: f64, gold_player_std: f64, gold_team_bonus_avg: f64, gold_team_bonus_std: f64, gold_treasure_avg: f64, gold_treasure_std: f64, kills_avg: f64, kills_std: f64, net_worth_avg: f64, net_worth_std: f64, neutral_damage_avg: f64, neutral_damage_std: f64, neutral_kills_avg: f64, neutral_kills_std: f64, player_barriering_avg: f64, player_barriering_std: f64, player_damage_avg: f64, player_damage_std: f64, player_healing_avg: f64, player_healing_std: f64, samples: u64, self_damage_avg: f64, self_damage_std: f64) -> PlayerPerformanceCurvePoint {
         PlayerPerformanceCurvePoint {
             assists_avg,
             assists_std,
@@ -265,10 +289,18 @@ impl PlayerPerformanceCurvePoint {
             gold_death_loss_std,
             gold_denied_avg,
             gold_denied_std,
+            gold_item_charity_kettle_avg,
+            gold_item_charity_kettle_std,
             gold_item_cultist_sacrifice_avg,
             gold_item_cultist_sacrifice_std,
             gold_item_goose_egg_avg,
             gold_item_goose_egg_std,
+            gold_item_naughty_list_avg,
+            gold_item_naughty_list_std,
+            gold_item_scrooges_ledger_avg,
+            gold_item_scrooges_ledger_std,
+            gold_item_six_geese_a_laying_avg,
+            gold_item_six_geese_a_laying_std,
             gold_item_trophy_collector_avg,
             gold_item_trophy_collector_std,
             gold_lane_creep_avg,

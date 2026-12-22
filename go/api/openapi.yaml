@@ -11101,22 +11101,23 @@ paths:
             \ IATA code of the Cloudflare data center that handed the request to the\
             \ API (the Ray id's, usually one near the API rather than the client's\
             \ edge) and `lat`, `lon`, `country` and `colo` are null when unknown.\
-            \ `hm` carries a minute of the requests Cloudflare answered itself as\
-            \ `{m: unix_minute, g: [[kind, colo, country, count], ...], s: {tr, cr,\
-            \ tb, cb, at, ac, lr, lb}, d: {lr, lb}}`: kind 0-4 is API cache hits,\
-            \ website, assets, other subdomains, data lake; `s` holds the minute's\
-            \ requests (`tr`) and response bytes (`tb`) with the cached ones (`cr`,\
-            \ `cb`), the API's requests (`at`) with its cached ones (`ac`) and the\
-            \ data lake's requests and bytes (`lr`, `lb`); `d` the data lake's since\
-            \ midnight UTC (null if unavailable). It comes first on connect and then\
-            \ whenever a new minute is complete, a few minutes behind real time. `im`\
-            \ carries the matches the ingest worker just wrote to the database, one\
-            \ entry per flush (about one a minute): `{t: unix_ms, n: matches_written,\
-            \ m: [[match_id, start_time, duration_s, game_mode, match_mode, average_badge,\
-            \ winning_team, region, team0_hero_ids, team1_hero_ids], ...]}`, `m` a\
-            \ random sample of at most 300 of them and `region` the server region\
-            \ (null if unknown). The newest entry comes first on connect, with `ih`:\
-            \ `[t, n]` of the last 30 flushes."
+            \ `hm` carries a minute of the requests Cloudflare served without the\
+            \ API as `{m: unix_minute, g: [[kind, colo, country, count], ...], s:\
+            \ {tr, cr, tb, cb, at, ac, lr, lb}, d: {lr, lb}}`: kind 0-5 is API cache\
+            \ hits, website, assets, other subdomains, data lake files answered at\
+            \ the data center, data lake files it read from the lake's bucket in Europe;\
+            \ `s` holds the minute's requests (`tr`) and response bytes (`tb`) with\
+            \ the cached ones (`cr`, `cb`), the API's requests (`at`) with its cached\
+            \ ones (`ac`) and the data lake's requests and bytes (`lr`, `lb`); `d`\
+            \ the data lake's since midnight UTC (null if unavailable). It comes first\
+            \ on connect and then whenever a new minute is complete, a few minutes\
+            \ behind real time. `im` carries the matches the ingest worker just wrote\
+            \ to the database, one entry per flush (about one a minute): `{t: unix_ms,\
+            \ n: matches_written, m: [[match_id, start_time, duration_s, game_mode,\
+            \ match_mode, average_badge, winning_team, region, team0_hero_ids, team1_hero_ids],\
+            \ ...]}`, `m` a random sample of at most 300 of them and `region` the\
+            \ server region (null if unknown). The newest entry comes first on connect,\
+            \ with `ih`: `[t, n]` of the last 30 flushes."
         "429":
           description: "Rate limit exceeded, or too many streams open"
       summary: Live Requests (SSE)
@@ -15090,6 +15091,7 @@ components:
       - Tutorial
       - HeroLabs
       - NewPlayerPlacement
+      - DevMM1
       type: string
     ActiveMatchPlayer:
       example:
@@ -15462,36 +15464,40 @@ components:
         avg_gold_breakable: 9.965781217890562
         avg_gold_death_loss: 9.369310271410669
         avg_gold_denied: 6.683562403749608
-        avg_gold_item_cultist_sacrifice: 8.762042012749001
-        avg_gold_item_goose_egg: 9.018348186070783
-        avg_gold_item_trophy_collector: 6.438423552598547
-        avg_gold_lane_creep: 3.5571952270680973
-        avg_gold_lane_creep_orbs: 6.965117697638846
-        avg_gold_neutral_creep: 1.284659006116532
-        avg_gold_neutral_creep_orbs: 2.8841621266687802
-        avg_gold_player: 6.778324963048013
-        avg_gold_player_orbs: 6.878052220127876
-        avg_gold_team_bonus: 5.944895607614016
-        avg_gold_treasure: 6.704019297950036
-        avg_heal_prevented: 3.353193347011243
-        avg_kd_ratio: 3.0937452626664474
-        avg_kills: 7.143538047012306
-        avg_last_hits: 0.8851374739011653
-        avg_max_health: 7.058770351582356
-        avg_net_worth: 6.519180951018382
-        avg_neutral_damage: 0.10263654006109402
-        avg_neutral_kills: 4.652396432933246
-        avg_permanent_buffs: 8.969578798196912
-        avg_permanent_buffs_per_min: 7.740351818741173
-        avg_player_damage: 3.0205796992916243
-        avg_player_damage_taken: 3.0576100241049344
-        avg_player_healing: 7.04836565559697
-        avg_possible_creeps: 5.533258397034986
-        avg_self_healing: 3.2588565619047607
-        avg_tech_power: 4.078845849666752
-        avg_weapon_power: 0.2025324113236393
-        bucket: 2846903727
-        mid_boss_kill_rate: 4.258773108174356
+        avg_gold_item_charity_kettle: 8.762042012749001
+        avg_gold_item_cultist_sacrifice: 9.018348186070783
+        avg_gold_item_goose_egg: 6.438423552598547
+        avg_gold_item_naughty_list: 3.5571952270680973
+        avg_gold_item_scrooges_ledger: 6.965117697638846
+        avg_gold_item_six_geese_a_laying: 1.284659006116532
+        avg_gold_item_trophy_collector: 2.8841621266687802
+        avg_gold_lane_creep: 6.778324963048013
+        avg_gold_lane_creep_orbs: 6.878052220127876
+        avg_gold_neutral_creep: 5.944895607614016
+        avg_gold_neutral_creep_orbs: 6.704019297950036
+        avg_gold_player: 3.353193347011243
+        avg_gold_player_orbs: 3.0937452626664474
+        avg_gold_team_bonus: 7.143538047012306
+        avg_gold_treasure: 0.8851374739011653
+        avg_heal_prevented: 7.058770351582356
+        avg_kd_ratio: 6.519180951018382
+        avg_kills: 0.10263654006109402
+        avg_last_hits: 4.652396432933246
+        avg_max_health: 8.969578798196912
+        avg_net_worth: 7.740351818741173
+        avg_neutral_damage: 3.0205796992916243
+        avg_neutral_kills: 3.0576100241049344
+        avg_permanent_buffs: 7.04836565559697
+        avg_permanent_buffs_per_min: 5.533258397034986
+        avg_player_damage: 3.2588565619047607
+        avg_player_damage_taken: 4.078845849666752
+        avg_player_healing: 0.2025324113236393
+        avg_possible_creeps: 6.628464275087742
+        avg_self_healing: 4.258773108174356
+        avg_tech_power: 1.041444916118296
+        avg_weapon_power: 4.678947989005849
+        bucket: 3118370137
+        mid_boss_kill_rate: 9.132027271330688
         team0_wins: 0
         team1_wins: 0
         total_matches: 0
@@ -15575,6 +15581,11 @@ components:
         avg_gold_denied:
           format: double
           type: number
+        avg_gold_item_charity_kettle:
+          description: Average souls per player per match from the Charity Kettle
+            item
+          format: double
+          type: number
         avg_gold_item_cultist_sacrifice:
           description: Average souls per player per match from the Cultist Sacrifice
             item
@@ -15582,6 +15593,20 @@ components:
           type: number
         avg_gold_item_goose_egg:
           description: Average souls per player per match from the Golden Goose Egg
+            item
+          format: double
+          type: number
+        avg_gold_item_naughty_list:
+          description: Average souls per player per match from the Naughty List item
+          format: double
+          type: number
+        avg_gold_item_scrooges_ledger:
+          description: Average souls per player per match from the Scrooge's Ledger
+            item
+          format: double
+          type: number
+        avg_gold_item_six_geese_a_laying:
+          description: Average souls per player per match from the Six Geese A Laying
             item
           format: double
           type: number
@@ -15718,8 +15743,12 @@ components:
       - avg_gold_breakable
       - avg_gold_death_loss
       - avg_gold_denied
+      - avg_gold_item_charity_kettle
       - avg_gold_item_cultist_sacrifice
       - avg_gold_item_goose_egg
+      - avg_gold_item_naughty_list
+      - avg_gold_item_scrooges_ledger
+      - avg_gold_item_six_geese_a_laying
       - avg_gold_item_trophy_collector
       - avg_gold_lane_creep
       - avg_gold_lane_creep_orbs
@@ -16774,6 +16803,7 @@ components:
       example:
         callback_url: callback_url
         cheats_enabled: true
+        christmas_broker_disabled: true
         corrupted_item_shop_spawn_minutes: 343953088
         disable_auto_ready: true
         duplicate_heroes_enabled: true
@@ -16789,6 +16819,10 @@ components:
           nullable: true
           type: string
         cheats_enabled:
+          nullable: true
+          type: boolean
+        christmas_broker_disabled:
+          description: Disables the Christmas Broker.
           nullable: true
           type: boolean
         corrupted_item_shop_spawn_minutes:
@@ -23270,47 +23304,55 @@ components:
         gold_death_loss_std: 1.284659006116532
         gold_denied_avg: 2.8841621266687802
         gold_denied_std: 6.778324963048013
-        gold_item_cultist_sacrifice_avg: 6.878052220127876
-        gold_item_cultist_sacrifice_std: 5.944895607614016
-        gold_item_goose_egg_avg: 6.704019297950036
-        gold_item_goose_egg_std: 3.353193347011243
-        gold_item_trophy_collector_avg: 3.0937452626664474
-        gold_item_trophy_collector_std: 7.143538047012306
-        gold_lane_creep_avg: 0.8851374739011653
-        gold_lane_creep_orbs_avg: 7.058770351582356
-        gold_lane_creep_orbs_std: 6.519180951018382
-        gold_lane_creep_std: 0.10263654006109402
-        gold_neutral_creep_avg: 4.652396432933246
-        gold_neutral_creep_orbs_avg: 8.969578798196912
-        gold_neutral_creep_orbs_std: 7.740351818741173
-        gold_neutral_creep_std: 3.0205796992916243
-        gold_player_avg: 3.0576100241049344
-        gold_player_orbs_avg: 7.04836565559697
-        gold_player_orbs_std: 5.533258397034986
-        gold_player_std: 3.2588565619047607
-        gold_team_bonus_avg: 4.078845849666752
-        gold_team_bonus_std: 0.2025324113236393
-        gold_treasure_avg: 6.628464275087742
-        gold_treasure_std: 4.258773108174356
-        kills_avg: 1.041444916118296
-        kills_std: 4.678947989005849
-        net_worth_avg: 7.260521264802104
-        net_worth_std: 9.132027271330688
-        neutral_damage_avg: 0.8774076871421566
-        neutral_damage_std: 9.702963800023566
-        neutral_kills_avg: 0.5199002018724985
-        neutral_kills_std: 7.933506881737151
-        permanent_buffs_avg: 5.507386964179881
-        permanent_buffs_std: 4.86315908102884
-        player_barriering_avg: 6.073898085781152
-        player_barriering_std: 8.251625748923757
-        player_damage_avg: 4.459605034958679
-        player_damage_std: 3.901545264248647
-        player_healing_avg: 0.43431398824148815
-        player_healing_std: 2.9409642974827896
+        gold_item_charity_kettle_avg: 6.878052220127876
+        gold_item_charity_kettle_std: 5.944895607614016
+        gold_item_cultist_sacrifice_avg: 6.704019297950036
+        gold_item_cultist_sacrifice_std: 3.353193347011243
+        gold_item_goose_egg_avg: 3.0937452626664474
+        gold_item_goose_egg_std: 7.143538047012306
+        gold_item_naughty_list_avg: 0.8851374739011653
+        gold_item_naughty_list_std: 7.058770351582356
+        gold_item_scrooges_ledger_avg: 6.519180951018382
+        gold_item_scrooges_ledger_std: 0.10263654006109402
+        gold_item_six_geese_a_laying_avg: 4.652396432933246
+        gold_item_six_geese_a_laying_std: 8.969578798196912
+        gold_item_trophy_collector_avg: 7.740351818741173
+        gold_item_trophy_collector_std: 3.0205796992916243
+        gold_lane_creep_avg: 3.0576100241049344
+        gold_lane_creep_orbs_avg: 7.04836565559697
+        gold_lane_creep_orbs_std: 5.533258397034986
+        gold_lane_creep_std: 3.2588565619047607
+        gold_neutral_creep_avg: 4.078845849666752
+        gold_neutral_creep_orbs_avg: 0.2025324113236393
+        gold_neutral_creep_orbs_std: 6.628464275087742
+        gold_neutral_creep_std: 4.258773108174356
+        gold_player_avg: 1.041444916118296
+        gold_player_orbs_avg: 4.678947989005849
+        gold_player_orbs_std: 7.260521264802104
+        gold_player_std: 9.132027271330688
+        gold_team_bonus_avg: 0.8774076871421566
+        gold_team_bonus_std: 9.702963800023566
+        gold_treasure_avg: 0.5199002018724985
+        gold_treasure_std: 7.933506881737151
+        kills_avg: 5.507386964179881
+        kills_std: 4.86315908102884
+        net_worth_avg: 6.073898085781152
+        net_worth_std: 8.251625748923757
+        neutral_damage_avg: 4.459605034958679
+        neutral_damage_std: 3.901545264248647
+        neutral_kills_avg: 0.43431398824148815
+        neutral_kills_std: 2.9409642974827896
+        permanent_buffs_avg: 1.7325933120207193
+        permanent_buffs_std: 8.28965939814297
+        player_barriering_avg: 6.623518433804886
+        player_barriering_std: 4.573936264232251
+        player_damage_avg: 8.863729185622827
+        player_damage_std: 9.254183946267839
+        player_healing_avg: 1.8268702177058116
+        player_healing_std: 3.502657762086401
         samples: 0
-        self_damage_avg: 8.28965939814297
-        self_damage_std: 6.623518433804886
+        self_damage_avg: 8.761432466225475
+        self_damage_std: 0.4182561061793122
       properties:
         assists_avg:
           description: Average assists at this time point
@@ -23456,6 +23498,16 @@ components:
           description: Standard deviation of `gold_denied_avg` at this time point
           format: double
           type: number
+        gold_item_charity_kettle_avg:
+          description: Average souls earned from the Charity Kettle item at this time
+            point
+          format: double
+          type: number
+        gold_item_charity_kettle_std:
+          description: Standard deviation of `gold_item_charity_kettle_avg` at this
+            time point
+          format: double
+          type: number
         gold_item_cultist_sacrifice_avg:
           description: Average souls earned from the Cultist Sacrifice item at this
             time point
@@ -23474,6 +23526,36 @@ components:
         gold_item_goose_egg_std:
           description: Standard deviation of `gold_item_goose_egg_avg` at this time
             point
+          format: double
+          type: number
+        gold_item_naughty_list_avg:
+          description: Average souls earned from the Naughty List item at this time
+            point
+          format: double
+          type: number
+        gold_item_naughty_list_std:
+          description: Standard deviation of `gold_item_naughty_list_avg` at this
+            time point
+          format: double
+          type: number
+        gold_item_scrooges_ledger_avg:
+          description: Average souls earned from the Scrooge's Ledger item at this
+            time point
+          format: double
+          type: number
+        gold_item_scrooges_ledger_std:
+          description: Standard deviation of `gold_item_scrooges_ledger_avg` at this
+            time point
+          format: double
+          type: number
+        gold_item_six_geese_a_laying_avg:
+          description: Average souls earned from the Six Geese A Laying item at this
+            time point
+          format: double
+          type: number
+        gold_item_six_geese_a_laying_std:
+          description: Standard deviation of `gold_item_six_geese_a_laying_avg` at
+            this time point
           format: double
           type: number
         gold_item_trophy_collector_avg:
@@ -23679,10 +23761,18 @@ components:
       - gold_death_loss_std
       - gold_denied_avg
       - gold_denied_std
+      - gold_item_charity_kettle_avg
+      - gold_item_charity_kettle_std
       - gold_item_cultist_sacrifice_avg
       - gold_item_cultist_sacrifice_std
       - gold_item_goose_egg_avg
       - gold_item_goose_egg_std
+      - gold_item_naughty_list_avg
+      - gold_item_naughty_list_std
+      - gold_item_scrooges_ledger_avg
+      - gold_item_scrooges_ledger_std
+      - gold_item_six_geese_a_laying_avg
+      - gold_item_six_geese_a_laying_std
       - gold_item_trophy_collector_avg
       - gold_item_trophy_collector_std
       - gold_lane_creep_avg

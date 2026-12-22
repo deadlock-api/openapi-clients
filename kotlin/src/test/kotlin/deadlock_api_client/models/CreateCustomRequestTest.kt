@@ -47,6 +47,12 @@ class CreateCustomRequestTest : ShouldSpec() {
             //modelInstance.cheatsEnabled shouldBe ("TODO")
         }
 
+        // to test the property `christmasBrokerDisabled` - Disables the Christmas Broker.
+        should("test christmasBrokerDisabled") {
+            // uncomment below to test the property
+            //modelInstance.christmasBrokerDisabled shouldBe ("TODO")
+        }
+
         // to test the property `corruptedItemShopSpawnMinutes` - Minute of the match at which the Broker's corrupted item shop first spawns.
         should("test corruptedItemShopSpawnMinutes") {
             // uncomment below to test the property

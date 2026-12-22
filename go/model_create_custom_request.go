@@ -22,6 +22,8 @@ type CreateCustomRequest struct {
 	// If a callback url is provided, we will send a POST request to this url when the match starts.
 	CallbackUrl NullableString `json:"callback_url,omitempty"`
 	CheatsEnabled NullableBool `json:"cheats_enabled,omitempty"`
+	// Disables the Christmas Broker.
+	ChristmasBrokerDisabled NullableBool `json:"christmas_broker_disabled,omitempty"`
 	// Minute of the match at which the Broker's corrupted item shop first spawns.
 	CorruptedItemShopSpawnMinutes NullableInt64 `json:"corrupted_item_shop_spawn_minutes,omitempty"`
 	// If auto-ready is disabled, the bot will not automatically ready up. You need to call the `ready` endpoint to ready up.
@@ -133,6 +135,48 @@ func (o *CreateCustomRequest) SetCheatsEnabledNil() {
 // UnsetCheatsEnabled ensures that no value is present for CheatsEnabled, not even an explicit nil
 func (o *CreateCustomRequest) UnsetCheatsEnabled() {
 	o.CheatsEnabled.Unset()
+}
+
+// GetChristmasBrokerDisabled returns the ChristmasBrokerDisabled field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCustomRequest) GetChristmasBrokerDisabled() bool {
+	if o == nil || IsNil(o.ChristmasBrokerDisabled.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.ChristmasBrokerDisabled.Get()
+}
+
+// GetChristmasBrokerDisabledOk returns a tuple with the ChristmasBrokerDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCustomRequest) GetChristmasBrokerDisabledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ChristmasBrokerDisabled.Get(), o.ChristmasBrokerDisabled.IsSet()
+}
+
+// HasChristmasBrokerDisabled returns a boolean if a field has been set.
+func (o *CreateCustomRequest) HasChristmasBrokerDisabled() bool {
+	if o != nil && o.ChristmasBrokerDisabled.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetChristmasBrokerDisabled gets a reference to the given NullableBool and assigns it to the ChristmasBrokerDisabled field.
+func (o *CreateCustomRequest) SetChristmasBrokerDisabled(v bool) {
+	o.ChristmasBrokerDisabled.Set(&v)
+}
+// SetChristmasBrokerDisabledNil sets the value for ChristmasBrokerDisabled to be an explicit nil
+func (o *CreateCustomRequest) SetChristmasBrokerDisabledNil() {
+	o.ChristmasBrokerDisabled.Set(nil)
+}
+
+// UnsetChristmasBrokerDisabled ensures that no value is present for ChristmasBrokerDisabled, not even an explicit nil
+func (o *CreateCustomRequest) UnsetChristmasBrokerDisabled() {
+	o.ChristmasBrokerDisabled.Unset()
 }
 
 // GetCorruptedItemShopSpawnMinutes returns the CorruptedItemShopSpawnMinutes field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -486,6 +530,9 @@ func (o CreateCustomRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.CheatsEnabled.IsSet() {
 		toSerialize["cheats_enabled"] = o.CheatsEnabled.Get()
+	}
+	if o.ChristmasBrokerDisabled.IsSet() {
+		toSerialize["christmas_broker_disabled"] = o.ChristmasBrokerDisabled.Get()
 	}
 	if o.CorruptedItemShopSpawnMinutes.IsSet() {
 		toSerialize["corrupted_item_shop_spawn_minutes"] = o.CorruptedItemShopSpawnMinutes.Get()

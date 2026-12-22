@@ -488,6 +488,10 @@ export interface MatchPlayer {
     max_gold_item_trophy_collector: (Scalars['Int'] | null)
     max_gold_item_cultist_sacrifice: (Scalars['Int'] | null)
     max_gold_item_goose_egg: (Scalars['Int'] | null)
+    max_gold_item_scrooges_ledger: (Scalars['Int'] | null)
+    max_gold_item_charity_kettle: (Scalars['Int'] | null)
+    max_gold_item_six_geese_a_laying: (Scalars['Int'] | null)
+    max_gold_item_naughty_list: (Scalars['Int'] | null)
     max_damage_mitigated: (Scalars['Int'] | null)
     max_absorption_provided: (Scalars['Int'] | null)
     max_heal_prevented: (Scalars['Int'] | null)
@@ -856,6 +860,22 @@ export interface Stat {
     gold_source_item_goose_egg_damage: (Scalars['Int'] | null)
     gold_source_item_goose_egg_gold: (Scalars['Int'] | null)
     gold_source_item_goose_egg_gold_orbs: (Scalars['Int'] | null)
+    gold_source_item_scrooges_ledger_kills: (Scalars['Int'] | null)
+    gold_source_item_scrooges_ledger_damage: (Scalars['Int'] | null)
+    gold_source_item_scrooges_ledger_gold: (Scalars['Int'] | null)
+    gold_source_item_scrooges_ledger_gold_orbs: (Scalars['Int'] | null)
+    gold_source_item_charity_kettle_kills: (Scalars['Int'] | null)
+    gold_source_item_charity_kettle_damage: (Scalars['Int'] | null)
+    gold_source_item_charity_kettle_gold: (Scalars['Int'] | null)
+    gold_source_item_charity_kettle_gold_orbs: (Scalars['Int'] | null)
+    gold_source_item_six_geese_a_laying_kills: (Scalars['Int'] | null)
+    gold_source_item_six_geese_a_laying_damage: (Scalars['Int'] | null)
+    gold_source_item_six_geese_a_laying_gold: (Scalars['Int'] | null)
+    gold_source_item_six_geese_a_laying_gold_orbs: (Scalars['Int'] | null)
+    gold_source_item_naughty_list_kills: (Scalars['Int'] | null)
+    gold_source_item_naughty_list_damage: (Scalars['Int'] | null)
+    gold_source_item_naughty_list_gold: (Scalars['Int'] | null)
+    gold_source_item_naughty_list_gold_orbs: (Scalars['Int'] | null)
     __typename: 'Stat'
 }
 
@@ -1481,6 +1501,10 @@ export interface MatchPlayerGenqlSelection{
     max_gold_item_trophy_collector?: boolean | number
     max_gold_item_cultist_sacrifice?: boolean | number
     max_gold_item_goose_egg?: boolean | number
+    max_gold_item_scrooges_ledger?: boolean | number
+    max_gold_item_charity_kettle?: boolean | number
+    max_gold_item_six_geese_a_laying?: boolean | number
+    max_gold_item_naughty_list?: boolean | number
     max_damage_mitigated?: boolean | number
     max_absorption_provided?: boolean | number
     max_heal_prevented?: boolean | number
@@ -1859,6 +1883,22 @@ export interface StatGenqlSelection{
     gold_source_item_goose_egg_damage?: boolean | number
     gold_source_item_goose_egg_gold?: boolean | number
     gold_source_item_goose_egg_gold_orbs?: boolean | number
+    gold_source_item_scrooges_ledger_kills?: boolean | number
+    gold_source_item_scrooges_ledger_damage?: boolean | number
+    gold_source_item_scrooges_ledger_gold?: boolean | number
+    gold_source_item_scrooges_ledger_gold_orbs?: boolean | number
+    gold_source_item_charity_kettle_kills?: boolean | number
+    gold_source_item_charity_kettle_damage?: boolean | number
+    gold_source_item_charity_kettle_gold?: boolean | number
+    gold_source_item_charity_kettle_gold_orbs?: boolean | number
+    gold_source_item_six_geese_a_laying_kills?: boolean | number
+    gold_source_item_six_geese_a_laying_damage?: boolean | number
+    gold_source_item_six_geese_a_laying_gold?: boolean | number
+    gold_source_item_six_geese_a_laying_gold_orbs?: boolean | number
+    gold_source_item_naughty_list_kills?: boolean | number
+    gold_source_item_naughty_list_damage?: boolean | number
+    gold_source_item_naughty_list_gold?: boolean | number
+    gold_source_item_naughty_list_gold_orbs?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
 }

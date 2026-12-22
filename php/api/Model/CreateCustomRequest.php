@@ -59,6 +59,7 @@ class CreateCustomRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPITypes = [
         'callback_url' => 'string',
         'cheats_enabled' => 'bool',
+        'christmas_broker_disabled' => 'bool',
         'corrupted_item_shop_spawn_minutes' => 'int',
         'disable_auto_ready' => 'bool',
         'duplicate_heroes_enabled' => 'bool',
@@ -79,6 +80,7 @@ class CreateCustomRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPIFormats = [
         'callback_url' => null,
         'cheats_enabled' => null,
+        'christmas_broker_disabled' => null,
         'corrupted_item_shop_spawn_minutes' => 'int64',
         'disable_auto_ready' => null,
         'duplicate_heroes_enabled' => null,
@@ -97,6 +99,7 @@ class CreateCustomRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static array $openAPINullables = [
         'callback_url' => true,
         'cheats_enabled' => true,
+        'christmas_broker_disabled' => true,
         'corrupted_item_shop_spawn_minutes' => true,
         'disable_auto_ready' => true,
         'duplicate_heroes_enabled' => true,
@@ -195,6 +198,7 @@ class CreateCustomRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $attributeMap = [
         'callback_url' => 'callback_url',
         'cheats_enabled' => 'cheats_enabled',
+        'christmas_broker_disabled' => 'christmas_broker_disabled',
         'corrupted_item_shop_spawn_minutes' => 'corrupted_item_shop_spawn_minutes',
         'disable_auto_ready' => 'disable_auto_ready',
         'duplicate_heroes_enabled' => 'duplicate_heroes_enabled',
@@ -213,6 +217,7 @@ class CreateCustomRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $setters = [
         'callback_url' => 'setCallbackUrl',
         'cheats_enabled' => 'setCheatsEnabled',
+        'christmas_broker_disabled' => 'setChristmasBrokerDisabled',
         'corrupted_item_shop_spawn_minutes' => 'setCorruptedItemShopSpawnMinutes',
         'disable_auto_ready' => 'setDisableAutoReady',
         'duplicate_heroes_enabled' => 'setDuplicateHeroesEnabled',
@@ -231,6 +236,7 @@ class CreateCustomRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $getters = [
         'callback_url' => 'getCallbackUrl',
         'cheats_enabled' => 'getCheatsEnabled',
+        'christmas_broker_disabled' => 'getChristmasBrokerDisabled',
         'corrupted_item_shop_spawn_minutes' => 'getCorruptedItemShopSpawnMinutes',
         'disable_auto_ready' => 'getDisableAutoReady',
         'duplicate_heroes_enabled' => 'getDuplicateHeroesEnabled',
@@ -300,6 +306,7 @@ class CreateCustomRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $this->setIfExists('callback_url', $data ?? [], null);
         $this->setIfExists('cheats_enabled', $data ?? [], null);
+        $this->setIfExists('christmas_broker_disabled', $data ?? [], null);
         $this->setIfExists('corrupted_item_shop_spawn_minutes', $data ?? [], null);
         $this->setIfExists('disable_auto_ready', $data ?? [], null);
         $this->setIfExists('duplicate_heroes_enabled', $data ?? [], null);
@@ -432,6 +439,40 @@ class CreateCustomRequest implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['cheats_enabled'] = $cheats_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets christmas_broker_disabled
+     *
+     * @return bool|null
+     */
+    public function getChristmasBrokerDisabled()
+    {
+        return $this->container['christmas_broker_disabled'];
+    }
+
+    /**
+     * Sets christmas_broker_disabled
+     *
+     * @param bool|null $christmas_broker_disabled Disables the Christmas Broker.
+     *
+     * @return self
+     */
+    public function setChristmasBrokerDisabled($christmas_broker_disabled)
+    {
+        if (is_null($christmas_broker_disabled)) {
+            array_push($this->openAPINullablesSetToNull, 'christmas_broker_disabled');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('christmas_broker_disabled', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['christmas_broker_disabled'] = $christmas_broker_disabled;
 
         return $this;
     }

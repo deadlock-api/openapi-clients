@@ -60,6 +60,8 @@ class ActiveMatchMode
 
     public const NEW_PLAYER_PLACEMENT = 'NewPlayerPlacement';
 
+    public const DEV_MM1 = 'DevMM1';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -75,7 +77,8 @@ class ActiveMatchMode
             self::SERVER_TEST,
             self::TUTORIAL,
             self::HERO_LABS,
-            self::NEW_PLAYER_PLACEMENT
+            self::NEW_PLAYER_PLACEMENT,
+            self::DEV_MM1
         ];
     }
 }

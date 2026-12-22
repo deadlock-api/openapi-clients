@@ -359,6 +359,24 @@ class PlayerPerformanceCurvePointTest extends TestCase
     }
 
     /**
+     * Test attribute "gold_item_charity_kettle_avg"
+     */
+    public function testPropertyGoldItemCharityKettleAvg()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gold_item_charity_kettle_std"
+     */
+    public function testPropertyGoldItemCharityKettleStd()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "gold_item_cultist_sacrifice_avg"
      */
     public function testPropertyGoldItemCultistSacrificeAvg()
@@ -389,6 +407,60 @@ class PlayerPerformanceCurvePointTest extends TestCase
      * Test attribute "gold_item_goose_egg_std"
      */
     public function testPropertyGoldItemGooseEggStd()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gold_item_naughty_list_avg"
+     */
+    public function testPropertyGoldItemNaughtyListAvg()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gold_item_naughty_list_std"
+     */
+    public function testPropertyGoldItemNaughtyListStd()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gold_item_scrooges_ledger_avg"
+     */
+    public function testPropertyGoldItemScroogesLedgerAvg()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gold_item_scrooges_ledger_std"
+     */
+    public function testPropertyGoldItemScroogesLedgerStd()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gold_item_six_geese_a_laying_avg"
+     */
+    public function testPropertyGoldItemSixGeeseALayingAvg()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gold_item_six_geese_a_laying_std"
+     */
+    public function testPropertyGoldItemSixGeeseALayingStd()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -27,6 +27,10 @@ export interface CreateCustomRequest {
     'callback_url'?: string | null;
     'cheats_enabled'?: boolean | null;
     /**
+     * Disables the Christmas Broker.
+     */
+    'christmas_broker_disabled'?: boolean | null;
+    /**
      * Minute of the match at which the Broker\'s corrupted item shop first spawns.
      */
     'corrupted_item_shop_spawn_minutes'?: number | null;

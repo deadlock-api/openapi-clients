@@ -48,10 +48,18 @@ type AnalyticsGameStats struct {
 	AvgGoldBreakable float64 `json:"avg_gold_breakable"`
 	AvgGoldDeathLoss float64 `json:"avg_gold_death_loss"`
 	AvgGoldDenied float64 `json:"avg_gold_denied"`
+	// Average souls per player per match from the Charity Kettle item
+	AvgGoldItemCharityKettle float64 `json:"avg_gold_item_charity_kettle"`
 	// Average souls per player per match from the Cultist Sacrifice item
 	AvgGoldItemCultistSacrifice float64 `json:"avg_gold_item_cultist_sacrifice"`
 	// Average souls per player per match from the Golden Goose Egg item
 	AvgGoldItemGooseEgg float64 `json:"avg_gold_item_goose_egg"`
+	// Average souls per player per match from the Naughty List item
+	AvgGoldItemNaughtyList float64 `json:"avg_gold_item_naughty_list"`
+	// Average souls per player per match from the Scrooge's Ledger item
+	AvgGoldItemScroogesLedger float64 `json:"avg_gold_item_scrooges_ledger"`
+	// Average souls per player per match from the Six Geese A Laying item
+	AvgGoldItemSixGeeseALaying float64 `json:"avg_gold_item_six_geese_a_laying"`
 	// Average souls per player per match from the Trophy Collector item
 	AvgGoldItemTrophyCollector float64 `json:"avg_gold_item_trophy_collector"`
 	AvgGoldLaneCreep float64 `json:"avg_gold_lane_creep"`
@@ -96,7 +104,7 @@ type _AnalyticsGameStats AnalyticsGameStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAnalyticsGameStats(abandonRate float64, avgAccuracy float64, avgAssists float64, avgBossDamage float64, avgCreepDamage float64, avgCreepKills float64, avgCritRate float64, avgDamageAbsorbed float64, avgDamageMitigated float64, avgDeaths float64, avgDenies float64, avgDurationS float64, avgEndingLevel float64, avgFirstMidBossTimeS float64, avgFirstObjectiveDestroyedTimeS float64, avgGoldAbilityAssassinate float64, avgGoldAssists float64, avgGoldBoss float64, avgGoldBossOrb float64, avgGoldBreakable float64, avgGoldDeathLoss float64, avgGoldDenied float64, avgGoldItemCultistSacrifice float64, avgGoldItemGooseEgg float64, avgGoldItemTrophyCollector float64, avgGoldLaneCreep float64, avgGoldLaneCreepOrbs float64, avgGoldNeutralCreep float64, avgGoldNeutralCreepOrbs float64, avgGoldPlayer float64, avgGoldPlayerOrbs float64, avgGoldTeamBonus float64, avgGoldTreasure float64, avgHealPrevented float64, avgKdRatio float64, avgKills float64, avgLastHits float64, avgMaxHealth float64, avgNetWorth float64, avgNeutralDamage float64, avgNeutralKills float64, avgPermanentBuffs float64, avgPermanentBuffsPerMin float64, avgPlayerDamage float64, avgPlayerDamageTaken float64, avgPlayerHealing float64, avgPossibleCreeps float64, avgSelfHealing float64, avgTechPower float64, avgWeaponPower float64, bucket int64, midBossKillRate float64, team0Wins int64, team1Wins int64, totalMatches int64, totalPlayers int64) *AnalyticsGameStats {
+func NewAnalyticsGameStats(abandonRate float64, avgAccuracy float64, avgAssists float64, avgBossDamage float64, avgCreepDamage float64, avgCreepKills float64, avgCritRate float64, avgDamageAbsorbed float64, avgDamageMitigated float64, avgDeaths float64, avgDenies float64, avgDurationS float64, avgEndingLevel float64, avgFirstMidBossTimeS float64, avgFirstObjectiveDestroyedTimeS float64, avgGoldAbilityAssassinate float64, avgGoldAssists float64, avgGoldBoss float64, avgGoldBossOrb float64, avgGoldBreakable float64, avgGoldDeathLoss float64, avgGoldDenied float64, avgGoldItemCharityKettle float64, avgGoldItemCultistSacrifice float64, avgGoldItemGooseEgg float64, avgGoldItemNaughtyList float64, avgGoldItemScroogesLedger float64, avgGoldItemSixGeeseALaying float64, avgGoldItemTrophyCollector float64, avgGoldLaneCreep float64, avgGoldLaneCreepOrbs float64, avgGoldNeutralCreep float64, avgGoldNeutralCreepOrbs float64, avgGoldPlayer float64, avgGoldPlayerOrbs float64, avgGoldTeamBonus float64, avgGoldTreasure float64, avgHealPrevented float64, avgKdRatio float64, avgKills float64, avgLastHits float64, avgMaxHealth float64, avgNetWorth float64, avgNeutralDamage float64, avgNeutralKills float64, avgPermanentBuffs float64, avgPermanentBuffsPerMin float64, avgPlayerDamage float64, avgPlayerDamageTaken float64, avgPlayerHealing float64, avgPossibleCreeps float64, avgSelfHealing float64, avgTechPower float64, avgWeaponPower float64, bucket int64, midBossKillRate float64, team0Wins int64, team1Wins int64, totalMatches int64, totalPlayers int64) *AnalyticsGameStats {
 	this := AnalyticsGameStats{}
 	this.AbandonRate = abandonRate
 	this.AvgAccuracy = avgAccuracy
@@ -120,8 +128,12 @@ func NewAnalyticsGameStats(abandonRate float64, avgAccuracy float64, avgAssists 
 	this.AvgGoldBreakable = avgGoldBreakable
 	this.AvgGoldDeathLoss = avgGoldDeathLoss
 	this.AvgGoldDenied = avgGoldDenied
+	this.AvgGoldItemCharityKettle = avgGoldItemCharityKettle
 	this.AvgGoldItemCultistSacrifice = avgGoldItemCultistSacrifice
 	this.AvgGoldItemGooseEgg = avgGoldItemGooseEgg
+	this.AvgGoldItemNaughtyList = avgGoldItemNaughtyList
+	this.AvgGoldItemScroogesLedger = avgGoldItemScroogesLedger
+	this.AvgGoldItemSixGeeseALaying = avgGoldItemSixGeeseALaying
 	this.AvgGoldItemTrophyCollector = avgGoldItemTrophyCollector
 	this.AvgGoldLaneCreep = avgGoldLaneCreep
 	this.AvgGoldLaneCreepOrbs = avgGoldLaneCreepOrbs
@@ -735,6 +747,30 @@ func (o *AnalyticsGameStats) SetAvgGoldDenied(v float64) {
 	o.AvgGoldDenied = v
 }
 
+// GetAvgGoldItemCharityKettle returns the AvgGoldItemCharityKettle field value
+func (o *AnalyticsGameStats) GetAvgGoldItemCharityKettle() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.AvgGoldItemCharityKettle
+}
+
+// GetAvgGoldItemCharityKettleOk returns a tuple with the AvgGoldItemCharityKettle field value
+// and a boolean to check if the value has been set.
+func (o *AnalyticsGameStats) GetAvgGoldItemCharityKettleOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AvgGoldItemCharityKettle, true
+}
+
+// SetAvgGoldItemCharityKettle sets field value
+func (o *AnalyticsGameStats) SetAvgGoldItemCharityKettle(v float64) {
+	o.AvgGoldItemCharityKettle = v
+}
+
 // GetAvgGoldItemCultistSacrifice returns the AvgGoldItemCultistSacrifice field value
 func (o *AnalyticsGameStats) GetAvgGoldItemCultistSacrifice() float64 {
 	if o == nil {
@@ -781,6 +817,78 @@ func (o *AnalyticsGameStats) GetAvgGoldItemGooseEggOk() (*float64, bool) {
 // SetAvgGoldItemGooseEgg sets field value
 func (o *AnalyticsGameStats) SetAvgGoldItemGooseEgg(v float64) {
 	o.AvgGoldItemGooseEgg = v
+}
+
+// GetAvgGoldItemNaughtyList returns the AvgGoldItemNaughtyList field value
+func (o *AnalyticsGameStats) GetAvgGoldItemNaughtyList() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.AvgGoldItemNaughtyList
+}
+
+// GetAvgGoldItemNaughtyListOk returns a tuple with the AvgGoldItemNaughtyList field value
+// and a boolean to check if the value has been set.
+func (o *AnalyticsGameStats) GetAvgGoldItemNaughtyListOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AvgGoldItemNaughtyList, true
+}
+
+// SetAvgGoldItemNaughtyList sets field value
+func (o *AnalyticsGameStats) SetAvgGoldItemNaughtyList(v float64) {
+	o.AvgGoldItemNaughtyList = v
+}
+
+// GetAvgGoldItemScroogesLedger returns the AvgGoldItemScroogesLedger field value
+func (o *AnalyticsGameStats) GetAvgGoldItemScroogesLedger() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.AvgGoldItemScroogesLedger
+}
+
+// GetAvgGoldItemScroogesLedgerOk returns a tuple with the AvgGoldItemScroogesLedger field value
+// and a boolean to check if the value has been set.
+func (o *AnalyticsGameStats) GetAvgGoldItemScroogesLedgerOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AvgGoldItemScroogesLedger, true
+}
+
+// SetAvgGoldItemScroogesLedger sets field value
+func (o *AnalyticsGameStats) SetAvgGoldItemScroogesLedger(v float64) {
+	o.AvgGoldItemScroogesLedger = v
+}
+
+// GetAvgGoldItemSixGeeseALaying returns the AvgGoldItemSixGeeseALaying field value
+func (o *AnalyticsGameStats) GetAvgGoldItemSixGeeseALaying() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.AvgGoldItemSixGeeseALaying
+}
+
+// GetAvgGoldItemSixGeeseALayingOk returns a tuple with the AvgGoldItemSixGeeseALaying field value
+// and a boolean to check if the value has been set.
+func (o *AnalyticsGameStats) GetAvgGoldItemSixGeeseALayingOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AvgGoldItemSixGeeseALaying, true
+}
+
+// SetAvgGoldItemSixGeeseALaying sets field value
+func (o *AnalyticsGameStats) SetAvgGoldItemSixGeeseALaying(v float64) {
+	o.AvgGoldItemSixGeeseALaying = v
 }
 
 // GetAvgGoldItemTrophyCollector returns the AvgGoldItemTrophyCollector field value
@@ -1586,8 +1694,12 @@ func (o AnalyticsGameStats) ToMap() (map[string]interface{}, error) {
 	toSerialize["avg_gold_breakable"] = o.AvgGoldBreakable
 	toSerialize["avg_gold_death_loss"] = o.AvgGoldDeathLoss
 	toSerialize["avg_gold_denied"] = o.AvgGoldDenied
+	toSerialize["avg_gold_item_charity_kettle"] = o.AvgGoldItemCharityKettle
 	toSerialize["avg_gold_item_cultist_sacrifice"] = o.AvgGoldItemCultistSacrifice
 	toSerialize["avg_gold_item_goose_egg"] = o.AvgGoldItemGooseEgg
+	toSerialize["avg_gold_item_naughty_list"] = o.AvgGoldItemNaughtyList
+	toSerialize["avg_gold_item_scrooges_ledger"] = o.AvgGoldItemScroogesLedger
+	toSerialize["avg_gold_item_six_geese_a_laying"] = o.AvgGoldItemSixGeeseALaying
 	toSerialize["avg_gold_item_trophy_collector"] = o.AvgGoldItemTrophyCollector
 	toSerialize["avg_gold_lane_creep"] = o.AvgGoldLaneCreep
 	toSerialize["avg_gold_lane_creep_orbs"] = o.AvgGoldLaneCreepOrbs
@@ -1650,8 +1762,12 @@ func (o *AnalyticsGameStats) UnmarshalJSON(data []byte) (err error) {
 		"avg_gold_breakable",
 		"avg_gold_death_loss",
 		"avg_gold_denied",
+		"avg_gold_item_charity_kettle",
 		"avg_gold_item_cultist_sacrifice",
 		"avg_gold_item_goose_egg",
+		"avg_gold_item_naughty_list",
+		"avg_gold_item_scrooges_ledger",
+		"avg_gold_item_six_geese_a_laying",
 		"avg_gold_item_trophy_collector",
 		"avg_gold_lane_creep",
 		"avg_gold_lane_creep_orbs",

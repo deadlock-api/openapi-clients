@@ -26,8 +26,12 @@
 | **avgGoldBreakable** | **kotlin.Double** | Average souls per player per match from breakables (crates, statues) |  |
 | **avgGoldDeathLoss** | **kotlin.Double** |  |  |
 | **avgGoldDenied** | **kotlin.Double** |  |  |
+| **avgGoldItemCharityKettle** | **kotlin.Double** | Average souls per player per match from the Charity Kettle item |  |
 | **avgGoldItemCultistSacrifice** | **kotlin.Double** | Average souls per player per match from the Cultist Sacrifice item |  |
 | **avgGoldItemGooseEgg** | **kotlin.Double** | Average souls per player per match from the Golden Goose Egg item |  |
+| **avgGoldItemNaughtyList** | **kotlin.Double** | Average souls per player per match from the Naughty List item |  |
+| **avgGoldItemScroogesLedger** | **kotlin.Double** | Average souls per player per match from the Scrooge&#39;s Ledger item |  |
+| **avgGoldItemSixGeeseALaying** | **kotlin.Double** | Average souls per player per match from the Six Geese A Laying item |  |
 | **avgGoldItemTrophyCollector** | **kotlin.Double** | Average souls per player per match from the Trophy Collector item |  |
 | **avgGoldLaneCreep** | **kotlin.Double** |  |  |
 | **avgGoldLaneCreepOrbs** | **kotlin.Double** |  |  |

@@ -98,6 +98,15 @@ class CreateCustomRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "christmas_broker_disabled"
+     */
+    public function testPropertyChristmasBrokerDisabled()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "corrupted_item_shop_spawn_minutes"
      */
     public function testPropertyCorruptedItemShopSpawnMinutes()

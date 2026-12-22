@@ -51,8 +51,12 @@ import java.io.Serializable
  * @param avgGoldBreakable Average souls per player per match from breakables (crates, statues)
  * @param avgGoldDeathLoss
  * @param avgGoldDenied
+ * @param avgGoldItemCharityKettle Average souls per player per match from the Charity Kettle item
  * @param avgGoldItemCultistSacrifice Average souls per player per match from the Cultist Sacrifice item
  * @param avgGoldItemGooseEgg Average souls per player per match from the Golden Goose Egg item
+ * @param avgGoldItemNaughtyList Average souls per player per match from the Naughty List item
+ * @param avgGoldItemScroogesLedger Average souls per player per match from the Scrooge's Ledger item
+ * @param avgGoldItemSixGeeseALaying Average souls per player per match from the Six Geese A Laying item
  * @param avgGoldItemTrophyCollector Average souls per player per match from the Trophy Collector item
  * @param avgGoldLaneCreep
  * @param avgGoldLaneCreepOrbs
@@ -160,6 +164,10 @@ data class AnalyticsGameStats (
     @Json(name = "avg_gold_denied")
     val avgGoldDenied: kotlin.Double,
 
+    /* Average souls per player per match from the Charity Kettle item */
+    @Json(name = "avg_gold_item_charity_kettle")
+    val avgGoldItemCharityKettle: kotlin.Double,
+
     /* Average souls per player per match from the Cultist Sacrifice item */
     @Json(name = "avg_gold_item_cultist_sacrifice")
     val avgGoldItemCultistSacrifice: kotlin.Double,
@@ -167,6 +175,18 @@ data class AnalyticsGameStats (
     /* Average souls per player per match from the Golden Goose Egg item */
     @Json(name = "avg_gold_item_goose_egg")
     val avgGoldItemGooseEgg: kotlin.Double,
+
+    /* Average souls per player per match from the Naughty List item */
+    @Json(name = "avg_gold_item_naughty_list")
+    val avgGoldItemNaughtyList: kotlin.Double,
+
+    /* Average souls per player per match from the Scrooge's Ledger item */
+    @Json(name = "avg_gold_item_scrooges_ledger")
+    val avgGoldItemScroogesLedger: kotlin.Double,
+
+    /* Average souls per player per match from the Six Geese A Laying item */
+    @Json(name = "avg_gold_item_six_geese_a_laying")
+    val avgGoldItemSixGeeseALaying: kotlin.Double,
 
     /* Average souls per player per match from the Trophy Collector item */
     @Json(name = "avg_gold_item_trophy_collector")

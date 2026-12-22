@@ -689,6 +689,10 @@ type MatchPlayer {
   max_gold_item_trophy_collector: Int
   max_gold_item_cultist_sacrifice: Int
   max_gold_item_goose_egg: Int
+  max_gold_item_scrooges_ledger: Int
+  max_gold_item_charity_kettle: Int
+  max_gold_item_six_geese_a_laying: Int
+  max_gold_item_naughty_list: Int
   max_damage_mitigated: Int
   max_absorption_provided: Int
   max_heal_prevented: Int
@@ -1144,6 +1148,22 @@ type Stat {
   gold_source_item_goose_egg_damage: Int
   gold_source_item_goose_egg_gold: Int
   gold_source_item_goose_egg_gold_orbs: Int
+  gold_source_item_scrooges_ledger_kills: Int
+  gold_source_item_scrooges_ledger_damage: Int
+  gold_source_item_scrooges_ledger_gold: Int
+  gold_source_item_scrooges_ledger_gold_orbs: Int
+  gold_source_item_charity_kettle_kills: Int
+  gold_source_item_charity_kettle_damage: Int
+  gold_source_item_charity_kettle_gold: Int
+  gold_source_item_charity_kettle_gold_orbs: Int
+  gold_source_item_six_geese_a_laying_kills: Int
+  gold_source_item_six_geese_a_laying_damage: Int
+  gold_source_item_six_geese_a_laying_gold: Int
+  gold_source_item_six_geese_a_laying_gold_orbs: Int
+  gold_source_item_naughty_list_kills: Int
+  gold_source_item_naughty_list_damage: Int
+  gold_source_item_naughty_list_gold: Int
+  gold_source_item_naughty_list_gold_orbs: Int
 }
 
 type StatsDisplay {

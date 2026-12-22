@@ -25,6 +25,7 @@ export const ActiveMatchMode = {
     Tutorial: 'Tutorial',
     HeroLabs: 'HeroLabs',
     NewPlayerPlacement: 'NewPlayerPlacement',
+    DevMm1: 'DevMM1',
 } as const;
 
 export type ActiveMatchMode = typeof ActiveMatchMode[keyof typeof ActiveMatchMode];

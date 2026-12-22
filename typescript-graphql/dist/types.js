@@ -1212,6 +1212,18 @@ export default {
             "max_gold_item_goose_egg": [
                 33
             ],
+            "max_gold_item_scrooges_ledger": [
+                33
+            ],
+            "max_gold_item_charity_kettle": [
+                33
+            ],
+            "max_gold_item_six_geese_a_laying": [
+                33
+            ],
+            "max_gold_item_naughty_list": [
+                33
+            ],
             "max_damage_mitigated": [
                 33
             ],
@@ -1994,6 +2006,54 @@ export default {
                 33
             ],
             "gold_source_item_goose_egg_gold_orbs": [
+                33
+            ],
+            "gold_source_item_scrooges_ledger_kills": [
+                33
+            ],
+            "gold_source_item_scrooges_ledger_damage": [
+                33
+            ],
+            "gold_source_item_scrooges_ledger_gold": [
+                33
+            ],
+            "gold_source_item_scrooges_ledger_gold_orbs": [
+                33
+            ],
+            "gold_source_item_charity_kettle_kills": [
+                33
+            ],
+            "gold_source_item_charity_kettle_damage": [
+                33
+            ],
+            "gold_source_item_charity_kettle_gold": [
+                33
+            ],
+            "gold_source_item_charity_kettle_gold_orbs": [
+                33
+            ],
+            "gold_source_item_six_geese_a_laying_kills": [
+                33
+            ],
+            "gold_source_item_six_geese_a_laying_damage": [
+                33
+            ],
+            "gold_source_item_six_geese_a_laying_gold": [
+                33
+            ],
+            "gold_source_item_six_geese_a_laying_gold_orbs": [
+                33
+            ],
+            "gold_source_item_naughty_list_kills": [
+                33
+            ],
+            "gold_source_item_naughty_list_damage": [
+                33
+            ],
+            "gold_source_item_naughty_list_gold": [
+                33
+            ],
+            "gold_source_item_naughty_list_gold_orbs": [
                 33
             ],
             "__typename": [

@@ -28,8 +28,12 @@ Name | Type | Description | Notes
 **avg_gold_breakable** | **float** | Average souls per player per match from breakables (crates, statues) | 
 **avg_gold_death_loss** | **float** |  | 
 **avg_gold_denied** | **float** |  | 
+**avg_gold_item_charity_kettle** | **float** | Average souls per player per match from the Charity Kettle item | 
 **avg_gold_item_cultist_sacrifice** | **float** | Average souls per player per match from the Cultist Sacrifice item | 
 **avg_gold_item_goose_egg** | **float** | Average souls per player per match from the Golden Goose Egg item | 
+**avg_gold_item_naughty_list** | **float** | Average souls per player per match from the Naughty List item | 
+**avg_gold_item_scrooges_ledger** | **float** | Average souls per player per match from the Scrooge&#39;s Ledger item | 
+**avg_gold_item_six_geese_a_laying** | **float** | Average souls per player per match from the Six Geese A Laying item | 
 **avg_gold_item_trophy_collector** | **float** | Average souls per player per match from the Trophy Collector item | 
 **avg_gold_lane_creep** | **float** |  | 
 **avg_gold_lane_creep_orbs** | **float** |  | 

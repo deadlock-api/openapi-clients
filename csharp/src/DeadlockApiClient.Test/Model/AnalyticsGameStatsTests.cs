@@ -252,6 +252,15 @@ namespace DeadlockApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'AvgGoldItemCharityKettle'
+        /// </summary>
+        [Fact]
+        public void AvgGoldItemCharityKettleTest()
+        {
+            // TODO unit test for the property 'AvgGoldItemCharityKettle'
+        }
+
+        /// <summary>
         /// Test the property 'AvgGoldItemCultistSacrifice'
         /// </summary>
         [Fact]
@@ -267,6 +276,33 @@ namespace DeadlockApiClient.Test.Model
         public void AvgGoldItemGooseEggTest()
         {
             // TODO unit test for the property 'AvgGoldItemGooseEgg'
+        }
+
+        /// <summary>
+        /// Test the property 'AvgGoldItemNaughtyList'
+        /// </summary>
+        [Fact]
+        public void AvgGoldItemNaughtyListTest()
+        {
+            // TODO unit test for the property 'AvgGoldItemNaughtyList'
+        }
+
+        /// <summary>
+        /// Test the property 'AvgGoldItemScroogesLedger'
+        /// </summary>
+        [Fact]
+        public void AvgGoldItemScroogesLedgerTest()
+        {
+            // TODO unit test for the property 'AvgGoldItemScroogesLedger'
+        }
+
+        /// <summary>
+        /// Test the property 'AvgGoldItemSixGeeseALaying'
+        /// </summary>
+        [Fact]
+        public void AvgGoldItemSixGeeseALayingTest()
+        {
+            // TODO unit test for the property 'AvgGoldItemSixGeeseALaying'
         }
 
         /// <summary>

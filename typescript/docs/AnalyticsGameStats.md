@@ -28,8 +28,12 @@ Name | Type | Description | Notes
 **avg_gold_breakable** | **number** | Average souls per player per match from breakables (crates, statues) | [default to undefined]
 **avg_gold_death_loss** | **number** |  | [default to undefined]
 **avg_gold_denied** | **number** |  | [default to undefined]
+**avg_gold_item_charity_kettle** | **number** | Average souls per player per match from the Charity Kettle item | [default to undefined]
 **avg_gold_item_cultist_sacrifice** | **number** | Average souls per player per match from the Cultist Sacrifice item | [default to undefined]
 **avg_gold_item_goose_egg** | **number** | Average souls per player per match from the Golden Goose Egg item | [default to undefined]
+**avg_gold_item_naughty_list** | **number** | Average souls per player per match from the Naughty List item | [default to undefined]
+**avg_gold_item_scrooges_ledger** | **number** | Average souls per player per match from the Scrooge\&#39;s Ledger item | [default to undefined]
+**avg_gold_item_six_geese_a_laying** | **number** | Average souls per player per match from the Six Geese A Laying item | [default to undefined]
 **avg_gold_item_trophy_collector** | **number** | Average souls per player per match from the Trophy Collector item | [default to undefined]
 **avg_gold_lane_creep** | **number** |  | [default to undefined]
 **avg_gold_lane_creep_orbs** | **number** |  | [default to undefined]
@@ -92,8 +96,12 @@ const instance: AnalyticsGameStats = {
     avg_gold_breakable,
     avg_gold_death_loss,
     avg_gold_denied,
+    avg_gold_item_charity_kettle,
     avg_gold_item_cultist_sacrifice,
     avg_gold_item_goose_egg,
+    avg_gold_item_naughty_list,
+    avg_gold_item_scrooges_ledger,
+    avg_gold_item_six_geese_a_laying,
     avg_gold_item_trophy_collector,
     avg_gold_lane_creep,
     avg_gold_lane_creep_orbs,

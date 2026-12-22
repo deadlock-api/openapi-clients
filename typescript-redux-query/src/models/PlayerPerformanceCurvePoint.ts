@@ -205,6 +205,18 @@ export interface PlayerPerformanceCurvePoint  {
      */
     goldDeniedStd: number;
     /**
+     * Average souls earned from the Charity Kettle item at this time point
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    goldItemCharityKettleAvg: number;
+    /**
+     * Standard deviation of `gold_item_charity_kettle_avg` at this time point
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    goldItemCharityKettleStd: number;
+    /**
      * Average souls earned from the Cultist Sacrifice item at this time point
      * @type {number}
      * @memberof PlayerPerformanceCurvePoint
@@ -228,6 +240,42 @@ export interface PlayerPerformanceCurvePoint  {
      * @memberof PlayerPerformanceCurvePoint
      */
     goldItemGooseEggStd: number;
+    /**
+     * Average souls earned from the Naughty List item at this time point
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    goldItemNaughtyListAvg: number;
+    /**
+     * Standard deviation of `gold_item_naughty_list_avg` at this time point
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    goldItemNaughtyListStd: number;
+    /**
+     * Average souls earned from the Scrooge\'s Ledger item at this time point
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    goldItemScroogesLedgerAvg: number;
+    /**
+     * Standard deviation of `gold_item_scrooges_ledger_avg` at this time point
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    goldItemScroogesLedgerStd: number;
+    /**
+     * Average souls earned from the Six Geese A Laying item at this time point
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    goldItemSixGeeseALayingAvg: number;
+    /**
+     * Standard deviation of `gold_item_six_geese_a_laying_avg` at this time point
+     * @type {number}
+     * @memberof PlayerPerformanceCurvePoint
+     */
+    goldItemSixGeeseALayingStd: number;
     /**
      * Average souls earned from the Trophy Collector item at this time point
      * @type {number}
@@ -485,10 +533,18 @@ export function PlayerPerformanceCurvePointFromJSON(json: any): PlayerPerformanc
         'goldDeathLossStd': json['gold_death_loss_std'],
         'goldDeniedAvg': json['gold_denied_avg'],
         'goldDeniedStd': json['gold_denied_std'],
+        'goldItemCharityKettleAvg': json['gold_item_charity_kettle_avg'],
+        'goldItemCharityKettleStd': json['gold_item_charity_kettle_std'],
         'goldItemCultistSacrificeAvg': json['gold_item_cultist_sacrifice_avg'],
         'goldItemCultistSacrificeStd': json['gold_item_cultist_sacrifice_std'],
         'goldItemGooseEggAvg': json['gold_item_goose_egg_avg'],
         'goldItemGooseEggStd': json['gold_item_goose_egg_std'],
+        'goldItemNaughtyListAvg': json['gold_item_naughty_list_avg'],
+        'goldItemNaughtyListStd': json['gold_item_naughty_list_std'],
+        'goldItemScroogesLedgerAvg': json['gold_item_scrooges_ledger_avg'],
+        'goldItemScroogesLedgerStd': json['gold_item_scrooges_ledger_std'],
+        'goldItemSixGeeseALayingAvg': json['gold_item_six_geese_a_laying_avg'],
+        'goldItemSixGeeseALayingStd': json['gold_item_six_geese_a_laying_std'],
         'goldItemTrophyCollectorAvg': json['gold_item_trophy_collector_avg'],
         'goldItemTrophyCollectorStd': json['gold_item_trophy_collector_std'],
         'goldLaneCreepAvg': json['gold_lane_creep_avg'],
@@ -565,10 +621,18 @@ export function PlayerPerformanceCurvePointToJSON(value?: PlayerPerformanceCurve
         'gold_death_loss_std': value.goldDeathLossStd,
         'gold_denied_avg': value.goldDeniedAvg,
         'gold_denied_std': value.goldDeniedStd,
+        'gold_item_charity_kettle_avg': value.goldItemCharityKettleAvg,
+        'gold_item_charity_kettle_std': value.goldItemCharityKettleStd,
         'gold_item_cultist_sacrifice_avg': value.goldItemCultistSacrificeAvg,
         'gold_item_cultist_sacrifice_std': value.goldItemCultistSacrificeStd,
         'gold_item_goose_egg_avg': value.goldItemGooseEggAvg,
         'gold_item_goose_egg_std': value.goldItemGooseEggStd,
+        'gold_item_naughty_list_avg': value.goldItemNaughtyListAvg,
+        'gold_item_naughty_list_std': value.goldItemNaughtyListStd,
+        'gold_item_scrooges_ledger_avg': value.goldItemScroogesLedgerAvg,
+        'gold_item_scrooges_ledger_std': value.goldItemScroogesLedgerStd,
+        'gold_item_six_geese_a_laying_avg': value.goldItemSixGeeseALayingAvg,
+        'gold_item_six_geese_a_laying_std': value.goldItemSixGeeseALayingStd,
         'gold_item_trophy_collector_avg': value.goldItemTrophyCollectorAvg,
         'gold_item_trophy_collector_std': value.goldItemTrophyCollectorStd,
         'gold_lane_creep_avg': value.goldLaneCreepAvg,

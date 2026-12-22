@@ -29,6 +29,7 @@ const (
 	ACTIVEMATCHMODE_TUTORIAL ActiveMatchMode = "Tutorial"
 	ACTIVEMATCHMODE_HERO_LABS ActiveMatchMode = "HeroLabs"
 	ACTIVEMATCHMODE_NEW_PLAYER_PLACEMENT ActiveMatchMode = "NewPlayerPlacement"
+	ACTIVEMATCHMODE_DEV_MM1 ActiveMatchMode = "DevMM1"
 )
 
 // All allowed values of ActiveMatchMode enum
@@ -42,6 +43,7 @@ var AllowedActiveMatchModeEnumValues = []ActiveMatchMode{
 	"Tutorial",
 	"HeroLabs",
 	"NewPlayerPlacement",
+	"DevMM1",
 }
 
 func (v *ActiveMatchMode) UnmarshalJSON(src []byte) error {

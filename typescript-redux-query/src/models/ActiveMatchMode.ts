@@ -25,7 +25,8 @@ export enum ActiveMatchMode {
     ServerTest = 'ServerTest',
     Tutorial = 'Tutorial',
     HeroLabs = 'HeroLabs',
-    NewPlayerPlacement = 'NewPlayerPlacement'
+    NewPlayerPlacement = 'NewPlayerPlacement',
+    DevMm1 = 'DevMM1'
 }
 
 export function ActiveMatchModeFromJSON(json: any): ActiveMatchMode {

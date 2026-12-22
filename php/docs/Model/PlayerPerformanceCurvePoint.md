@@ -35,10 +35,18 @@ Name | Type | Description | Notes
 **gold_death_loss_std** | **float** | Standard deviation of &#x60;gold_death_loss_avg&#x60; at this time point |
 **gold_denied_avg** | **float** | Average souls denied to enemies at this time point |
 **gold_denied_std** | **float** | Standard deviation of &#x60;gold_denied_avg&#x60; at this time point |
+**gold_item_charity_kettle_avg** | **float** | Average souls earned from the Charity Kettle item at this time point |
+**gold_item_charity_kettle_std** | **float** | Standard deviation of &#x60;gold_item_charity_kettle_avg&#x60; at this time point |
 **gold_item_cultist_sacrifice_avg** | **float** | Average souls earned from the Cultist Sacrifice item at this time point |
 **gold_item_cultist_sacrifice_std** | **float** | Standard deviation of &#x60;gold_item_cultist_sacrifice_avg&#x60; at this time point |
 **gold_item_goose_egg_avg** | **float** | Average souls earned from the Golden Goose Egg item at this time point |
 **gold_item_goose_egg_std** | **float** | Standard deviation of &#x60;gold_item_goose_egg_avg&#x60; at this time point |
+**gold_item_naughty_list_avg** | **float** | Average souls earned from the Naughty List item at this time point |
+**gold_item_naughty_list_std** | **float** | Standard deviation of &#x60;gold_item_naughty_list_avg&#x60; at this time point |
+**gold_item_scrooges_ledger_avg** | **float** | Average souls earned from the Scrooge&#39;s Ledger item at this time point |
+**gold_item_scrooges_ledger_std** | **float** | Standard deviation of &#x60;gold_item_scrooges_ledger_avg&#x60; at this time point |
+**gold_item_six_geese_a_laying_avg** | **float** | Average souls earned from the Six Geese A Laying item at this time point |
+**gold_item_six_geese_a_laying_std** | **float** | Standard deviation of &#x60;gold_item_six_geese_a_laying_avg&#x60; at this time point |
 **gold_item_trophy_collector_avg** | **float** | Average souls earned from the Trophy Collector item at this time point |
 **gold_item_trophy_collector_std** | **float** | Standard deviation of &#x60;gold_item_trophy_collector_avg&#x60; at this time point |
 **gold_lane_creep_avg** | **float** | Average souls earned from lane creeps at this time point |

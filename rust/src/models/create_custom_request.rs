@@ -18,6 +18,9 @@ pub struct CreateCustomRequest {
     pub callback_url: Option<Option<String>>,
     #[serde(rename = "cheats_enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cheats_enabled: Option<Option<bool>>,
+    /// Disables the Christmas Broker.
+    #[serde(rename = "christmas_broker_disabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub christmas_broker_disabled: Option<Option<bool>>,
     /// Minute of the match at which the Broker's corrupted item shop first spawns.
     #[serde(rename = "corrupted_item_shop_spawn_minutes", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub corrupted_item_shop_spawn_minutes: Option<Option<u32>>,
@@ -43,6 +46,7 @@ impl CreateCustomRequest {
         CreateCustomRequest {
             callback_url: None,
             cheats_enabled: None,
+            christmas_broker_disabled: None,
             corrupted_item_shop_spawn_minutes: None,
             disable_auto_ready: None,
             duplicate_heroes_enabled: None,

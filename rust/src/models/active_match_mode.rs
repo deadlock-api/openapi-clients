@@ -32,6 +32,8 @@ pub enum ActiveMatchMode {
     HeroLabs,
     #[serde(rename = "NewPlayerPlacement")]
     NewPlayerPlacement,
+    #[serde(rename = "DevMM1")]
+    DevMm1,
 
 }
 
@@ -47,6 +49,7 @@ impl std::fmt::Display for ActiveMatchMode {
             Self::Tutorial => write!(f, "Tutorial"),
             Self::HeroLabs => write!(f, "HeroLabs"),
             Self::NewPlayerPlacement => write!(f, "NewPlayerPlacement"),
+            Self::DevMm1 => write!(f, "DevMM1"),
         }
     }
 }

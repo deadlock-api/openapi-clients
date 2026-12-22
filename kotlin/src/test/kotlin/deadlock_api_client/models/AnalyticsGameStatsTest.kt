@@ -165,6 +165,12 @@ class AnalyticsGameStatsTest : ShouldSpec() {
             //modelInstance.avgGoldDenied shouldBe ("TODO")
         }
 
+        // to test the property `avgGoldItemCharityKettle` - Average souls per player per match from the Charity Kettle item
+        should("test avgGoldItemCharityKettle") {
+            // uncomment below to test the property
+            //modelInstance.avgGoldItemCharityKettle shouldBe ("TODO")
+        }
+
         // to test the property `avgGoldItemCultistSacrifice` - Average souls per player per match from the Cultist Sacrifice item
         should("test avgGoldItemCultistSacrifice") {
             // uncomment below to test the property
@@ -175,6 +181,24 @@ class AnalyticsGameStatsTest : ShouldSpec() {
         should("test avgGoldItemGooseEgg") {
             // uncomment below to test the property
             //modelInstance.avgGoldItemGooseEgg shouldBe ("TODO")
+        }
+
+        // to test the property `avgGoldItemNaughtyList` - Average souls per player per match from the Naughty List item
+        should("test avgGoldItemNaughtyList") {
+            // uncomment below to test the property
+            //modelInstance.avgGoldItemNaughtyList shouldBe ("TODO")
+        }
+
+        // to test the property `avgGoldItemScroogesLedger` - Average souls per player per match from the Scrooge's Ledger item
+        should("test avgGoldItemScroogesLedger") {
+            // uncomment below to test the property
+            //modelInstance.avgGoldItemScroogesLedger shouldBe ("TODO")
+        }
+
+        // to test the property `avgGoldItemSixGeeseALaying` - Average souls per player per match from the Six Geese A Laying item
+        should("test avgGoldItemSixGeeseALaying") {
+            // uncomment below to test the property
+            //modelInstance.avgGoldItemSixGeeseALaying shouldBe ("TODO")
         }
 
         // to test the property `avgGoldItemTrophyCollector` - Average souls per player per match from the Trophy Collector item

@@ -324,6 +324,24 @@ namespace DeadlockApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'GoldItemCharityKettleAvg'
+        /// </summary>
+        [Fact]
+        public void GoldItemCharityKettleAvgTest()
+        {
+            // TODO unit test for the property 'GoldItemCharityKettleAvg'
+        }
+
+        /// <summary>
+        /// Test the property 'GoldItemCharityKettleStd'
+        /// </summary>
+        [Fact]
+        public void GoldItemCharityKettleStdTest()
+        {
+            // TODO unit test for the property 'GoldItemCharityKettleStd'
+        }
+
+        /// <summary>
         /// Test the property 'GoldItemCultistSacrificeAvg'
         /// </summary>
         [Fact]
@@ -357,6 +375,60 @@ namespace DeadlockApiClient.Test.Model
         public void GoldItemGooseEggStdTest()
         {
             // TODO unit test for the property 'GoldItemGooseEggStd'
+        }
+
+        /// <summary>
+        /// Test the property 'GoldItemNaughtyListAvg'
+        /// </summary>
+        [Fact]
+        public void GoldItemNaughtyListAvgTest()
+        {
+            // TODO unit test for the property 'GoldItemNaughtyListAvg'
+        }
+
+        /// <summary>
+        /// Test the property 'GoldItemNaughtyListStd'
+        /// </summary>
+        [Fact]
+        public void GoldItemNaughtyListStdTest()
+        {
+            // TODO unit test for the property 'GoldItemNaughtyListStd'
+        }
+
+        /// <summary>
+        /// Test the property 'GoldItemScroogesLedgerAvg'
+        /// </summary>
+        [Fact]
+        public void GoldItemScroogesLedgerAvgTest()
+        {
+            // TODO unit test for the property 'GoldItemScroogesLedgerAvg'
+        }
+
+        /// <summary>
+        /// Test the property 'GoldItemScroogesLedgerStd'
+        /// </summary>
+        [Fact]
+        public void GoldItemScroogesLedgerStdTest()
+        {
+            // TODO unit test for the property 'GoldItemScroogesLedgerStd'
+        }
+
+        /// <summary>
+        /// Test the property 'GoldItemSixGeeseALayingAvg'
+        /// </summary>
+        [Fact]
+        public void GoldItemSixGeeseALayingAvgTest()
+        {
+            // TODO unit test for the property 'GoldItemSixGeeseALayingAvg'
+        }
+
+        /// <summary>
+        /// Test the property 'GoldItemSixGeeseALayingStd'
+        /// </summary>
+        [Fact]
+        public void GoldItemSixGeeseALayingStdTest()
+        {
+            // TODO unit test for the property 'GoldItemSixGeeseALayingStd'
         }
 
         /// <summary>

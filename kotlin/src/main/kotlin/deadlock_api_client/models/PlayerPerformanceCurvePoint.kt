@@ -59,10 +59,18 @@ import java.io.Serializable
  * @param goldDeathLossStd Standard deviation of `gold_death_loss_avg` at this time point
  * @param goldDeniedAvg Average souls denied to enemies at this time point
  * @param goldDeniedStd Standard deviation of `gold_denied_avg` at this time point
+ * @param goldItemCharityKettleAvg Average souls earned from the Charity Kettle item at this time point
+ * @param goldItemCharityKettleStd Standard deviation of `gold_item_charity_kettle_avg` at this time point
  * @param goldItemCultistSacrificeAvg Average souls earned from the Cultist Sacrifice item at this time point
  * @param goldItemCultistSacrificeStd Standard deviation of `gold_item_cultist_sacrifice_avg` at this time point
  * @param goldItemGooseEggAvg Average souls earned from the Golden Goose Egg item at this time point
  * @param goldItemGooseEggStd Standard deviation of `gold_item_goose_egg_avg` at this time point
+ * @param goldItemNaughtyListAvg Average souls earned from the Naughty List item at this time point
+ * @param goldItemNaughtyListStd Standard deviation of `gold_item_naughty_list_avg` at this time point
+ * @param goldItemScroogesLedgerAvg Average souls earned from the Scrooge's Ledger item at this time point
+ * @param goldItemScroogesLedgerStd Standard deviation of `gold_item_scrooges_ledger_avg` at this time point
+ * @param goldItemSixGeeseALayingAvg Average souls earned from the Six Geese A Laying item at this time point
+ * @param goldItemSixGeeseALayingStd Standard deviation of `gold_item_six_geese_a_laying_avg` at this time point
  * @param goldItemTrophyCollectorAvg Average souls earned from the Trophy Collector item at this time point
  * @param goldItemTrophyCollectorStd Standard deviation of `gold_item_trophy_collector_avg` at this time point
  * @param goldLaneCreepAvg Average souls earned from lane creeps at this time point
@@ -226,6 +234,14 @@ data class PlayerPerformanceCurvePoint (
     @Json(name = "gold_denied_std")
     val goldDeniedStd: kotlin.Double,
 
+    /* Average souls earned from the Charity Kettle item at this time point */
+    @Json(name = "gold_item_charity_kettle_avg")
+    val goldItemCharityKettleAvg: kotlin.Double,
+
+    /* Standard deviation of `gold_item_charity_kettle_avg` at this time point */
+    @Json(name = "gold_item_charity_kettle_std")
+    val goldItemCharityKettleStd: kotlin.Double,
+
     /* Average souls earned from the Cultist Sacrifice item at this time point */
     @Json(name = "gold_item_cultist_sacrifice_avg")
     val goldItemCultistSacrificeAvg: kotlin.Double,
@@ -241,6 +257,30 @@ data class PlayerPerformanceCurvePoint (
     /* Standard deviation of `gold_item_goose_egg_avg` at this time point */
     @Json(name = "gold_item_goose_egg_std")
     val goldItemGooseEggStd: kotlin.Double,
+
+    /* Average souls earned from the Naughty List item at this time point */
+    @Json(name = "gold_item_naughty_list_avg")
+    val goldItemNaughtyListAvg: kotlin.Double,
+
+    /* Standard deviation of `gold_item_naughty_list_avg` at this time point */
+    @Json(name = "gold_item_naughty_list_std")
+    val goldItemNaughtyListStd: kotlin.Double,
+
+    /* Average souls earned from the Scrooge's Ledger item at this time point */
+    @Json(name = "gold_item_scrooges_ledger_avg")
+    val goldItemScroogesLedgerAvg: kotlin.Double,
+
+    /* Standard deviation of `gold_item_scrooges_ledger_avg` at this time point */
+    @Json(name = "gold_item_scrooges_ledger_std")
+    val goldItemScroogesLedgerStd: kotlin.Double,
+
+    /* Average souls earned from the Six Geese A Laying item at this time point */
+    @Json(name = "gold_item_six_geese_a_laying_avg")
+    val goldItemSixGeeseALayingAvg: kotlin.Double,
+
+    /* Standard deviation of `gold_item_six_geese_a_laying_avg` at this time point */
+    @Json(name = "gold_item_six_geese_a_laying_std")
+    val goldItemSixGeeseALayingStd: kotlin.Double,
 
     /* Average souls earned from the Trophy Collector item at this time point */
     @Json(name = "gold_item_trophy_collector_avg")

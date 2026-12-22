@@ -35,10 +35,18 @@ Name | Type | Description | Notes
 **gold_death_loss_std** | **f64** | Standard deviation of `gold_death_loss_avg` at this time point | 
 **gold_denied_avg** | **f64** | Average souls denied to enemies at this time point | 
 **gold_denied_std** | **f64** | Standard deviation of `gold_denied_avg` at this time point | 
+**gold_item_charity_kettle_avg** | **f64** | Average souls earned from the Charity Kettle item at this time point | 
+**gold_item_charity_kettle_std** | **f64** | Standard deviation of `gold_item_charity_kettle_avg` at this time point | 
 **gold_item_cultist_sacrifice_avg** | **f64** | Average souls earned from the Cultist Sacrifice item at this time point | 
 **gold_item_cultist_sacrifice_std** | **f64** | Standard deviation of `gold_item_cultist_sacrifice_avg` at this time point | 
 **gold_item_goose_egg_avg** | **f64** | Average souls earned from the Golden Goose Egg item at this time point | 
 **gold_item_goose_egg_std** | **f64** | Standard deviation of `gold_item_goose_egg_avg` at this time point | 
+**gold_item_naughty_list_avg** | **f64** | Average souls earned from the Naughty List item at this time point | 
+**gold_item_naughty_list_std** | **f64** | Standard deviation of `gold_item_naughty_list_avg` at this time point | 
+**gold_item_scrooges_ledger_avg** | **f64** | Average souls earned from the Scrooge's Ledger item at this time point | 
+**gold_item_scrooges_ledger_std** | **f64** | Standard deviation of `gold_item_scrooges_ledger_avg` at this time point | 
+**gold_item_six_geese_a_laying_avg** | **f64** | Average souls earned from the Six Geese A Laying item at this time point | 
+**gold_item_six_geese_a_laying_std** | **f64** | Standard deviation of `gold_item_six_geese_a_laying_avg` at this time point | 
 **gold_item_trophy_collector_avg** | **f64** | Average souls earned from the Trophy Collector item at this time point | 
 **gold_item_trophy_collector_std** | **f64** | Standard deviation of `gold_item_trophy_collector_avg` at this time point | 
 **gold_lane_creep_avg** | **f64** | Average souls earned from lane creeps at this time point | 

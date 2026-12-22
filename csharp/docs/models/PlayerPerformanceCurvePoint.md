@@ -34,10 +34,18 @@ Name | Type | Description | Notes
 **GoldDeathLossStd** | **double** | Standard deviation of &#x60;gold_death_loss_avg&#x60; at this time point | 
 **GoldDeniedAvg** | **double** | Average souls denied to enemies at this time point | 
 **GoldDeniedStd** | **double** | Standard deviation of &#x60;gold_denied_avg&#x60; at this time point | 
+**GoldItemCharityKettleAvg** | **double** | Average souls earned from the Charity Kettle item at this time point | 
+**GoldItemCharityKettleStd** | **double** | Standard deviation of &#x60;gold_item_charity_kettle_avg&#x60; at this time point | 
 **GoldItemCultistSacrificeAvg** | **double** | Average souls earned from the Cultist Sacrifice item at this time point | 
 **GoldItemCultistSacrificeStd** | **double** | Standard deviation of &#x60;gold_item_cultist_sacrifice_avg&#x60; at this time point | 
 **GoldItemGooseEggAvg** | **double** | Average souls earned from the Golden Goose Egg item at this time point | 
 **GoldItemGooseEggStd** | **double** | Standard deviation of &#x60;gold_item_goose_egg_avg&#x60; at this time point | 
+**GoldItemNaughtyListAvg** | **double** | Average souls earned from the Naughty List item at this time point | 
+**GoldItemNaughtyListStd** | **double** | Standard deviation of &#x60;gold_item_naughty_list_avg&#x60; at this time point | 
+**GoldItemScroogesLedgerAvg** | **double** | Average souls earned from the Scrooge&#39;s Ledger item at this time point | 
+**GoldItemScroogesLedgerStd** | **double** | Standard deviation of &#x60;gold_item_scrooges_ledger_avg&#x60; at this time point | 
+**GoldItemSixGeeseALayingAvg** | **double** | Average souls earned from the Six Geese A Laying item at this time point | 
+**GoldItemSixGeeseALayingStd** | **double** | Standard deviation of &#x60;gold_item_six_geese_a_laying_avg&#x60; at this time point | 
 **GoldItemTrophyCollectorAvg** | **double** | Average souls earned from the Trophy Collector item at this time point | 
 **GoldItemTrophyCollectorStd** | **double** | Standard deviation of &#x60;gold_item_trophy_collector_avg&#x60; at this time point | 
 **GoldLaneCreepAvg** | **double** | Average souls earned from lane creeps at this time point | 

@@ -55,8 +55,12 @@ namespace DeadlockApiClient.Model
         /// <param name="avgGoldBreakable">Average souls per player per match from breakables (crates, statues)</param>
         /// <param name="avgGoldDeathLoss">avgGoldDeathLoss</param>
         /// <param name="avgGoldDenied">avgGoldDenied</param>
+        /// <param name="avgGoldItemCharityKettle">Average souls per player per match from the Charity Kettle item</param>
         /// <param name="avgGoldItemCultistSacrifice">Average souls per player per match from the Cultist Sacrifice item</param>
         /// <param name="avgGoldItemGooseEgg">Average souls per player per match from the Golden Goose Egg item</param>
+        /// <param name="avgGoldItemNaughtyList">Average souls per player per match from the Naughty List item</param>
+        /// <param name="avgGoldItemScroogesLedger">Average souls per player per match from the Scrooge&#39;s Ledger item</param>
+        /// <param name="avgGoldItemSixGeeseALaying">Average souls per player per match from the Six Geese A Laying item</param>
         /// <param name="avgGoldItemTrophyCollector">Average souls per player per match from the Trophy Collector item</param>
         /// <param name="avgGoldLaneCreep">avgGoldLaneCreep</param>
         /// <param name="avgGoldLaneCreepOrbs">avgGoldLaneCreepOrbs</param>
@@ -91,7 +95,7 @@ namespace DeadlockApiClient.Model
         /// <param name="totalPlayers">totalPlayers</param>
         /// <param name="avgFirstPermanentBuffTimeS">Average game time (seconds) of a player&#39;s first permanent buff pickup. Only matches since build 6712 (2026-09-29) record pickup times; &#x60;null&#x60; when the bucket has none.</param>
         [JsonConstructor]
-        public AnalyticsGameStats(double abandonRate, double avgAccuracy, double avgAssists, double avgBossDamage, double avgCreepDamage, double avgCreepKills, double avgCritRate, double avgDamageAbsorbed, double avgDamageMitigated, double avgDeaths, double avgDenies, double avgDurationS, double avgEndingLevel, double avgFirstMidBossTimeS, double avgFirstObjectiveDestroyedTimeS, double avgGoldAbilityAssassinate, double avgGoldAssists, double avgGoldBoss, double avgGoldBossOrb, double avgGoldBreakable, double avgGoldDeathLoss, double avgGoldDenied, double avgGoldItemCultistSacrifice, double avgGoldItemGooseEgg, double avgGoldItemTrophyCollector, double avgGoldLaneCreep, double avgGoldLaneCreepOrbs, double avgGoldNeutralCreep, double avgGoldNeutralCreepOrbs, double avgGoldPlayer, double avgGoldPlayerOrbs, double avgGoldTeamBonus, double avgGoldTreasure, double avgHealPrevented, double avgKdRatio, double avgKills, double avgLastHits, double avgMaxHealth, double avgNetWorth, double avgNeutralDamage, double avgNeutralKills, double avgPermanentBuffs, double avgPermanentBuffsPerMin, double avgPlayerDamage, double avgPlayerDamageTaken, double avgPlayerHealing, double avgPossibleCreeps, double avgSelfHealing, double avgTechPower, double avgWeaponPower, long bucket, double midBossKillRate, long team0Wins, long team1Wins, long totalMatches, long totalPlayers, Option<double?> avgFirstPermanentBuffTimeS = default)
+        public AnalyticsGameStats(double abandonRate, double avgAccuracy, double avgAssists, double avgBossDamage, double avgCreepDamage, double avgCreepKills, double avgCritRate, double avgDamageAbsorbed, double avgDamageMitigated, double avgDeaths, double avgDenies, double avgDurationS, double avgEndingLevel, double avgFirstMidBossTimeS, double avgFirstObjectiveDestroyedTimeS, double avgGoldAbilityAssassinate, double avgGoldAssists, double avgGoldBoss, double avgGoldBossOrb, double avgGoldBreakable, double avgGoldDeathLoss, double avgGoldDenied, double avgGoldItemCharityKettle, double avgGoldItemCultistSacrifice, double avgGoldItemGooseEgg, double avgGoldItemNaughtyList, double avgGoldItemScroogesLedger, double avgGoldItemSixGeeseALaying, double avgGoldItemTrophyCollector, double avgGoldLaneCreep, double avgGoldLaneCreepOrbs, double avgGoldNeutralCreep, double avgGoldNeutralCreepOrbs, double avgGoldPlayer, double avgGoldPlayerOrbs, double avgGoldTeamBonus, double avgGoldTreasure, double avgHealPrevented, double avgKdRatio, double avgKills, double avgLastHits, double avgMaxHealth, double avgNetWorth, double avgNeutralDamage, double avgNeutralKills, double avgPermanentBuffs, double avgPermanentBuffsPerMin, double avgPlayerDamage, double avgPlayerDamageTaken, double avgPlayerHealing, double avgPossibleCreeps, double avgSelfHealing, double avgTechPower, double avgWeaponPower, long bucket, double midBossKillRate, long team0Wins, long team1Wins, long totalMatches, long totalPlayers, Option<double?> avgFirstPermanentBuffTimeS = default)
         {
             AbandonRate = abandonRate;
             AvgAccuracy = avgAccuracy;
@@ -115,8 +119,12 @@ namespace DeadlockApiClient.Model
             AvgGoldBreakable = avgGoldBreakable;
             AvgGoldDeathLoss = avgGoldDeathLoss;
             AvgGoldDenied = avgGoldDenied;
+            AvgGoldItemCharityKettle = avgGoldItemCharityKettle;
             AvgGoldItemCultistSacrifice = avgGoldItemCultistSacrifice;
             AvgGoldItemGooseEgg = avgGoldItemGooseEgg;
+            AvgGoldItemNaughtyList = avgGoldItemNaughtyList;
+            AvgGoldItemScroogesLedger = avgGoldItemScroogesLedger;
+            AvgGoldItemSixGeeseALaying = avgGoldItemSixGeeseALaying;
             AvgGoldItemTrophyCollector = avgGoldItemTrophyCollector;
             AvgGoldLaneCreep = avgGoldLaneCreep;
             AvgGoldLaneCreepOrbs = avgGoldLaneCreepOrbs;
@@ -291,6 +299,13 @@ namespace DeadlockApiClient.Model
         public double AvgGoldDenied { get; set; }
 
         /// <summary>
+        /// Average souls per player per match from the Charity Kettle item
+        /// </summary>
+        /// <value>Average souls per player per match from the Charity Kettle item</value>
+        [JsonPropertyName("avg_gold_item_charity_kettle")]
+        public double AvgGoldItemCharityKettle { get; set; }
+
+        /// <summary>
         /// Average souls per player per match from the Cultist Sacrifice item
         /// </summary>
         /// <value>Average souls per player per match from the Cultist Sacrifice item</value>
@@ -303,6 +318,27 @@ namespace DeadlockApiClient.Model
         /// <value>Average souls per player per match from the Golden Goose Egg item</value>
         [JsonPropertyName("avg_gold_item_goose_egg")]
         public double AvgGoldItemGooseEgg { get; set; }
+
+        /// <summary>
+        /// Average souls per player per match from the Naughty List item
+        /// </summary>
+        /// <value>Average souls per player per match from the Naughty List item</value>
+        [JsonPropertyName("avg_gold_item_naughty_list")]
+        public double AvgGoldItemNaughtyList { get; set; }
+
+        /// <summary>
+        /// Average souls per player per match from the Scrooge&#39;s Ledger item
+        /// </summary>
+        /// <value>Average souls per player per match from the Scrooge&#39;s Ledger item</value>
+        [JsonPropertyName("avg_gold_item_scrooges_ledger")]
+        public double AvgGoldItemScroogesLedger { get; set; }
+
+        /// <summary>
+        /// Average souls per player per match from the Six Geese A Laying item
+        /// </summary>
+        /// <value>Average souls per player per match from the Six Geese A Laying item</value>
+        [JsonPropertyName("avg_gold_item_six_geese_a_laying")]
+        public double AvgGoldItemSixGeeseALaying { get; set; }
 
         /// <summary>
         /// Average souls per player per match from the Trophy Collector item
@@ -544,8 +580,12 @@ namespace DeadlockApiClient.Model
             sb.Append("  AvgGoldBreakable: ").Append(AvgGoldBreakable).Append("\n");
             sb.Append("  AvgGoldDeathLoss: ").Append(AvgGoldDeathLoss).Append("\n");
             sb.Append("  AvgGoldDenied: ").Append(AvgGoldDenied).Append("\n");
+            sb.Append("  AvgGoldItemCharityKettle: ").Append(AvgGoldItemCharityKettle).Append("\n");
             sb.Append("  AvgGoldItemCultistSacrifice: ").Append(AvgGoldItemCultistSacrifice).Append("\n");
             sb.Append("  AvgGoldItemGooseEgg: ").Append(AvgGoldItemGooseEgg).Append("\n");
+            sb.Append("  AvgGoldItemNaughtyList: ").Append(AvgGoldItemNaughtyList).Append("\n");
+            sb.Append("  AvgGoldItemScroogesLedger: ").Append(AvgGoldItemScroogesLedger).Append("\n");
+            sb.Append("  AvgGoldItemSixGeeseALaying: ").Append(AvgGoldItemSixGeeseALaying).Append("\n");
             sb.Append("  AvgGoldItemTrophyCollector: ").Append(AvgGoldItemTrophyCollector).Append("\n");
             sb.Append("  AvgGoldLaneCreep: ").Append(AvgGoldLaneCreep).Append("\n");
             sb.Append("  AvgGoldLaneCreepOrbs: ").Append(AvgGoldLaneCreepOrbs).Append("\n");
@@ -684,8 +724,12 @@ namespace DeadlockApiClient.Model
             Option<double?> avgGoldBreakable = default;
             Option<double?> avgGoldDeathLoss = default;
             Option<double?> avgGoldDenied = default;
+            Option<double?> avgGoldItemCharityKettle = default;
             Option<double?> avgGoldItemCultistSacrifice = default;
             Option<double?> avgGoldItemGooseEgg = default;
+            Option<double?> avgGoldItemNaughtyList = default;
+            Option<double?> avgGoldItemScroogesLedger = default;
+            Option<double?> avgGoldItemSixGeeseALaying = default;
             Option<double?> avgGoldItemTrophyCollector = default;
             Option<double?> avgGoldLaneCreep = default;
             Option<double?> avgGoldLaneCreepOrbs = default;
@@ -801,11 +845,23 @@ namespace DeadlockApiClient.Model
                         case "avg_gold_denied":
                             avgGoldDenied = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
+                        case "avg_gold_item_charity_kettle":
+                            avgGoldItemCharityKettle = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
                         case "avg_gold_item_cultist_sacrifice":
                             avgGoldItemCultistSacrifice = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
                         case "avg_gold_item_goose_egg":
                             avgGoldItemGooseEgg = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "avg_gold_item_naughty_list":
+                            avgGoldItemNaughtyList = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "avg_gold_item_scrooges_ledger":
+                            avgGoldItemScroogesLedger = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "avg_gold_item_six_geese_a_laying":
+                            avgGoldItemSixGeeseALaying = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
                         case "avg_gold_item_trophy_collector":
                             avgGoldItemTrophyCollector = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
@@ -978,11 +1034,23 @@ namespace DeadlockApiClient.Model
             if (!avgGoldDenied.IsSet)
                 throw new JsonException("Property is required for class AnalyticsGameStats: avg_gold_denied.");
 
+            if (!avgGoldItemCharityKettle.IsSet)
+                throw new JsonException("Property is required for class AnalyticsGameStats: avg_gold_item_charity_kettle.");
+
             if (!avgGoldItemCultistSacrifice.IsSet)
                 throw new JsonException("Property is required for class AnalyticsGameStats: avg_gold_item_cultist_sacrifice.");
 
             if (!avgGoldItemGooseEgg.IsSet)
                 throw new JsonException("Property is required for class AnalyticsGameStats: avg_gold_item_goose_egg.");
+
+            if (!avgGoldItemNaughtyList.IsSet)
+                throw new JsonException("Property is required for class AnalyticsGameStats: avg_gold_item_naughty_list.");
+
+            if (!avgGoldItemScroogesLedger.IsSet)
+                throw new JsonException("Property is required for class AnalyticsGameStats: avg_gold_item_scrooges_ledger.");
+
+            if (!avgGoldItemSixGeeseALaying.IsSet)
+                throw new JsonException("Property is required for class AnalyticsGameStats: avg_gold_item_six_geese_a_laying.");
 
             if (!avgGoldItemTrophyCollector.IsSet)
                 throw new JsonException("Property is required for class AnalyticsGameStats: avg_gold_item_trophy_collector.");
@@ -1146,11 +1214,23 @@ namespace DeadlockApiClient.Model
             if (avgGoldDenied.IsSet && avgGoldDenied.Value == null)
                 throw new JsonException("Property is not nullable for class AnalyticsGameStats: avg_gold_denied.");
 
+            if (avgGoldItemCharityKettle.IsSet && avgGoldItemCharityKettle.Value == null)
+                throw new JsonException("Property is not nullable for class AnalyticsGameStats: avg_gold_item_charity_kettle.");
+
             if (avgGoldItemCultistSacrifice.IsSet && avgGoldItemCultistSacrifice.Value == null)
                 throw new JsonException("Property is not nullable for class AnalyticsGameStats: avg_gold_item_cultist_sacrifice.");
 
             if (avgGoldItemGooseEgg.IsSet && avgGoldItemGooseEgg.Value == null)
                 throw new JsonException("Property is not nullable for class AnalyticsGameStats: avg_gold_item_goose_egg.");
+
+            if (avgGoldItemNaughtyList.IsSet && avgGoldItemNaughtyList.Value == null)
+                throw new JsonException("Property is not nullable for class AnalyticsGameStats: avg_gold_item_naughty_list.");
+
+            if (avgGoldItemScroogesLedger.IsSet && avgGoldItemScroogesLedger.Value == null)
+                throw new JsonException("Property is not nullable for class AnalyticsGameStats: avg_gold_item_scrooges_ledger.");
+
+            if (avgGoldItemSixGeeseALaying.IsSet && avgGoldItemSixGeeseALaying.Value == null)
+                throw new JsonException("Property is not nullable for class AnalyticsGameStats: avg_gold_item_six_geese_a_laying.");
 
             if (avgGoldItemTrophyCollector.IsSet && avgGoldItemTrophyCollector.Value == null)
                 throw new JsonException("Property is not nullable for class AnalyticsGameStats: avg_gold_item_trophy_collector.");
@@ -1248,7 +1328,7 @@ namespace DeadlockApiClient.Model
             if (totalPlayers.IsSet && totalPlayers.Value == null)
                 throw new JsonException("Property is not nullable for class AnalyticsGameStats: total_players.");
 
-            return new AnalyticsGameStats(abandonRate.Value!.Value!, avgAccuracy.Value!.Value!, avgAssists.Value!.Value!, avgBossDamage.Value!.Value!, avgCreepDamage.Value!.Value!, avgCreepKills.Value!.Value!, avgCritRate.Value!.Value!, avgDamageAbsorbed.Value!.Value!, avgDamageMitigated.Value!.Value!, avgDeaths.Value!.Value!, avgDenies.Value!.Value!, avgDurationS.Value!.Value!, avgEndingLevel.Value!.Value!, avgFirstMidBossTimeS.Value!.Value!, avgFirstObjectiveDestroyedTimeS.Value!.Value!, avgGoldAbilityAssassinate.Value!.Value!, avgGoldAssists.Value!.Value!, avgGoldBoss.Value!.Value!, avgGoldBossOrb.Value!.Value!, avgGoldBreakable.Value!.Value!, avgGoldDeathLoss.Value!.Value!, avgGoldDenied.Value!.Value!, avgGoldItemCultistSacrifice.Value!.Value!, avgGoldItemGooseEgg.Value!.Value!, avgGoldItemTrophyCollector.Value!.Value!, avgGoldLaneCreep.Value!.Value!, avgGoldLaneCreepOrbs.Value!.Value!, avgGoldNeutralCreep.Value!.Value!, avgGoldNeutralCreepOrbs.Value!.Value!, avgGoldPlayer.Value!.Value!, avgGoldPlayerOrbs.Value!.Value!, avgGoldTeamBonus.Value!.Value!, avgGoldTreasure.Value!.Value!, avgHealPrevented.Value!.Value!, avgKdRatio.Value!.Value!, avgKills.Value!.Value!, avgLastHits.Value!.Value!, avgMaxHealth.Value!.Value!, avgNetWorth.Value!.Value!, avgNeutralDamage.Value!.Value!, avgNeutralKills.Value!.Value!, avgPermanentBuffs.Value!.Value!, avgPermanentBuffsPerMin.Value!.Value!, avgPlayerDamage.Value!.Value!, avgPlayerDamageTaken.Value!.Value!, avgPlayerHealing.Value!.Value!, avgPossibleCreeps.Value!.Value!, avgSelfHealing.Value!.Value!, avgTechPower.Value!.Value!, avgWeaponPower.Value!.Value!, bucket.Value!.Value!, midBossKillRate.Value!.Value!, team0Wins.Value!.Value!, team1Wins.Value!.Value!, totalMatches.Value!.Value!, totalPlayers.Value!.Value!, avgFirstPermanentBuffTimeS);
+            return new AnalyticsGameStats(abandonRate.Value!.Value!, avgAccuracy.Value!.Value!, avgAssists.Value!.Value!, avgBossDamage.Value!.Value!, avgCreepDamage.Value!.Value!, avgCreepKills.Value!.Value!, avgCritRate.Value!.Value!, avgDamageAbsorbed.Value!.Value!, avgDamageMitigated.Value!.Value!, avgDeaths.Value!.Value!, avgDenies.Value!.Value!, avgDurationS.Value!.Value!, avgEndingLevel.Value!.Value!, avgFirstMidBossTimeS.Value!.Value!, avgFirstObjectiveDestroyedTimeS.Value!.Value!, avgGoldAbilityAssassinate.Value!.Value!, avgGoldAssists.Value!.Value!, avgGoldBoss.Value!.Value!, avgGoldBossOrb.Value!.Value!, avgGoldBreakable.Value!.Value!, avgGoldDeathLoss.Value!.Value!, avgGoldDenied.Value!.Value!, avgGoldItemCharityKettle.Value!.Value!, avgGoldItemCultistSacrifice.Value!.Value!, avgGoldItemGooseEgg.Value!.Value!, avgGoldItemNaughtyList.Value!.Value!, avgGoldItemScroogesLedger.Value!.Value!, avgGoldItemSixGeeseALaying.Value!.Value!, avgGoldItemTrophyCollector.Value!.Value!, avgGoldLaneCreep.Value!.Value!, avgGoldLaneCreepOrbs.Value!.Value!, avgGoldNeutralCreep.Value!.Value!, avgGoldNeutralCreepOrbs.Value!.Value!, avgGoldPlayer.Value!.Value!, avgGoldPlayerOrbs.Value!.Value!, avgGoldTeamBonus.Value!.Value!, avgGoldTreasure.Value!.Value!, avgHealPrevented.Value!.Value!, avgKdRatio.Value!.Value!, avgKills.Value!.Value!, avgLastHits.Value!.Value!, avgMaxHealth.Value!.Value!, avgNetWorth.Value!.Value!, avgNeutralDamage.Value!.Value!, avgNeutralKills.Value!.Value!, avgPermanentBuffs.Value!.Value!, avgPermanentBuffsPerMin.Value!.Value!, avgPlayerDamage.Value!.Value!, avgPlayerDamageTaken.Value!.Value!, avgPlayerHealing.Value!.Value!, avgPossibleCreeps.Value!.Value!, avgSelfHealing.Value!.Value!, avgTechPower.Value!.Value!, avgWeaponPower.Value!.Value!, bucket.Value!.Value!, midBossKillRate.Value!.Value!, team0Wins.Value!.Value!, team1Wins.Value!.Value!, totalMatches.Value!.Value!, totalPlayers.Value!.Value!, avgFirstPermanentBuffTimeS);
         }
 
         /// <summary>
@@ -1317,9 +1397,17 @@ namespace DeadlockApiClient.Model
 
             writer.WriteNumber("avg_gold_denied", analyticsGameStats.AvgGoldDenied);
 
+            writer.WriteNumber("avg_gold_item_charity_kettle", analyticsGameStats.AvgGoldItemCharityKettle);
+
             writer.WriteNumber("avg_gold_item_cultist_sacrifice", analyticsGameStats.AvgGoldItemCultistSacrifice);
 
             writer.WriteNumber("avg_gold_item_goose_egg", analyticsGameStats.AvgGoldItemGooseEgg);
+
+            writer.WriteNumber("avg_gold_item_naughty_list", analyticsGameStats.AvgGoldItemNaughtyList);
+
+            writer.WriteNumber("avg_gold_item_scrooges_ledger", analyticsGameStats.AvgGoldItemScroogesLedger);
+
+            writer.WriteNumber("avg_gold_item_six_geese_a_laying", analyticsGameStats.AvgGoldItemSixGeeseALaying);
 
             writer.WriteNumber("avg_gold_item_trophy_collector", analyticsGameStats.AvgGoldItemTrophyCollector);
 
