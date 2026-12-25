@@ -12,9 +12,9 @@ Name | Type | Description | Notes
 **dependent_abilities** | Option<[**std::collections::HashMap<String, models::DependantAbilities>**](DependantAbilities.md)> | Abilities this one depends on. Entries whose ability has no data are left out. | [optional]
 **description** | [**models::AbilityDescription**](AbilityDescription.md) |  | 
 **grant_ammo_on_cast** | Option<**bool**> |  | [optional]
-**hero** | Option<**i32**> |  | [optional]
-**heroes** | Option<**Vec<i32>**> |  | [optional]
-**id** | **i32** |  | 
+**hero** | Option<**u32**> |  | [optional]
+**heroes** | Option<**Vec<u32>**> |  | [optional]
+**id** | **u32** |  | 
 **image** | Option<**String**> |  | [optional]
 **image_webp** | Option<**String**> |  | [optional]
 **name** | **String** |  | 

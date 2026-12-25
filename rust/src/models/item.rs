@@ -24,7 +24,6 @@ impl Default for Item {
         Self::ItemOneOf(Default::default())
     }
 }
-/// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
     #[serde(rename = "ability")]

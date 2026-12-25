@@ -58,6 +58,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "APIInfo",
     "Ability",
     "AbilityActivation",
@@ -356,6 +363,13 @@ from deadlock_api_client.exceptions import ApiValueError as ApiValueError
 from deadlock_api_client.exceptions import ApiKeyError as ApiKeyError
 from deadlock_api_client.exceptions import ApiAttributeError as ApiAttributeError
 from deadlock_api_client.exceptions import ApiException as ApiException
+from deadlock_api_client.exceptions import BadRequestException as BadRequestException
+from deadlock_api_client.exceptions import NotFoundException as NotFoundException
+from deadlock_api_client.exceptions import UnauthorizedException as UnauthorizedException
+from deadlock_api_client.exceptions import ForbiddenException as ForbiddenException
+from deadlock_api_client.exceptions import ServiceException as ServiceException
+from deadlock_api_client.exceptions import ConflictException as ConflictException
+from deadlock_api_client.exceptions import UnprocessableEntityException as UnprocessableEntityException
 
 # import models into sdk package
 from deadlock_api_client.models.api_info import APIInfo as APIInfo

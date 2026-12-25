@@ -20,11 +20,11 @@ pub struct ItemOneOf1 {
     #[serde(rename = "custom_crosshair_settings", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub custom_crosshair_settings: Option<Option<Box<models::RawCustomCrosshairSettings>>>,
     #[serde(rename = "hero", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub hero: Option<Option<i32>>,
+    pub hero: Option<Option<u32>>,
     #[serde(rename = "heroes", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub heroes: Option<Option<Vec<i32>>>,
+    pub heroes: Option<Option<Vec<u32>>>,
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: u32,
     #[serde(rename = "image", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub image: Option<Option<String>>,
     #[serde(rename = "image_webp", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -46,7 +46,7 @@ pub struct ItemOneOf1 {
 }
 
 impl ItemOneOf1 {
-    pub fn new(class_name: String, id: i32, name: String, r#type: Type) -> ItemOneOf1 {
+    pub fn new(class_name: String, id: u32, name: String, r#type: Type) -> ItemOneOf1 {
         ItemOneOf1 {
             class_name,
             crosshair_css_class: None,
@@ -66,7 +66,6 @@ impl ItemOneOf1 {
         }
     }
 }
-/// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
     #[serde(rename = "weapon")]

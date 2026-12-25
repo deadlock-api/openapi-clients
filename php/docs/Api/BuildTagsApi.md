@@ -1,6 +1,6 @@
 # OpenAPI\Client\BuildTagsApi
 
-
+Build tag definitions derived from per-version localization keys.
 
 All URIs are relative to https://api.deadlock-api.com, except if the operation defines another base path.
 

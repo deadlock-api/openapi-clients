@@ -1,7 +1,6 @@
 @file:Suppress("unused")
 package deadlock_api_client.infrastructure
 
-import java.lang.RuntimeException
 
 open class ClientException(message: kotlin.String? = null, val statusCode: Int = -1, val response: Response? = null) : RuntimeException(message) {
 

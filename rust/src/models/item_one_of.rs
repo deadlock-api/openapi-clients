@@ -31,11 +31,11 @@ pub struct ItemOneOf {
     #[serde(rename = "grant_ammo_on_cast", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub grant_ammo_on_cast: Option<Option<bool>>,
     #[serde(rename = "hero", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub hero: Option<Option<i32>>,
+    pub hero: Option<Option<u32>>,
     #[serde(rename = "heroes", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub heroes: Option<Option<Vec<i32>>>,
+    pub heroes: Option<Option<Vec<u32>>>,
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: u32,
     #[serde(rename = "image", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub image: Option<Option<String>>,
     #[serde(rename = "image_webp", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -61,7 +61,7 @@ pub struct ItemOneOf {
 }
 
 impl ItemOneOf {
-    pub fn new(class_name: String, description: models::AbilityDescription, id: i32, name: String, r#type: Type) -> ItemOneOf {
+    pub fn new(class_name: String, description: models::AbilityDescription, id: u32, name: String, r#type: Type) -> ItemOneOf {
         ItemOneOf {
             ability_type: None,
             behaviours: None,
@@ -88,7 +88,6 @@ impl ItemOneOf {
         }
     }
 }
-/// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
     #[serde(rename = "ability")]

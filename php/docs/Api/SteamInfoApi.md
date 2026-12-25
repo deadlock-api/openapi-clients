@@ -1,6 +1,6 @@
 # OpenAPI\Client\SteamInfoApi
 
-
+Per-version &#x60;steam.inf&#x60; manifest (client/server version, app IDs, build timestamp).
 
 All URIs are relative to https://api.deadlock-api.com, except if the operation defines another base path.
 

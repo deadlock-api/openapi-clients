@@ -23,7 +23,7 @@ pub struct ItemOneOf2 {
     #[serde(rename = "corrupted_info", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub corrupted_info: Option<Option<Box<models::CorruptedItemInfo>>>,
     #[serde(rename = "cost", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub cost: Option<Option<i32>>,
+    pub cost: Option<Option<u32>>,
     #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub description: Option<Option<Box<models::UpgradeDescription>>>,
     #[serde(rename = "disable_item_target", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -34,11 +34,11 @@ pub struct ItemOneOf2 {
     #[serde(rename = "disabled_shop_filters", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub disabled_shop_filters: Option<Option<Vec<String>>>,
     #[serde(rename = "hero", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub hero: Option<Option<i32>>,
+    pub hero: Option<Option<u32>>,
     #[serde(rename = "heroes", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub heroes: Option<Option<Vec<i32>>>,
+    pub heroes: Option<Option<Vec<u32>>>,
     #[serde(rename = "id")]
-    pub id: i32,
+    pub id: u32,
     #[serde(rename = "image", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub image: Option<Option<String>>,
     #[serde(rename = "image_webp", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -50,7 +50,7 @@ pub struct ItemOneOf2 {
     #[serde(rename = "item_slot_type")]
     pub item_slot_type: models::ItemSlotType,
     #[serde(rename = "item_tier")]
-    pub item_tier: i32,
+    pub item_tier: u32,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "properties", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -85,7 +85,7 @@ pub struct ItemOneOf2 {
 }
 
 impl ItemOneOf2 {
-    pub fn new(activation: models::AbilityActivation, class_name: String, id: i32, is_active_item: bool, item_slot_type: models::ItemSlotType, item_tier: i32, name: String, shopable: bool, r#type: Type) -> ItemOneOf2 {
+    pub fn new(activation: models::AbilityActivation, class_name: String, id: u32, is_active_item: bool, item_slot_type: models::ItemSlotType, item_tier: u32, name: String, shopable: bool, r#type: Type) -> ItemOneOf2 {
         ItemOneOf2 {
             activation,
             class_name,
@@ -123,7 +123,6 @@ impl ItemOneOf2 {
         }
     }
 }
-/// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
     #[serde(rename = "upgrade")]

@@ -1,6 +1,6 @@
 # OpenAPI\Client\ClientVersionsApi
 
-
+Known Deadlock client/game versions with versioned assets available.
 
 All URIs are relative to https://api.deadlock-api.com, except if the operation defines another base path.
 

@@ -1,6 +1,6 @@
 # OpenAPI\Client\GenericDataApi
 
-
+Game-wide generic configuration derived from per-version &#x60;generic_data.vdata&#x60;.
 
 All URIs are relative to https://api.deadlock-api.com, except if the operation defines another base path.
 

@@ -1,6 +1,6 @@
 # OpenAPI\Client\NPCUnitsApi
 
-
+NPC unit definitions derived from per-version game data files.
 
 All URIs are relative to https://api.deadlock-api.com, except if the operation defines another base path.
 

@@ -1,6 +1,6 @@
 # OpenAPI\Client\AssetsBucketApi
 
-
+File-tree indexes of static assets (images, icons, sounds, fonts, models) hosted on the CDN, mapping each asset&#39;s name to its public URL.
 
 All URIs are relative to https://api.deadlock-api.com, except if the operation defines another base path.
 
