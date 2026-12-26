@@ -5402,10 +5402,10 @@ paths:
       summary: Item WPA Stats
       tags:
       - Analytics
+      x-scalar-stability: experimental
       x-badges:
       - name: Experimental
         color: orange
-      x-scalar-stability: experimental
   /v1/analytics/kill-death-stats:
     get:
       description: |2
