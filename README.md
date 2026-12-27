@@ -49,13 +49,16 @@ Use `npm`, `yarn`, `pnpm`, or `bun` to install the client:
 
 ```bash
 # npm
-npm install 'https://gitpkg.vercel.app/deadlock-api/openapi-clients/typescript?master'
+npm install 'github:deadlock-api/openapi-clients#npm-typescript'
 
 # yarn
-yarn add 'https://gitpkg.vercel.app/deadlock-api/openapi-clients/typescript?master'
+yarn add 'deadlock_api_client@github:deadlock-api/openapi-clients#npm-typescript'
 
 # pnpm
-pnpm add github:deadlock-api/openapi-clients#path:/typescript
+pnpm add 'github:deadlock-api/openapi-clients#npm-typescript'
+
+# bun
+bun add 'github:deadlock-api/openapi-clients#npm-typescript'
 ```
 
 ### TypeScript Redux Query
@@ -64,13 +67,16 @@ Use `npm`, `yarn`, `pnpm`, or `bun` to install the client:
 
 ```bash
 # npm
-npm install 'https://gitpkg.vercel.app/deadlock-api/openapi-clients/typescript-redux-query?master'
+npm install 'github:deadlock-api/openapi-clients#npm-typescript-redux-query'
 
 # yarn
-yarn add 'https://gitpkg.vercel.app/deadlock-api/openapi-clients/typescript-redux-query?master'
+yarn add 'deadlock_api_client_redux_query@github:deadlock-api/openapi-clients#npm-typescript-redux-query'
 
 # pnpm
-pnpm add github:deadlock-api/openapi-clients#path:/typescript-redux-query
+pnpm add 'github:deadlock-api/openapi-clients#npm-typescript-redux-query'
+
+# bun
+bun add 'github:deadlock-api/openapi-clients#npm-typescript-redux-query'
 ```
 
 ### TypeScript GraphQL
@@ -79,13 +85,16 @@ Typed query-builder client for the GraphQL endpoint (`/v1/graphql`), generated w
 
 ```bash
 # npm
-npm install 'https://gitpkg.vercel.app/deadlock-api/openapi-clients/typescript-graphql?master'
+npm install 'github:deadlock-api/openapi-clients#npm-typescript-graphql'
 
 # yarn
-yarn add 'https://gitpkg.vercel.app/deadlock-api/openapi-clients/typescript-graphql?master'
+yarn add 'deadlock_api_graphql_client@github:deadlock-api/openapi-clients#npm-typescript-graphql'
 
 # pnpm
-pnpm add github:deadlock-api/openapi-clients#path:/typescript-graphql
+pnpm add 'github:deadlock-api/openapi-clients#npm-typescript-graphql'
+
+# bun
+bun add 'github:deadlock-api/openapi-clients#npm-typescript-graphql'
 ```
 
 ### Kotlin & Java
@@ -162,6 +171,8 @@ The generation scripts fetch the latest OpenAPI specification from:
 ### Automated Updates
 
 A GitHub Actions workflow, defined in `.github/workflows/update-clients.yml`, automatically runs `make all` every day at midnight UTC. It will commit and push any changes to the `master` branch. This ensures the clients are always up-to-date with the latest API specification. The workflow can also be triggered manually.
+
+Afterwards, `.github/workflows/publish-npm-branches.yml` runs `publish-npm-branches.sh`, which publishes the built TypeScript packages to the `npm-typescript`, `npm-typescript-redux-query` and `npm-typescript-graphql` branches. Package managers install from these branches, so do not edit or delete them.
 
 ## Contributing
 
