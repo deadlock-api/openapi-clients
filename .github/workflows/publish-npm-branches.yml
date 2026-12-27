@@ -1,0 +1,48 @@
+name: Publish npm Branches
+
+on:
+  push:
+    branches: [ master ]
+    paths:
+      - 'typescript/**'
+      - 'typescript-redux-query/**'
+      - 'typescript-graphql/**'
+      - 'publish-npm-branches.sh'
+      - '.github/workflows/publish-npm-branches.yml'
+  # The daily update pushes with GITHUB_TOKEN, which does not trigger `push` workflows
+  workflow_run:
+    workflows: [ Update API Clients ]
+    types: [ completed ]
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-npm-branches
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [ typescript, typescript-redux-query, typescript-graphql ]
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Publish ${{ matrix.package }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ./publish-npm-branches.sh origin ${{ matrix.package }}

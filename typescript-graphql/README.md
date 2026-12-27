@@ -8,13 +8,16 @@ genql is a query builder: you write plain TypeScript objects describing the fiel
 
 ```bash
 # npm
-npm install 'https://gitpkg.vercel.app/deadlock-api/openapi-clients/typescript-graphql?master'
+npm install 'github:deadlock-api/openapi-clients#npm-typescript-graphql'
 
 # yarn
-yarn add 'https://gitpkg.vercel.app/deadlock-api/openapi-clients/typescript-graphql?master'
+yarn add 'deadlock_api_graphql_client@github:deadlock-api/openapi-clients#npm-typescript-graphql'
 
 # pnpm
-pnpm add github:deadlock-api/openapi-clients#path:/typescript-graphql
+pnpm add 'github:deadlock-api/openapi-clients#npm-typescript-graphql'
+
+# bun
+bun add 'github:deadlock-api/openapi-clients#npm-typescript-graphql'
 ```
 
 ## Usage
