@@ -110,9 +110,8 @@ class MatchesApiTest : ShouldSpec() {
         should("test metadata") {
             // uncomment below to test metadata
             //val matchId : kotlin.Long = 789 // kotlin.Long | The match ID
-            //val isCustom : kotlin.Boolean = true // kotlin.Boolean | 
             //val disableSteam : kotlin.Boolean = true // kotlin.Boolean | If `true`, skip the Steam fallback when the metadata is not available in S3 and return an error instead.
-            //val result : kotlin.Any = apiInstance.metadata(matchId, isCustom, disableSteam)
+            //val result : kotlin.Any = apiInstance.metadata(matchId, disableSteam)
             //result shouldBe ("TODO")
         }
 
@@ -120,9 +119,8 @@ class MatchesApiTest : ShouldSpec() {
         should("test metadataRaw") {
             // uncomment below to test metadataRaw
             //val matchId : kotlin.Long = 789 // kotlin.Long | The match ID
-            //val isCustom : kotlin.Boolean = true // kotlin.Boolean | 
             //val disableSteam : kotlin.Boolean = true // kotlin.Boolean | If `true`, skip the Steam fallback when the metadata is not available in S3 and return an error instead.
-            //val result : kotlin.collections.List<kotlin.Int> = apiInstance.metadataRaw(matchId, isCustom, disableSteam)
+            //val result : kotlin.collections.List<kotlin.Int> = apiInstance.metadataRaw(matchId, disableSteam)
             //result shouldBe ("TODO")
         }
 

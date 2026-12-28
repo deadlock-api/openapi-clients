@@ -184,6 +184,9 @@ the database), the same one the MCP server at `/v1/mcp` queries. Unqualified tab
 to its views; filter `match_player` on `match_id` or `start_time` to skip data. At most 100,000
 rows are returned (`X-Truncated: true` when cut off), and queries time out after 45 seconds.
 
+A client with 5 timed-out queries within an hour, here and on the MCP server together, gets a `403`
+with `Retry-After` on its queries for the next hour.
+
 ### Rate Limits:
 | Type | Limit |
 | ---- | ----- |

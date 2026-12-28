@@ -625,6 +625,11 @@ granule; `items` / `upgrades` / `stats` weigh per selected subfield.
 """
 type MatchPlayer {
   match_id: Int
+
+  """
+  0 for a player who opted out of tracking. A match can have several: tell them apart by
+  `player_slot`.
+  """
   account_id: Int
   player_slot: Int
   team: String
@@ -908,10 +913,16 @@ enum OrderDirection {
 }
 
 type QueryRoot {
-  """Match-grouped query — one node per `match_id` with players aggregated."""
+  """
+  Match-grouped query — one node per `match_id` with players aggregated. Players who opted
+  out of tracking are in `players` with an `account_id` of 0; no filter matches them.
+  """
   matches(where: MatchPlayerWhere, order_by: OrderByMatch, order_direction: OrderDirection, limit: Int! = 100, offset: Int! = 0): [Match!]!
 
-  """Player-row query — one node per (`match_id`, `account_id`)."""
+  """
+  Player-row query — one node per (`match_id`, `account_id`). Players who opted out of
+  tracking are left out.
+  """
   match_players(where: MatchPlayerWhere, order_by: OrderByMatchPlayer, order_direction: OrderDirection, limit: Int! = 100, offset: Int! = 0): [MatchPlayer!]!
 
   """

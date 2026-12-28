@@ -423,6 +423,10 @@ export interface MatchHistoryEntry {
  */
 export interface MatchPlayer {
     match_id: (Scalars['Int'] | null)
+    /**
+     * 0 for a player who opted out of tracking. A match can have several: tell them apart by
+     * `player_slot`.
+     */
     account_id: (Scalars['Int'] | null)
     player_slot: (Scalars['Int'] | null)
     team: (Scalars['String'] | null)
@@ -597,9 +601,15 @@ export type OrderByMatchPlayer = 'MATCH_ID' | 'ACCOUNT_ID' | 'START_TIME' | 'LAS
 export type OrderDirection = 'DESC' | 'ASC'
 
 export interface QueryRoot {
-    /** Match-grouped query — one node per `match_id` with players aggregated. */
+    /**
+     * Match-grouped query — one node per `match_id` with players aggregated. Players who opted
+     * out of tracking are in `players` with an `account_id` of 0; no filter matches them.
+     */
     matches: Match[]
-    /** Player-row query — one node per (`match_id`, `account_id`). */
+    /**
+     * Player-row query — one node per (`match_id`, `account_id`). Players who opted out of
+     * tracking are left out.
+     */
     match_players: MatchPlayer[]
     /**
      * Player match history — one node per (`account_id`, `match_id`), from the
@@ -1436,6 +1446,10 @@ export interface MatchHistoryWhere {account_id?: (U32Filter | null),match_id?: (
  */
 export interface MatchPlayerGenqlSelection{
     match_id?: boolean | number
+    /**
+     * 0 for a player who opted out of tracking. A match can have several: tell them apart by
+     * `player_slot`.
+     */
     account_id?: boolean | number
     player_slot?: boolean | number
     team?: boolean | number
@@ -1613,9 +1627,15 @@ export interface MatchSaltsGenqlSelection{
 export interface MatchSaltsWhere {match_id?: (U64Filter | null),cluster_id?: (U32Filter | null)}
 
 export interface QueryRootGenqlSelection{
-    /** Match-grouped query — one node per `match_id` with players aggregated. */
+    /**
+     * Match-grouped query — one node per `match_id` with players aggregated. Players who opted
+     * out of tracking are in `players` with an `account_id` of 0; no filter matches them.
+     */
     matches?: (MatchGenqlSelection & { __args?: {where?: (MatchPlayerWhere | null), order_by?: (OrderByMatch | null), order_direction?: (OrderDirection | null), limit?: Scalars['Int'], offset?: Scalars['Int']} })
-    /** Player-row query — one node per (`match_id`, `account_id`). */
+    /**
+     * Player-row query — one node per (`match_id`, `account_id`). Players who opted out of
+     * tracking are left out.
+     */
     match_players?: (MatchPlayerGenqlSelection & { __args?: {where?: (MatchPlayerWhere | null), order_by?: (OrderByMatchPlayer | null), order_direction?: (OrderDirection | null), limit?: Scalars['Int'], offset?: Scalars['Int']} })
     /**
      * Player match history — one node per (`account_id`, `match_id`), from the

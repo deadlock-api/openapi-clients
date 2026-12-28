@@ -139,9 +139,8 @@ namespace DeadlockApiClient.Test.Api
         public async Task MetadataAsyncTest()
         {
             long matchId = default!;
-            Client.Option<bool?> isCustom = default!;
             Client.Option<bool?> disableSteam = default!;
-            var response = await _instance.MetadataAsync(matchId, isCustom, disableSteam);
+            var response = await _instance.MetadataAsync(matchId, disableSteam);
             var model = response.Ok();
             Assert.IsType<Object>(model);
         }
@@ -153,9 +152,8 @@ namespace DeadlockApiClient.Test.Api
         public async Task MetadataRawAsyncTest()
         {
             long matchId = default!;
-            Client.Option<bool?> isCustom = default!;
             Client.Option<bool?> disableSteam = default!;
-            var response = await _instance.MetadataRawAsync(matchId, isCustom, disableSteam);
+            var response = await _instance.MetadataRawAsync(matchId, disableSteam);
             var model = response.Ok();
             Assert.IsType<List<int>>(model);
         }

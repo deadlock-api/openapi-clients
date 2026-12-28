@@ -350,7 +350,7 @@ No authorization required
 
 ## Metadata
 
-> map[string]interface{} Metadata(ctx, matchId).IsCustom(isCustom).DisableSteam(disableSteam).Execute()
+> map[string]interface{} Metadata(ctx, matchId).DisableSteam(disableSteam).Execute()
 
 Metadata
 
@@ -370,12 +370,11 @@ import (
 
 func main() {
 	matchId := int64(789) // int64 | The match ID
-	isCustom := true // bool |  (optional)
 	disableSteam := true // bool | If `true`, skip the Steam fallback when the metadata is not available in S3 and return an error instead. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MatchesAPI.Metadata(context.Background(), matchId).IsCustom(isCustom).DisableSteam(disableSteam).Execute()
+	resp, r, err := apiClient.MatchesAPI.Metadata(context.Background(), matchId).DisableSteam(disableSteam).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MatchesAPI.Metadata``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -401,7 +400,6 @@ Other parameters are passed through a pointer to a apiMetadataRequest struct via
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **isCustom** | **bool** |  | 
  **disableSteam** | **bool** | If &#x60;true&#x60;, skip the Steam fallback when the metadata is not available in S3 and return an error instead. | 
 
 ### Return type
@@ -424,7 +422,7 @@ No authorization required
 
 ## MetadataRaw
 
-> []int32 MetadataRaw(ctx, matchId).IsCustom(isCustom).DisableSteam(disableSteam).Execute()
+> []int32 MetadataRaw(ctx, matchId).DisableSteam(disableSteam).Execute()
 
 Metadata as Protobuf
 
@@ -444,12 +442,11 @@ import (
 
 func main() {
 	matchId := int64(789) // int64 | The match ID
-	isCustom := true // bool |  (optional)
 	disableSteam := true // bool | If `true`, skip the Steam fallback when the metadata is not available in S3 and return an error instead. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MatchesAPI.MetadataRaw(context.Background(), matchId).IsCustom(isCustom).DisableSteam(disableSteam).Execute()
+	resp, r, err := apiClient.MatchesAPI.MetadataRaw(context.Background(), matchId).DisableSteam(disableSteam).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MatchesAPI.MetadataRaw``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -475,7 +472,6 @@ Other parameters are passed through a pointer to a apiMetadataRawRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **isCustom** | **bool** |  | 
  **disableSteam** | **bool** | If &#x60;true&#x60;, skip the Steam fallback when the metadata is not available in S3 and return an error instead. | 
 
 ### Return type

@@ -43,6 +43,7 @@ pub enum ListTablesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum SqlError {
+    Status403(),
     Status500(String),
     UnknownValue(serde_json::Value),
 }
@@ -92,7 +93,7 @@ pub async fn list_tables(configuration: &configuration::Configuration) -> Result
     }
 }
 
-///  **Deprecated.** Direct SQL access will be removed. Use the public data lake at https://data.deadlock-api.com (DuckDB (Vortex), or the MCP server at `/v1/mcp`) instead; see https://deadlock-api.com/data-dumps.  Executes a read-only `DuckDB` SQL query on the public data lake (hourly Vortex snapshots of the database), the same one the MCP server at `/v1/mcp` queries. Unqualified table names resolve to its views; filter `match_player` on `match_id` or `start_time` to skip data. At most 100,000 rows are returned (`X-Truncated: true` when cut off), and queries time out after 45 seconds.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 2req/min, 20req/h | | Key | 10req/min | | Global | 30req/min | 
+///  **Deprecated.** Direct SQL access will be removed. Use the public data lake at https://data.deadlock-api.com (DuckDB (Vortex), or the MCP server at `/v1/mcp`) instead; see https://deadlock-api.com/data-dumps.  Executes a read-only `DuckDB` SQL query on the public data lake (hourly Vortex snapshots of the database), the same one the MCP server at `/v1/mcp` queries. Unqualified table names resolve to its views; filter `match_player` on `match_id` or `start_time` to skip data. At most 100,000 rows are returned (`X-Truncated: true` when cut off), and queries time out after 45 seconds.  A client with 5 timed-out queries within an hour, here and on the MCP server together, gets a `403` with `Retry-After` on its queries for the next hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 2req/min, 20req/h | | Key | 10req/min | | Global | 30req/min | 
 #[deprecated]
 pub async fn sql(configuration: &configuration::Configuration, params: SqlParams) -> Result<String, Error<SqlError>> {
 

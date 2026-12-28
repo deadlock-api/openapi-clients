@@ -56,6 +56,8 @@ Returns active matches that are currently being played.
 
 Fetched from the watch tab in game, which is limited to the **top 200 matches**.
 
+Players who opted out of tracking have an `account_id` of 0.
+
 ### Rate Limits:
 | Type | Limit |
 | ---- | ----- |
@@ -179,6 +181,8 @@ ActiveMatchesRaw Active as Protobuf
 Returns active matches that are currently being played, serialized as protobuf message.
 
 Fetched from the watch tab in game, which is limited to the **top 200 matches**.
+
+Players who opted out of tracking have an `account_id` of 0.
 
 You have to decode the protobuf message.
 
@@ -560,8 +564,10 @@ When player info is included, each player object contains `hero_build_id` and `p
 
 > **Note:** The `pregame_hero_id` is the hero the player had locked before the pre-game swap window (`null` if unknown). A player swapped heroes when it differs from their `hero_id`.
 
+> **Note:** Players who opted out of tracking have an `account_id` of 0 and no `hero_build_id`. A match can have several of them: tell them apart by `player_slot`.
+
 ### Rate Limits:
-> The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
+> The ClickHouse budget is shared by analytics routes and their aliases, player rank distribution, hero stats, mate stats, enemy stats, year recap, match history, recent matches, both command resolvers, `GET /v1/matches/metadata` and `POST /v1/graphql`. Requests are charged for the compressed megabytes ClickHouse reads (see the `X-CH-Read-Compressed-Bytes` response header). Each megabyte counts as one unit by default, 2.7 units on `GET /v1/matches/metadata` and 1.5 units on `POST /v1/graphql`. Responses served from a cache cost next to nothing. A request is admitted while any budget is left, so an expensive one can take you past the limit until its cost leaves the window. Queries that time out or that you cancel are charged for what they read. Narrow time ranges and filters, request fewer matches or select fewer fields to read less. At most 16 of your requests to these endpoints run at once on each server; more get a 429 with `Retry-After: 1`.
 
 | Type | Limit |
 | ---- | ----- |
@@ -913,13 +919,7 @@ type ApiMetadataRequest struct {
 	ctx context.Context
 	ApiService *MatchesAPIService
 	matchId int64
-	isCustom *bool
 	disableSteam *bool
-}
-
-func (r ApiMetadataRequest) IsCustom(isCustom bool) ApiMetadataRequest {
-	r.isCustom = &isCustom
-	return r
 }
 
 // If &#x60;true&#x60;, skip the Steam fallback when the metadata is not available in S3 and return an error instead.
@@ -947,6 +947,8 @@ The response adds three top-level fields from demo analysis (empty when not avai
 `pregame_hero_ids` maps `account_id` to the hero the player had locked before the pre-game swap window (if available from demo analysis). A player swapped heroes when it differs from their `hero_id`.
 
 `banned_hero_ids` lists the hero IDs that were banned in the match.
+
+Players who opted out of tracking have an `account_id` of 0 and are left out of `hero_build_ids` and `pregame_hero_ids`. A match can have several of them: tell them apart by `player_slot`.
 
 ### Reading the data
 
@@ -1008,9 +1010,6 @@ func (a *MatchesAPIService) MetadataExecute(r ApiMetadataRequest) (map[string]in
 		return localVarReturnValue, nil, reportError("matchId must be greater than 0")
 	}
 
-	if r.isCustom != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "is_custom", r.isCustom, "form", "")
-	}
 	if r.disableSteam != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "disable_steam", r.disableSteam, "form", "")
 	}
@@ -1072,13 +1071,7 @@ type ApiMetadataRawRequest struct {
 	ctx context.Context
 	ApiService *MatchesAPIService
 	matchId int64
-	isCustom *bool
 	disableSteam *bool
-}
-
-func (r ApiMetadataRawRequest) IsCustom(isCustom bool) ApiMetadataRawRequest {
-	r.isCustom = &isCustom
-	return r
 }
 
 // If &#x60;true&#x60;, skip the Steam fallback when the metadata is not available in S3 and return an error instead.
@@ -1096,6 +1089,8 @@ MetadataRaw Metadata as Protobuf
 
 
 This endpoints returns the raw .meta.bz2 file for the given `match_id`.
+
+Players who opted out of tracking have an `account_id` of 0. A match can have several of them: tell them apart by `player_slot`.
 
 You have to decompress it and decode the protobuf message. Despite the name, newer files are
 zstd-compressed: tell them apart by their magic bytes (`BZh` for bzip2, `28 b5 2f fd` for zstd).
@@ -1151,9 +1146,6 @@ func (a *MatchesAPIService) MetadataRawExecute(r ApiMetadataRawRequest) ([]int32
 		return localVarReturnValue, nil, reportError("matchId must be greater than 0")
 	}
 
-	if r.isCustom != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "is_custom", r.isCustom, "form", "")
-	}
 	if r.disableSteam != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "disable_steam", r.disableSteam, "form", "")
 	}
@@ -1225,6 +1217,8 @@ RecentlyFetched Recently Fetched
 
 
 This endpoint returns the matches (match info with player account ids) that have been fetched within the last 10 minutes.
+
+Players who opted out of tracking have an `account_id` of 0.
 
 ### Rate Limits:
 | Type | Limit |
