@@ -383,6 +383,10 @@ export interface MatchHistoryEntry {
  */
 export interface MatchPlayer {
     match_id: (Scalars['Int'] | null);
+    /**
+     * 0 for a player who opted out of tracking. A match can have several: tell them apart by
+     * `player_slot`.
+     */
     account_id: (Scalars['Int'] | null);
     player_slot: (Scalars['Int'] | null);
     team: (Scalars['String'] | null);
@@ -550,9 +554,15 @@ export type OrderByMatchHistory = 'MATCH_ID' | 'ACCOUNT_ID' | 'START_TIME';
 export type OrderByMatchPlayer = 'MATCH_ID' | 'ACCOUNT_ID' | 'START_TIME' | 'LAST_HITS' | 'DENIES' | 'MVP_RANK' | 'PLAYER_RANK_INITIAL_DISPLAY_RANK' | 'PLAYER_RANK_INITIAL_FLAT_PROGRESS' | 'PLAYER_RANK_FINAL_FLAT_PROGRESS' | 'PLAYER_RANK_DESIRED_PROGRESS_CHANGE' | 'PLAYER_RANK_INITIAL_CALIBRATION_GAMES' | 'PLAYER_RANK_INITIAL_DEMOTION_PROTECTION_GAMES' | 'PLAYER_RANK_CONSUMED_DEMOTION_PROTECTION' | 'PLAYER_RANK_INITIAL_WIN_STREAK';
 export type OrderDirection = 'DESC' | 'ASC';
 export interface QueryRoot {
-    /** Match-grouped query — one node per `match_id` with players aggregated. */
+    /**
+     * Match-grouped query — one node per `match_id` with players aggregated. Players who opted
+     * out of tracking are in `players` with an `account_id` of 0; no filter matches them.
+     */
     matches: Match[];
-    /** Player-row query — one node per (`match_id`, `account_id`). */
+    /**
+     * Player-row query — one node per (`match_id`, `account_id`). Players who opted out of
+     * tracking are left out.
+     */
     match_players: MatchPlayer[];
     /**
      * Player match history — one node per (`account_id`, `match_id`), from the
@@ -1389,6 +1399,10 @@ export interface MatchHistoryWhere {
  */
 export interface MatchPlayerGenqlSelection {
     match_id?: boolean | number;
+    /**
+     * 0 for a player who opted out of tracking. A match can have several: tell them apart by
+     * `player_slot`.
+     */
     account_id?: boolean | number;
     player_slot?: boolean | number;
     team?: boolean | number;
@@ -1598,7 +1612,10 @@ export interface MatchSaltsWhere {
     cluster_id?: (U32Filter | null);
 }
 export interface QueryRootGenqlSelection {
-    /** Match-grouped query — one node per `match_id` with players aggregated. */
+    /**
+     * Match-grouped query — one node per `match_id` with players aggregated. Players who opted
+     * out of tracking are in `players` with an `account_id` of 0; no filter matches them.
+     */
     matches?: (MatchGenqlSelection & {
         __args?: {
             where?: (MatchPlayerWhere | null);
@@ -1608,7 +1625,10 @@ export interface QueryRootGenqlSelection {
             offset?: Scalars['Int'];
         };
     });
-    /** Player-row query — one node per (`match_id`, `account_id`). */
+    /**
+     * Player-row query — one node per (`match_id`, `account_id`). Players who opted out of
+     * tracking are left out.
+     */
     match_players?: (MatchPlayerGenqlSelection & {
         __args?: {
             where?: (MatchPlayerWhere | null);
