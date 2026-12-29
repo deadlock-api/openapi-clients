@@ -53,9 +53,9 @@ namespace DeadlockApiClient.Model
         partial void OnCreated();
 
         /// <summary>
-        /// The metrics object: per metric, its distribution over single matches. The buff metrics (&#x60;permanent_buffs&#x60;, &#x60;permanent_buffs_per_min&#x60;, &#x60;first_permanent_buff_time_s&#x60;) are only present with &#x60;include_buff_metrics&#x3D;true&#x60;.
+        /// The metrics object: per metric, its distribution over single matches. The buff metrics (&#x60;permanent_buffs&#x60;, &#x60;permanent_buffs_per_min&#x60;, &#x60;first_permanent_buff_time_s&#x60;) are only present with &#x60;include_buff_metrics&#x3D;true&#x60;, &#x60;prebase_boss_damage&#x60; only with &#x60;include_prebase_metrics&#x3D;true&#x60;.
         /// </summary>
-        /// <value>The metrics object: per metric, its distribution over single matches. The buff metrics (&#x60;permanent_buffs&#x60;, &#x60;permanent_buffs_per_min&#x60;, &#x60;first_permanent_buff_time_s&#x60;) are only present with &#x60;include_buff_metrics&#x3D;true&#x60;.</value>
+        /// <value>The metrics object: per metric, its distribution over single matches. The buff metrics (&#x60;permanent_buffs&#x60;, &#x60;permanent_buffs_per_min&#x60;, &#x60;first_permanent_buff_time_s&#x60;) are only present with &#x60;include_buff_metrics&#x3D;true&#x60;, &#x60;prebase_boss_damage&#x60; only with &#x60;include_prebase_metrics&#x3D;true&#x60;.</value>
         public Dictionary<string, MetricValues>? Dictionary { get; set; }
 
         /// <summary>

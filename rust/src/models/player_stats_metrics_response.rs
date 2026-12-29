@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PlayerStatsMetricsResponse {
-    /// The metrics object: per metric, its distribution over single matches. The buff metrics (`permanent_buffs`, `permanent_buffs_per_min`, `first_permanent_buff_time_s`) are only present with `include_buff_metrics=true`.
+    /// The metrics object: per metric, its distribution over single matches. The buff metrics (`permanent_buffs`, `permanent_buffs_per_min`, `first_permanent_buff_time_s`) are only present with `include_buff_metrics=true`, `prebase_boss_damage` only with `include_prebase_metrics=true`.
     PlayerStatsMetrics(std::collections::HashMap<String, models::MetricValues>),
     ArrayVecPlayerStatsMetricsBucket(Vec<models::PlayerStatsMetricsBucket>),
 }

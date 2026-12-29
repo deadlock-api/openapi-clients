@@ -824,7 +824,8 @@ namespace DeadlockApiClient.Test.Api
             Client.Option<List<long>?> abilityUnlockOrderPrefix = default!;
             Client.Option<List<long>?> accountIds = default!;
             Client.Option<bool> includeBuffMetrics = default!;
-            var response = await _instance.PlayerStatsMetricsAsync(bucket, heroIds, gameMode, matchMode, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minNetworth, maxNetworth, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, maxMatches, includeItemIds, excludeItemIds, abilityOrderPrefix, abilityUnlockOrderPrefix, accountIds, includeBuffMetrics);
+            Client.Option<bool> includePrebaseMetrics = default!;
+            var response = await _instance.PlayerStatsMetricsAsync(bucket, heroIds, gameMode, matchMode, minUnixTimestamp, maxUnixTimestamp, minDurationS, maxDurationS, minNetworth, maxNetworth, minAverageBadge, maxAverageBadge, minMatchId, maxMatchId, maxMatches, includeItemIds, excludeItemIds, abilityOrderPrefix, abilityUnlockOrderPrefix, accountIds, includeBuffMetrics, includePrebaseMetrics);
             var model = response.Ok();
             Assert.IsType<DeadlockApiClient.Model.PlayerStatsMetricsResponse>(model);
         }

@@ -30,7 +30,7 @@ class PlayerStatsMetricsResponse(BaseModel):
     One metrics object without `bucket`, one per bucket with it.
     """
     # data type: Dict[str, MetricValues]
-    oneof_schema_1_validator: Optional[Dict[str, MetricValues]] = Field(default=None, description="The metrics object: per metric, its distribution over single matches. The buff metrics (`permanent_buffs`, `permanent_buffs_per_min`, `first_permanent_buff_time_s`) are only present with `include_buff_metrics=true`.")
+    oneof_schema_1_validator: Optional[Dict[str, MetricValues]] = Field(default=None, description="The metrics object: per metric, its distribution over single matches. The buff metrics (`permanent_buffs`, `permanent_buffs_per_min`, `first_permanent_buff_time_s`) are only present with `include_buff_metrics=true`, `prebase_boss_damage` only with `include_prebase_metrics=true`.")
     # data type: List[PlayerStatsMetricsBucket]
     oneof_schema_2_validator: Optional[List[PlayerStatsMetricsBucket]] = None
     actual_instance: Optional[Union[Dict[str, MetricValues], List[PlayerStatsMetricsBucket]]] = None
